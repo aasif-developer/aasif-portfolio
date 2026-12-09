@@ -1,20 +1,20 @@
 
 import Hero from "./components/Hero";
 import Introduction from "./components/Introduction";
-import FeaturedProjects from "./components/FeaturedProjects";
-import SkillsPreview from "./components/SkillsPreview";
-import ExperiencePreview from "./components/ExperiencePreview";
-import ContactCTA from "./components/ContactCTA";
+import QuickHighlights from "./components/QuickHighlights";
 
 function Home() {
   return (
     <>
       <Hero />
       <Introduction />
-      <FeaturedProjects />
-      <SkillsPreview />
-      <ExperiencePreview />
-      <ContactCTA />
+      <QuickHighlights />
+
+      <section className="home-cta">
+        <a href="/about" className="button button-primary">
+          Discover My Story <span>→</span>
+        </a>
+      </section>
     </>
   );
 }
