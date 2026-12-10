@@ -4,8 +4,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  Github,
-  Linkedin,
   ArrowUpRight,
   Send,
 } from "lucide-react";
@@ -25,6 +23,7 @@ function Contact() {
     const message = formData.get("message");
 
     const emailSubject = encodeURIComponent(subject);
+
     const emailBody = encodeURIComponent(
       `Hi Aasif,\n\n${message}\n\nFrom: ${name}\nEmail: ${email}`
     );
@@ -66,6 +65,7 @@ function Contact() {
           </p>
 
           <div className="contact-methods">
+            {/* Email */}
             <a
               href={`mailto:${contactInfo.email}`}
               className="contact-method"
@@ -82,6 +82,7 @@ function Contact() {
               <ArrowUpRight size={18} />
             </a>
 
+            {/* Phone */}
             <a
               href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
               className="contact-method"
@@ -98,6 +99,7 @@ function Contact() {
               <ArrowUpRight size={18} />
             </a>
 
+            {/* Location */}
             <div className="contact-method">
               <span className="contact-method-icon">
                 <MapPin size={21} />
@@ -110,26 +112,47 @@ function Contact() {
             </div>
           </div>
 
+          {/* Social links */}
           <div className="contact-socials">
             <span>FIND ME ON</span>
 
             <div className="contact-social-links">
+              {/* GitHub */}
               <a
                 href={contactInfo.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="GitHub"
+                title="GitHub"
               >
-                <Github size={21} />
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.69 2.09 3.13 1.59.1-.73.39-1.23.71-1.51-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.28-2.6 5.23-5.08 5.5.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+                </svg>
               </a>
 
+              {/* LinkedIn */}
               <a
                 href={contactInfo.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
+                title="LinkedIn"
               >
-                <Linkedin size={21} />
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5V9h3ZM6.5 7.63a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.63 0-1.88 1.27-1.88 2.57V19h-3V9h2.88v1.37h.04a3.16 3.16 0 0 1 2.84-1.56c3.04 0 3.74 2 3.74 4.6Z" />
+                </svg>
               </a>
             </div>
           </div>
