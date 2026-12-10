@@ -1,0 +1,183 @@
+
+.resume-viewer {
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.resume-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 5%;
+  background: #1d1e26;
+  border-bottom: 1px solid var(--border);
+}
+
+.resume-toolbar-info {
+  min-width: 0;
+}
+
+.resume-toolbar-info h1 {
+  color: var(--text-h);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.resume-toolbar-info p {
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.resume-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.resume-download,
+.resume-close {
+  min-height: 42px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.resume-download {
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.resume-download:hover {
+  opacity: 0.85;
+}
+
+.resume-close {
+  color: var(--text-h);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.resume-close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.resume-preview {
+  width: 100%;
+  padding: 28px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+}
+
+.resume-document {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.resume-page {
+  max-width: 100%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.resume-page canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+.resume-status {
+  padding: 24px;
+  color: var(--text);
+  text-align: center;
+}
+
+.resume-error {
+  padding: 30px;
+  text-align: center;
+  color: var(--text);
+}
+
+.resume-error a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .resume-toolbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .resume-toolbar-info h1 {
+    font-size: 14px;
+  }
+
+  .resume-toolbar-info p {
+    font-size: 11px;
+  }
+
+  .resume-toolbar-actions {
+    gap: 6px;
+  }
+
+  .resume-download,
+  .resume-close {
+    min-height: 38px;
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .resume-preview {
+    padding: 16px 8px 28px;
+  }
+
+  .resume-document {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .resume-toolbar {
+    padding-inline: 8px;
+  }
+
+  .resume-toolbar-info h1 {
+    font-size: 12px;
+  }
+
+  .resume-download,
+  .resume-close {
+    padding-inline: 7px;
+    font-size: 11px;
+  }
+}

@@ -36,15 +36,13 @@ function Navbar() {
           ))}
         </div>
 
-        {/* Resume */}
-        <a
-          href="/resume.pdf"
-          className="navbar-resume"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Resume <span aria-hidden="true">↗</span>
-        </a>
+       {/* Resume */}
+<NavLink
+  to="/resume"
+  className="navbar-resume"
+>
+  Resume <span aria-hidden="true">↗</span>
+</NavLink>
       </nav>
     </header>
   );

@@ -12,6 +12,7 @@ import Experience from "../features/experience/Experience";
 import Achievements from "../features/achievements/Achievements";
 import Leadership from "../features/leadership/Leadership";
 import Contact from "../features/contact/Contact";
+import Resume from "../features/resume/Resume";
 
 const router = createBrowserRouter([
   {
@@ -50,6 +51,10 @@ const router = createBrowserRouter([
         path: "contact",
         element: <Contact />,
       },
+      { path: "resume",
+         element: <Resume />,
+      },
+      
     ],
   },
 ]);
