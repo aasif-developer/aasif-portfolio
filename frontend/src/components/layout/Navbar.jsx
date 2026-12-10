@@ -4,8 +4,8 @@ import { NavLink } from "react-router-dom";
 const navLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
-  { name: "Skills", path: "/skills" },
   { name: "Projects", path: "/projects" },
+  { name: "Skills", path: "/skills" },
   { name: "Experience", path: "/experience" },
   { name: "Achievements", path: "/achievements" },
   { name: "Leadership", path: "/leadership" },
