@@ -89,3 +89,8 @@ img {
     font-size: 15px;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

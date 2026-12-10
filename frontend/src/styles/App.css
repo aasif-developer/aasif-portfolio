@@ -1,7 +1,27 @@
 
-/* ==============================
+/* =========================================
+   GLOBAL BOX SIZING
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+
+/* =========================================
    NAVBAR
-============================== */
+========================================= */
 
 .navbar {
   position: sticky;
@@ -22,7 +42,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  box-sizing: border-box;
 }
 
 .navbar-logo {
@@ -75,12 +94,13 @@
 .navbar-resume:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
+  color: #fff;
 }
 
-/* ==============================
-   TABLET AND MOBILE
-============================== */
+
+/* =========================================
+   NAVBAR RESPONSIVENESS
+========================================= */
 
 @media (max-width: 900px) {
   .navbar-container {
@@ -127,9 +147,9 @@
 }
 
 
-/* ==============================
+/* =========================================
    FOOTER
-============================== */
+========================================= */
 
 .footer {
   width: 100%;
@@ -139,10 +159,10 @@
 }
 
 .footer-container {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 56px 24px 20px;
-  box-sizing: border-box;
 }
 
 .footer-top {
@@ -214,9 +234,10 @@
   font-size: 12px;
 }
 
-/* ==============================
-   RESPONSIVE FOOTER
-============================== */
+
+/* =========================================
+   FOOTER RESPONSIVENESS
+========================================= */
 
 @media (max-width: 768px) {
   .footer-container {
@@ -250,12 +271,12 @@
 }
 
 
-/* ==============================
+/* =========================================
    PAGE LAYOUT
-============================== */
+========================================= */
 
 .page-layout {
-  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -264,12 +285,13 @@
 .page-content {
   flex: 1;
   width: 100%;
+  min-width: 0;
 }
 
 
-/* ==============================
+/* =========================================
    REUSABLE BUTTON
-============================== */
+========================================= */
 
 .button {
   display: inline-flex;
@@ -284,8 +306,11 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease,
-    border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .button:hover {
@@ -323,9 +348,33 @@
   transform: none;
 }
 
+
+/* =========================================
+   BUTTON RESPONSIVENESS
+========================================= */
+
 @media (max-width: 480px) {
   .button {
     padding: 11px 16px;
     font-size: 13px;
+  }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
