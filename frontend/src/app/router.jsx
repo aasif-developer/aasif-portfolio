@@ -11,7 +11,7 @@ import Skills from "../features/skills/Skills";
 import Experience from "../features/experience/Experience";
 import Achievements from "../features/achievements/Achievements";
 import Leadership from "../features/leadership/Leadership";
-// import Contact from "../features/contact/Contact";
+import Contact from "../features/contact/Contact";
 
 const router = createBrowserRouter([
   {
@@ -46,10 +46,10 @@ const router = createBrowserRouter([
         path: "leadership",
         element: <Leadership />,
       },
-      // {
-      //   path: "contact",
-      //   element: <Contact />,
-      // },
+      {
+        path: "contact",
+        element: <Contact />,
+      },
     ],
   },
 ]);
