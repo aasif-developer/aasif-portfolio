@@ -1,4 +1,3 @@
-
 export const heroData = {
   greeting: "Hello, I'm",
   firstName: "Mohammed",
