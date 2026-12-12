@@ -1,8 +1,12 @@
+
 import Button from "../../components/ui/Button";
+import Lanyard from "./Lanyard";
+
 import {
   heroData,
   introductionData,
   highlights,
+  lanyardData,
 } from "./homeData";
 
 import "./home.css";
@@ -48,9 +52,10 @@ function Hero() {
           </div>
         </div>
 
+        {/* Interactive 3D Lanyard */}
         <div className="hero-visual">
-          <div className="hero-image-placeholder">
-            <span>MA</span>
+          <div className="hero-lanyard">
+            <Lanyard {...lanyardData} />
           </div>
         </div>
       </div>

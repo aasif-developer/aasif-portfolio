@@ -50,3 +50,28 @@ export const highlights = [
     label: "Internship Experiences",
   },
 ];
+export const lanyardData = {
+  frontImage: "/frontpic.png",
+backImage: "/backpic.png",
+strapImage: "/lanyard.png",
+
+  imageFit: "cover",
+  cardColor: "#353638",
+  orientation: "portrait",
+  finish: "glossy",
+  cornerRadius: 0.3,
+  size: 0.6,
+  anchor: "center",
+  strapLength: 0.5,
+  strapColor: "#353638",
+  strapWidth: 0.65,
+  metal: "silver",
+
+  gravity: 1,
+  damping: 0.5,
+  elasticity: 0.5,
+  breeze: 0.5,
+
+  interactive: true,
+  intro: true,
+};
