@@ -335,11 +335,9 @@
   .quick-highlights {
     padding: 48px 16px;
   }
-
   .highlights-grid {
     grid-template-columns: 1fr;
   }
-
   .highlight-card {
     padding: 22px 15px;
   }

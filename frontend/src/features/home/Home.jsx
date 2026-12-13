@@ -62,7 +62,6 @@ function Hero() {
     </section>
   );
 }
-
 function Introduction() {
   return (
     <section className="introduction">
@@ -87,13 +86,11 @@ function Introduction() {
     </section>
   );
 }
-
 function QuickHighlights() {
   return (
     <section className="quick-highlights">
       <div className="quick-highlights-container">
         <p className="section-label">A QUICK GLANCE</p>
-
         <h2>
           Beyond <span>the Code.</span>
         </h2>

@@ -5,7 +5,6 @@ export const heroData = {
   role: "Full Stack Developer",
   description:
     "I build responsive web applications and practical digital solutions with a focus on clean code, problem-solving, and user experience.",
-
   socialLinks: [
     {
       name: "GitHub",
