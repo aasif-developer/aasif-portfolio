@@ -40,7 +40,6 @@ export const aboutData = {
     result: "8.9 CGPA",
     recognition: "Department Topper — CSE",
   },
-
   highlights: [
     {
       title: "Hackathons",

@@ -234,11 +234,9 @@
   .about-hero {
     padding: 30px 0 45px;
   }
-
   .about-hero h1 {
     letter-spacing: -1px;
   }
-
   .about-subtitle {
     font-size: 0.95rem;
   }
@@ -257,11 +255,9 @@
   .about-highlight-card {
     padding: 23px;
   }
-
   .about-education-card {
     padding: 23px;
   }
-
   .about-cta {
     margin-top: 35px;
     padding: 38px 20px;

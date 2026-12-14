@@ -43,7 +43,6 @@ function About() {
           ))}
         </div>
       </section>
-
       <section className="about-education">
         <div className="about-section-heading">
           <p className="about-eyebrow">MY EDUCATION</p>
@@ -81,7 +80,6 @@ function About() {
           ))}
         </div>
       </section>
-
       <section className="about-cta">
         <p className="about-eyebrow">WHAT'S NEXT?</p>
         <h2>Curious about what I create?</h2>
