@@ -1,7 +1,8 @@
+
 import React from "react";
-import "./styles/index.css";  
 import ReactDOM from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
+
 import router from "./app/router";
 import "./styles/index.css";
 

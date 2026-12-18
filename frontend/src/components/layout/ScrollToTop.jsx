@@ -3,10 +3,24 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
+      if (hash) {
+        const target = document.getElementById(
+          decodeURIComponent(hash.slice(1))
+        );
+
+        if (target) {
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+          return;
+        }
+      }
+
       window.scrollTo({
         top: 0,
         left: 0,
@@ -15,34 +29,7 @@ function ScrollToTop() {
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [pathname]);
-
-  useEffect(() => {
-    const handleClick = (event) => {
-      const link = event.target.closest("a");
-
-      if (!link) return;
-
-      const url = new URL(link.href);
-
-      if (
-        url.origin === window.location.origin &&
-        url.pathname === pathname
-      ) {
-        window.scrollTo({
-          top: 0,
-          left: 0,
-          behavior: "smooth",
-        });
-      }
-    };
-
-    document.addEventListener("click", handleClick);
-
-    return () => {
-      document.removeEventListener("click", handleClick);
-    };
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }
