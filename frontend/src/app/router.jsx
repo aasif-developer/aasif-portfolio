@@ -4,7 +4,7 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "./App";
 
 // Page imports
-import Home from "../features/home/Home";
+import About from "../features/about/About";
 import Projects from "../features/projects/Projects";
 import Skills from "../features/skills/Skills";
 import Experience from "../features/experience/Experience";
@@ -19,7 +19,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Home />,
+        element: <About />,
       },
       {
         path: "projects",
