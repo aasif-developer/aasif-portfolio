@@ -1,18 +1,18 @@
 
 /* =========================================
-   HOME PAGE
+   COMBINED HOME + ABOUT PAGE
    IVORY + CHAMPAGNE GOLD + CHARCOAL
 ========================================= */
 
 .home-page {
-  --home-bg: #F7F5F0;
-  --home-surface: #FFFFFF;
-  --home-card: #F1EEE7;
+  --home-bg: #f7f5f0;
+  --home-surface: #ffffff;
+  --home-card: #f1eee7;
   --home-text: #252525;
-  --home-muted: #625E56;
-  --home-accent: #B6975D;
-  --home-accent-dark: #8F713F;
-  --home-border: #E7E1D6;
+  --home-muted: #625e56;
+  --home-accent: #b6975d;
+  --home-accent-dark: #8f713f;
+  --home-border: #e7e1d6;
 
   width: 100%;
   min-width: 0;
@@ -28,16 +28,23 @@
   box-sizing: border-box;
 }
 
-.home-page .section-label {
+/* =========================================
+   SHARED EYEBROWS
+========================================= */
+
+.home-page .section-label,
+.home-page .about-eyebrow {
   margin: 0 0 14px;
   color: var(--home-accent-dark);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
+  line-height: 1.6;
+  text-transform: uppercase;
 }
 
 /* =========================================
-   HERO SECTION
+   HOME HERO
 ========================================= */
 
 .home-page .hero {
@@ -47,13 +54,13 @@
 }
 
 .home-page .hero-container {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   align-items: center;
   gap: clamp(30px, 5vw, 55px);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .home-page .hero-content {
@@ -159,7 +166,7 @@
 }
 
 /* =========================================
-   BEYOND THE CODE
+   QUICK HIGHLIGHTS
 ========================================= */
 
 .home-page .quick-highlights {
@@ -193,20 +200,20 @@
 
 .home-page .highlights-orbit {
   position: relative;
-  width: min(100%, 570px);
-  aspect-ratio: 1;
-  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: min(100%, 570px);
+  aspect-ratio: 1;
+  margin: 0 auto;
 }
 
 .home-page .highlights-orbit::before,
 .home-page .highlights-orbit::after {
-  content: "";
   position: absolute;
   border: 1px solid var(--home-border);
   border-radius: 50%;
+  content: "";
   pointer-events: none;
 }
 
@@ -260,7 +267,7 @@
 }
 
 /* =========================================
-   ACHIEVEMENT CARDS
+   HIGHLIGHT CARDS
 ========================================= */
 
 .home-page .orbit-card {
@@ -275,7 +282,9 @@
   background: var(--home-surface);
   box-shadow: 0 8px 25px rgba(37, 37, 37, 0.045);
   animation: home-orbit-counter 38s linear infinite;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .home-page .orbit-card:hover {
@@ -311,13 +320,13 @@
 .home-page .orbit-center {
   position: relative;
   z-index: 2;
-  width: 170px;
-  height: 170px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  width: 170px;
+  height: 170px;
   border: 1px solid var(--home-border);
   border-radius: 50%;
   background: var(--home-surface);
@@ -345,6 +354,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -354,27 +364,313 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(-360deg);
   }
 }
 
 /* =========================================
-   HOME CTA
+   ABOUT CONTENT WRAPPER
 ========================================= */
 
-.home-page .home-cta {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px 20px 85px;
-  background: var(--home-bg);
+.home-page .home-about-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
 }
 
-.home-page .home-cta-link {
+/* =========================================
+   ABOUT HERO
+========================================= */
+
+.home-page .about-hero {
+  padding: 75px 15px 65px;
+  border-top: 1px solid var(--home-border);
+  text-align: center;
+  scroll-margin-top: 100px;
+}
+
+.home-page .about-hero h2 {
+  margin: 0 0 20px;
+  color: var(--home-text);
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.home-page .about-hero h2 span {
+  color: var(--home-accent-dark);
+}
+
+.home-page .about-hero-subtitle {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--home-muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   ABOUT SHARED SECTIONS
+========================================= */
+
+.home-page .about-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(30px, 6vw, 80px);
+  padding: 65px 0;
+  border-top: 1px solid var(--home-border);
+}
+
+.home-page .about-section-heading {
+  min-width: 0;
+}
+
+.home-page .about-section-heading h2 {
+  margin: 0;
+  color: var(--home-text);
+  font-size: clamp(27px, 3.5vw, 39px);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+
+/* =========================================
+   JOURNEY
+========================================= */
+
+.home-page .about-journey-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.home-page .about-journey-content p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+/* =========================================
+   EDUCATION
+========================================= */
+
+.home-page .about-education {
+  display: block;
+}
+
+.home-page .about-education .about-section-heading {
+  margin-bottom: 30px;
+}
+
+.home-page .about-education-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-page .about-education-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 235px;
+  padding: 25px;
+  border: 1px solid var(--home-border);
+  border-radius: 15px;
+  background: var(--home-surface);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.home-page .about-education-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--home-accent);
+  box-shadow: 0 10px 25px rgba(37, 37, 37, 0.045);
+}
+
+.home-page .about-education-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.home-page .about-education-level {
+  margin-bottom: 13px;
+  color: var(--home-accent-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.home-page .about-education-period {
+  margin-bottom: 8px;
+  color: var(--home-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.home-page .about-education-main h3 {
+  margin: 0 0 8px;
+  color: var(--home-text);
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.home-page .about-education-institution {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.home-page .about-education-result {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid var(--home-border);
+}
+
+.home-page .about-education-result strong {
+  color: var(--home-accent-dark);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.home-page .about-education-result span {
+  color: var(--home-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BEYOND DEVELOPMENT
+========================================= */
+
+.home-page .about-beyond {
+  display: block;
+}
+
+.home-page .about-beyond .about-section-heading {
+  margin-bottom: 30px;
+}
+
+.home-page .about-beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-page .about-beyond-card {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  background: var(--home-surface);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.home-page .about-beyond-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--home-accent);
+  box-shadow: 0 10px 25px rgba(37, 37, 37, 0.045);
+}
+
+.home-page .about-card-number {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--home-accent-dark);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.home-page .about-beyond-card h3 {
+  margin: 0 0 12px;
+  color: var(--home-text);
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.home-page .about-beyond-card p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   LOOKING AHEAD
+========================================= */
+
+.home-page .about-looking-ahead {
+  margin: 25px 0 0;
+  padding: 55px 35px;
+  border: 1px solid var(--home-border);
+  border-radius: 18px;
+  background: var(--home-card);
+  text-align: center;
+}
+
+.home-page .about-looking-ahead h2 {
+  margin: 0 0 18px;
+  color: var(--home-text);
+  font-size: clamp(27px, 4vw, 42px);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.home-page .about-looking-ahead > p:last-child {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   ABOUT CTA
+========================================= */
+
+.home-page .about-cta {
+  padding: 75px 20px 10px;
+  text-align: center;
+}
+
+.home-page .about-cta h2 {
+  margin: 0 0 16px;
+  color: var(--home-text);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.home-page .about-cta > p:not(.about-eyebrow) {
+  max-width: 650px;
+  margin: 0 auto 27px;
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.home-page .about-cta-link {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   min-height: 50px;
   padding: 15px 27px;
@@ -385,17 +681,20 @@
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
-.home-page .home-cta-link:hover {
-  background: #D1B77F;
-  border-color: #D1B77F;
+.home-page .about-cta-link:hover {
   transform: translateY(-2px);
+  border-color: #d1b77f;
+  background: #d1b77f;
 }
 
 /* =========================================
-   TABLET - 769px TO 1024px
+   TABLET
 ========================================= */
 
 @media (max-width: 1024px) {
@@ -452,8 +751,6 @@
     height: 450px;
   }
 
-  /* Achievement grid for smaller screens */
-
   .home-page .quick-highlights {
     padding: 65px 22px 75px;
   }
@@ -463,12 +760,12 @@
   }
 
   .home-page .highlights-orbit {
-    width: 100%;
-    max-width: 540px;
-    aspect-ratio: auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: auto;
   }
 
   .home-page .highlights-orbit::before,
@@ -478,7 +775,6 @@
 
   .home-page .orbit-track {
     position: static;
-    inset: auto;
     display: contents;
     animation: none;
   }
@@ -493,14 +789,14 @@
 
   .home-page .orbit-position-5 {
     grid-column: 1 / -1;
-    width: calc(50% - 7px);
     justify-self: center;
+    width: calc(50% - 7px);
   }
 
   .home-page .orbit-card {
     width: 100%;
-    min-height: 125px;
     height: 100%;
+    min-height: 125px;
     padding: 16px 10px;
     animation: none;
   }
@@ -523,25 +819,57 @@
     width: 100%;
     height: auto;
     min-height: 76px;
-    border-radius: 12px;
-    box-shadow: none;
-    background: transparent;
-    border: 1px solid var(--home-border);
     margin-bottom: 2px;
     gap: 3px;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
   }
 
   .home-page .orbit-center strong {
     font-size: 23px;
   }
 
-  .home-page .home-cta {
-    padding: 25px 20px 65px;
+  /* About sections */
+
+  .home-page .home-about-content {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .home-page .about-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 50px 0;
+  }
+
+  .home-page .about-hero {
+    padding: 60px 10px 50px;
+  }
+
+  .home-page .about-education-list {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .about-beyond-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .about-beyond-card {
+    padding: 22px;
+  }
+
+  .home-page .about-looking-ahead {
+    padding: 45px 25px;
+  }
+
+  .home-page .about-cta {
+    padding-top: 60px;
   }
 }
 
 /* =========================================
-   MOBILE - 481px TO 600px
+   MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
@@ -584,10 +912,92 @@
   .home-page .orbit-position-5 {
     width: calc(50% - 5px);
   }
+
+  .home-page .home-about-content {
+    padding-right: 18px;
+    padding-left: 18px;
+    padding-bottom: 55px;
+  }
+
+  .home-page .about-hero {
+    padding: 50px 5px 42px;
+  }
+
+  .home-page .about-hero h2 {
+    font-size: clamp(35px, 9vw, 46px);
+    letter-spacing: -1.5px;
+  }
+
+  .home-page .about-hero-subtitle {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .home-page .about-section {
+    gap: 18px;
+    padding: 42px 0;
+  }
+
+  .home-page .about-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .home-page .about-journey-content {
+    gap: 15px;
+  }
+
+  .home-page .about-journey-content p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .home-page .about-education-card {
+    min-height: 0;
+    padding: 21px;
+  }
+
+  .home-page .about-education-main h3 {
+    font-size: 18px;
+  }
+
+  .home-page .about-beyond-card {
+    padding: 20px;
+  }
+
+  .home-page .about-looking-ahead {
+    margin-top: 15px;
+    padding: 38px 20px;
+    border-radius: 15px;
+  }
+
+  .home-page .about-looking-ahead h2 {
+    font-size: 28px;
+  }
+
+  .home-page .about-looking-ahead > p:last-child {
+    font-size: 13px;
+  }
+
+  .home-page .about-cta {
+    padding: 50px 5px 0;
+  }
+
+  .home-page .about-cta h2 {
+    font-size: 28px;
+  }
+
+  .home-page .about-cta > p:not(.about-eyebrow) {
+    font-size: 13px;
+  }
+
+  .home-page .about-cta-link {
+    width: 100%;
+    padding: 14px 18px;
+  }
 }
 
 /* =========================================
-   SMALL MOBILE - 350px TO 480px
+   SMALL MOBILE
 ========================================= */
 
 @media (max-width: 480px) {
@@ -627,8 +1037,8 @@
   }
 
   .home-page .quick-highlights h2 {
-    font-size: 30px;
     margin-bottom: 28px;
+    font-size: 30px;
   }
 
   .home-page .highlights-orbit {
@@ -664,14 +1074,10 @@
   .home-page .orbit-center span {
     font-size: 8px;
   }
-
-  .home-page .home-cta {
-    padding: 20px 16px 55px;
-  }
 }
 
 /* =========================================
-   VERY SMALL MOBILE - 350px AND BELOW
+   VERY SMALL MOBILE
 ========================================= */
 
 @media (max-width: 350px) {
@@ -715,9 +1121,8 @@
     min-height: 95px;
   }
 
-  .home-page .home-cta-link {
-    width: 100%;
-    justify-content: center;
+  .home-page .about-education-card {
+    padding: 17px;
   }
 }
 
@@ -732,8 +1137,10 @@
   }
 
   .home-page .hero-socials a,
-  .home-page .home-cta-link,
-  .home-page .orbit-card {
+  .home-page .orbit-card,
+  .home-page .about-education-card,
+  .home-page .about-beyond-card,
+  .home-page .about-cta-link {
     transition: none !important;
   }
 }
