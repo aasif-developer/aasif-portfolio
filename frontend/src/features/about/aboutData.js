@@ -1,65 +1,87 @@
 
 export const aboutData = {
-  subtitle:
-    "My journey, background, and passion for building meaningful digital solutions.",
+  hero: {
+    eyebrow: "GET TO KNOW ME",
+    title: "About",
+    highlight: "Me",
+    subtitle:
+      "My background, learning journey, and the experiences that shape the way I think, learn and build.",
+  },
 
-  introduction: [
-    "I'm Mohammed Aasif, a Computer Science and Engineering student and Full Stack Developer with a strong interest in backend development.",
+  journey: {
+    eyebrow: "MY INTRODUCTION",
+    title: "A little about my journey.",
 
-    "I enjoy building responsive web applications and developing backend services using Java, Spring Boot, REST APIs, and SQL. I also work with React to create clean and user-friendly interfaces.",
+    paragraphs: [
+      "I'm Mohammed Aasif, a Computer Science and Engineering student at CAHCET with a passion for technology and software development.",
 
-    "Beyond coding, I've been involved in college initiatives, hackathons, workshops, and collaborative projects. These experiences have helped me strengthen my problem-solving, teamwork, and leadership skills.",
-  ],
+      "My interest in development comes from curiosity about how applications work and how technology can solve practical problems. I enjoy exploring ideas and turning them into useful digital solutions.",
 
-  focusAreas: [
-    {
-      number: "01",
-      title: "Backend Development",
-      description:
-        "Building REST APIs and backend applications using Java, Spring Boot, and SQL.",
-    },
-    {
-      number: "02",
-      title: "Frontend Development",
-      description:
-        "Creating responsive and intuitive user interfaces using React and modern web technologies.",
-    },
-    {
-      number: "03",
-      title: "Problem Solving",
-      description:
-        "Strengthening my programming fundamentals through Data Structures, Algorithms, and core CS concepts.",
-    },
-  ],
+      "Through hands-on learning and collaboration, I've developed a mindset centered on continuous improvement, problem-solving and building software with purpose.",
+    ],
+  },
 
   education: {
-    period: "2023 — 2027",
-    degree: "B.E. Computer Science and Engineering",
-    institution:
-      "C. Abdul Hakeem College of Engineering & Technology (CAHCET)",
-    result: "8.9 CGPA",
-    recognition: "Department Topper — CSE",
+    eyebrow: "ACADEMIC BACKGROUND",
+    title: "Where my journey began.",
+
+    qualifications: [
+      {
+        level: "UNDERGRADUATE",
+        period: "2023 — 2027",
+        degree: "B.E. Computer Science & Engineering",
+        institution:
+          "C. Abdul Hakeem College of Engineering & Technology (CAHCET)",
+        result: "8.9 CGPA",
+        recognition: "Department Topper — CSE",
+      },
+      {
+        level: "HIGHER SECONDARY",
+        period: "HSC",
+        degree: "Computer Science",
+        institution:
+          "K.H. Matriculation Boys Higher Secondary School",
+        result: "91.2%",
+        recognition: "547 / 600 Marks",
+      },
+    ],
   },
-  highlights: [
-    {
-      title: "Hackathons",
-      description:
-        "Finalist at DEVHOUSE 25 and NEXUS 2026, with participation in 10+ hackathons.",
-    },
-    {
-      title: "Leadership",
-      description:
-        "Contributed to organizing and coordinating 50+ college workshops and events.",
-    },
-    {
-      title: "Industry Experience",
-      description:
-        "Gained practical exposure through development internships at Azero Tech and TechnoHacks Solutions.",
-    },
-    {
-      title: "Community",
-      description:
-        "Contributed to campus initiatives through SGC, MIIC, and Campus to Corporate (C3).",
-    },
-  ],
+
+  beyond: {
+    eyebrow: "BEYOND THE CODE",
+    title: "What defines my approach.",
+
+    items: [
+      {
+        title: "Continuous Learning",
+        description:
+          "Always curious to explore new technologies, strengthen my fundamentals and keep improving.",
+      },
+      {
+        title: "Problem Solving",
+        description:
+          "I enjoy breaking down complex challenges and finding practical, effective solutions.",
+      },
+      {
+        title: "Collaboration",
+        description:
+          "I value teamwork, exchanging ideas and learning from different perspectives.",
+      },
+    ],
+  },
+
+  lookingAhead: {
+    eyebrow: "THE ROAD AHEAD",
+    title: "Always learning. Always building.",
+    description:
+      "My goal is to grow as a Full Stack Developer, strengthen my backend engineering skills and contribute to building reliable software that makes a meaningful difference.",
+  },
+
+  cta: {
+    eyebrow: "WHAT'S NEXT?",
+    title: "Curious about what I create?",
+    description:
+      "Explore my projects and discover how I turn ideas into working solutions.",
+    buttonText: "Explore What I Build",
+  },
 };

@@ -1,265 +1,543 @@
 
-/* About page styles */
+/* =================================
+   ABOUT PAGE - THEME
+================================= */
 
 .about-page {
-  width: min(100% - 48px, 1100px);
-  margin: 0 auto;
-  padding: 80px 0 60px;
+  --about-bg: #f7f5ef;
+  --about-card: #ffffff;
+  --about-heading: #292722;
+  --about-text: #716d65;
+  --about-accent: #a98b53;
+  --about-border: #e6e0d5;
+  --about-soft: #f0ece3;
+
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 55px 24px 80px;
+  background-color: var(--about-bg);
+  color: var(--about-heading);
+  box-sizing: border-box;
 }
 
-.about-hero {
-  padding: 50px 0 75px;
-  text-align: center;
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+  box-sizing: border-box;
 }
+
+/* =================================
+   SHARED ELEMENTS
+================================= */
 
 .about-eyebrow {
-  margin-bottom: 14px;
-  color: var(--accent);
-  font-size: 0.78rem;
+  margin: 0 0 16px;
+  color: var(--about-accent);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
+.about-section-heading {
+  margin-bottom: 32px;
+}
+
+.about-section-heading h2,
+.about-looking-ahead h2,
+.about-cta h2 {
+  margin: 0;
+  color: var(--about-heading);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* =================================
+   ABOUT HERO
+================================= */
+
+.about-hero {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 65px 20px 85px;
+  text-align: center;
+}
+
 .about-hero h1 {
-  margin-bottom: 16px;
-  font-size: clamp(2.7rem, 6vw, 4.5rem);
+  margin: 0 0 18px;
+  color: var(--about-heading);
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 800;
   line-height: 1.1;
   letter-spacing: -2px;
 }
 
 .about-hero h1 span {
-  color: var(--accent);
+  color: var(--about-accent);
 }
 
-.about-subtitle {
+.about-hero-subtitle {
   max-width: 620px;
   margin: 0 auto;
-  color: var(--text);
-  font-size: 1.05rem;
+  color: var(--about-text);
+  font-size: 17px;
+  line-height: 1.8;
 }
 
-.about-section-heading {
-  margin-bottom: 30px;
+/* =================================
+   COMMON SECTIONS
+================================= */
+
+.about-section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 65px 0;
+  border-top: 1px solid var(--about-border);
 }
 
-.about-section-heading h2,
-.about-cta h2 {
-  color: var(--text-h);
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
-  line-height: 1.25;
-  letter-spacing: -0.7px;
-}
+/* =================================
+   MY JOURNEY
+================================= */
 
-.about-intro,
-.about-focus,
-.about-education,
-.about-highlights {
-  padding: 55px 0;
-  border-top: 1px solid var(--border);
-}
-
-.about-intro-content {
-  max-width: 850px;
-}
-
-.about-intro-content p {
-  margin-bottom: 18px;
-  color: var(--text);
-  font-size: 1.02rem;
-  line-height: 1.9;
-}
-
-.about-focus-grid,
-.about-highlights-grid {
+.about-journey {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.about-journey .about-section-heading {
+  margin-bottom: 0;
+}
+
+.about-journey-content {
+  display: flex;
+  flex-direction: column;
   gap: 20px;
 }
 
-.about-focus-card,
-.about-highlight-card {
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.02);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+.about-journey-content p {
+  margin: 0;
+  color: var(--about-text);
+  font-size: 16px;
+  line-height: 1.9;
 }
 
-.about-focus-card:hover,
-.about-highlight-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-border);
-}
+/* =================================
+   EDUCATION
+================================= */
 
-.about-card-number {
-  display: inline-block;
-  margin-bottom: 24px;
-  color: var(--accent);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.about-focus-card h3,
-.about-highlight-card h3,
-.about-education-card h3 {
-  margin-bottom: 12px;
-  color: var(--text-h);
-  font-size: 1.15rem;
-}
-
-.about-focus-card p,
-.about-highlight-card p {
-  color: var(--text);
-  font-size: 0.95rem;
-  line-height: 1.8;
+.about-education-list {
+  display: grid;
+  gap: 18px;
 }
 
 .about-education-card {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 24px;
-  padding: 30px;
-  border: 1px solid var(--border);
+  gap: 30px;
+  padding: 32px;
+  border: 1px solid var(--about-border);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--about-card);
+
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-education-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--about-accent);
+  box-shadow: 0 10px 28px rgba(60, 48, 25, 0.06);
+}
+
+.about-education-main {
+  min-width: 0;
+}
+
+.about-education-level {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--about-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
 .about-education-period {
-  margin-bottom: 12px;
-  color: var(--accent);
-  font-size: 0.85rem;
-  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--about-accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
-.about-education-card h3 {
-  margin-bottom: 8px;
+.about-education-main h3 {
+  margin: 0 0 10px;
+  color: var(--about-heading);
+  font-size: 19px;
+  line-height: 1.4;
 }
 
-.about-education-card > div:first-child > p:last-child {
-  color: var(--text);
+.about-education-institution {
+  margin: 0;
+  color: var(--about-text);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .about-education-result {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
+  gap: 7px;
+  flex-shrink: 0;
   text-align: right;
 }
 
 .about-education-result strong {
-  color: var(--accent);
-  font-size: 1.5rem;
+  color: var(--about-accent);
+  font-size: 27px;
+  font-weight: 800;
 }
 
 .about-education-result span {
-  color: var(--text);
-  font-size: 0.85rem;
+  color: var(--about-text);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.about-highlights-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* =================================
+   BEYOND DEVELOPMENT
+================================= */
+
+.about-beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.about-highlight-card {
-  padding: 26px;
+.about-beyond-card {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--about-border);
+  border-radius: 16px;
+  background: var(--about-card);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
+
+.about-beyond-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--about-accent);
+  box-shadow: 0 12px 28px rgba(60, 48, 25, 0.06);
+}
+
+.about-card-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  background: var(--about-soft);
+  color: var(--about-accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.about-beyond-card h3 {
+  margin: 0 0 12px;
+  color: var(--about-heading);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.about-beyond-card p {
+  margin: 0;
+  color: var(--about-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =================================
+   LOOKING AHEAD
+================================= */
+
+.about-looking-ahead {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 55px 40px;
+  border: 1px solid var(--about-border);
+  border-radius: 18px;
+  background: var(--about-soft);
+  text-align: center;
+}
+
+.about-looking-ahead h2 {
+  margin-bottom: 18px;
+}
+
+.about-looking-ahead > p:last-child {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--about-text);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* =================================
+   CLOSING CTA
+================================= */
 
 .about-cta {
-  margin-top: 55px;
-  padding: 55px 30px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--accent-bg);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 75px 20px 15px;
   text-align: center;
 }
 
 .about-cta h2 {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .about-cta > p:not(.about-eyebrow) {
-  margin-bottom: 26px;
-  color: var(--text);
+  max-width: 570px;
+  margin: 0 auto 28px;
+  color: var(--about-text);
+  font-size: 15px;
+  line-height: 1.8;
 }
 
-.about-cta .button {
+.about-cta-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 27px;
+  border: 1px solid var(--about-accent);
+  border-radius: 9px;
+  background: var(--about-accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-/* Tablet */
+.about-cta-link:hover {
+  transform: translateY(-3px);
+  background: #947744;
+  box-shadow: 0 8px 20px rgba(100, 78, 35, 0.15);
+}
+
+.about-cta-link span {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.about-cta-link:hover span {
+  transform: translateX(4px);
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
 @media (max-width: 768px) {
   .about-page {
-    width: min(100% - 36px, 650px);
-    padding-top: 55px;
+    padding: 35px 24px 65px;
   }
 
   .about-hero {
-    padding: 35px 0 55px;
+    padding: 50px 15px 65px;
   }
 
-  .about-intro,
-  .about-focus,
-  .about-education,
-  .about-highlights {
-    padding: 40px 0;
+  .about-section {
+    padding: 50px 0;
   }
 
-  .about-focus-grid {
+  .about-journey {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-journey .about-section-heading {
+    margin-bottom: 0;
+  }
+
+  .about-beyond-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .about-education-card {
     align-items: flex-start;
+  }
+
+  .about-looking-ahead {
+    padding: 45px 28px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+  .about-page {
+    width: 100%;
+    padding: 25px 18px 55px;
+  }
+
+  .about-hero {
+    padding: 40px 5px 50px;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(38px, 11vw, 48px);
+    letter-spacing: -1.5px;
+  }
+
+  .about-hero-subtitle {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .about-section {
+    padding: 42px 0;
+  }
+
+  .about-eyebrow {
+    margin-bottom: 12px;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+  }
+
+  .about-section-heading {
+    margin-bottom: 24px;
+  }
+
+  .about-section-heading h2,
+  .about-looking-ahead h2,
+  .about-cta h2 {
+    font-size: 29px;
+    letter-spacing: -0.7px;
+  }
+
+  .about-journey {
+    gap: 22px;
+  }
+
+  .about-journey-content {
+    gap: 16px;
+  }
+
+  .about-journey-content p {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .about-education-list {
+    gap: 14px;
+  }
+
+  .about-education-card {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 23px;
+  }
+
+  .about-education-main h3 {
+    font-size: 17px;
+  }
+
+  .about-education-institution {
+    font-size: 13px;
   }
 
   .about-education-result {
     align-items: flex-start;
     text-align: left;
   }
-}
 
-/* Mobile */
-@media (max-width: 480px) {
-  .about-page {
-    width: min(100% - 32px, 100%);
-    padding-top: 35px;
+  .about-education-result strong {
+    font-size: 25px;
   }
 
-  .about-hero {
-    padding: 30px 0 45px;
-  }
-  .about-hero h1 {
-    letter-spacing: -1px;
-  }
-  .about-subtitle {
-    font-size: 0.95rem;
-  }
-
-  .about-section-heading {
-    margin-bottom: 22px;
-  }
-
-  .about-focus-grid,
-  .about-highlights-grid {
+  .about-beyond-grid {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
-  .about-focus-card,
-  .about-highlight-card {
+  .about-beyond-card {
     padding: 23px;
   }
-  .about-education-card {
-    padding: 23px;
+
+  .about-card-number {
+    margin-bottom: 17px;
   }
+
+  .about-beyond-card h3 {
+    font-size: 17px;
+  }
+
+  .about-beyond-card p {
+    font-size: 13px;
+  }
+
+  .about-looking-ahead {
+    padding: 38px 22px;
+  }
+
+  .about-looking-ahead > p:last-child {
+    font-size: 14px;
+  }
+
   .about-cta {
-    margin-top: 35px;
-    padding: 38px 20px;
+    padding: 55px 5px 10px;
+  }
+
+  .about-cta > p:not(.about-eyebrow) {
+    font-size: 14px;
+  }
+
+  .about-cta-link {
+    width: 100%;
+    padding: 0 18px;
+  }
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
