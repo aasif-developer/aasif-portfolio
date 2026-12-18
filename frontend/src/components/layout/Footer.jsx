@@ -1,9 +1,8 @@
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const footerLinks = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/#about" },
+  { name: "About", path: "/" },
   { name: "Skills", path: "/skills" },
   { name: "Projects", path: "/projects" },
   { name: "Experience", path: "/experience" },
@@ -11,8 +10,24 @@ const footerLinks = [
   { name: "Contact", path: "/contact" },
 ];
 
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "smooth",
+  });
+}
+
 function Footer() {
   const currentYear = new Date().getFullYear();
+  const { pathname } = useLocation();
+
+  const handleLinkClick = (event, targetPath) => {
+    if (pathname === targetPath) {
+      event.preventDefault();
+      scrollToTop();
+    }
+  };
 
   return (
     <footer className="footer">
@@ -20,7 +35,13 @@ function Footer() {
         <div className="footer-top">
           {/* Brand */}
           <div className="footer-brand">
-            <Link to="/" className="footer-logo">
+            <Link
+              to="/"
+              className="footer-logo"
+              onClick={(event) =>
+                handleLinkClick(event, "/")
+              }
+            >
               AASIF<span>.</span>
             </Link>
 
@@ -36,7 +57,13 @@ function Footer() {
 
             <div className="footer-links">
               {footerLinks.map((link) => (
-                <Link key={link.path} to={link.path}>
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={(event) =>
+                    handleLinkClick(event, link.path)
+                  }
+                >
                   {link.name}
                 </Link>
               ))}
