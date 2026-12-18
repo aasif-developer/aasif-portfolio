@@ -1,58 +1,64 @@
+
 export const heroData = {
-  greeting: "Hello, I'm",
+  greeting: "HELLO, I'M",
   firstName: "Mohammed",
   lastName: "Aasif",
   role: "Full Stack Developer",
+
   description:
-    "I build responsive web applications and practical digital solutions with a focus on clean code, problem-solving, and user experience.",
+    "I build practical web applications using React, Java and Spring Boot, turning ideas into reliable digital solutions. Passionate about backend development, problem-solving and creating user-focused experiences.",
+
   socialLinks: [
     {
       name: "GitHub",
       url: "https://github.com/aasif-developer",
+      external: true,
     },
     {
       name: "LinkedIn",
       url: "https://www.linkedin.com/in/mohammed-aasif-dev",
+      external: true,
     },
-  ],
-};
-
-export const introductionData = {
-  label: "GET TO KNOW ME",
-  title: "A little about",
-  highlight: "me.",
-
-  paragraphs: [
-    "I'm a Computer Science Engineering student and aspiring Full Stack Developer passionate about building useful, scalable, and user-friendly applications.",
-
-    "I enjoy working across the frontend and backend, solving problems, exploring new technologies, and turning ideas into practical digital products.",
-
-    "Beyond coding, I enjoy participating in hackathons, collaborating with teams, and contributing to technical communities.",
+    {
+      name: "Email",
+      url: "mailto:aasifmmd12345@gmail.com",
+      external: false,
+    },
   ],
 };
 
 export const highlights = [
   {
+    value: "220+",
+    label: "Event Registrations",
+    detail: "EXAGENT AI 2026",
+  },
+  {
+    value: "2×",
+    label: "Hackathon Finalist",
+    detail: "DEVHOUSE 25 · NEXUS 2026",
+  },
+  {
+    value: "10+",
+    label: "Hackathons",
+    detail: "Participation",
+  },
+  {
     value: "CSE",
-    label: "Computer Science Engineering",
+    label: "Department Topper",
+    detail: "Computer Science & Engineering",
   },
   {
-    value: "Finalist",
-    label: "Hackathon Achievements",
-  },
-  {
-    value: "SGC",
-    label: "Student Leadership",
-  },
-  {
-    value: "3+",
-    label: "Internship Experiences",
+    value: "50+",
+    label: "Events Organized",
+    detail: "Workshops and college events",
   },
 ];
+
 export const lanyardData = {
   frontImage: "/frontpic.png",
-backImage: "/backpic.png",
-strapImage: "/lanyard.png",
+  backImage: "/backpic.png",
+  strapImage: "/lanyard.png",
 
   imageFit: "cover",
   cardColor: "#353638",
