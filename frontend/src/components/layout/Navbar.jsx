@@ -1,14 +1,11 @@
 
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Projects", path: "/projects" },
   { name: "Skills", path: "/skills" },
+  { name: "Projects", path: "/projects" },
   { name: "Experience", path: "/experience" },
   { name: "Achievements", path: "/achievements" },
-  { name: "Leadership", path: "/leadership" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -17,12 +14,16 @@ function Navbar() {
     <header className="navbar">
       <nav className="navbar-container">
         {/* Brand */}
-        <NavLink to="/" className="navbar-logo">
+        <NavLink to="/" end className="navbar-logo">
           AASIF<span>.</span>
         </NavLink>
 
-        {/* Navigation Links */}
+        {/* Main Navigation */}
         <div className="navbar-links">
+          <Link to="/#about" className="nav-link">
+            About
+          </Link>
+
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
@@ -36,13 +37,16 @@ function Navbar() {
           ))}
         </div>
 
-       {/* Resume */}
-<NavLink
-  to="/resume"
-  className="navbar-resume"
->
-  Resume <span aria-hidden="true">↗</span>
-</NavLink>
+        {/* Action Buttons */}
+        <div className="navbar-actions">
+          <Link to="/contact" className="navbar-feedback">
+            Feedback
+          </Link>
+
+          <NavLink to="/resume" className="navbar-resume">
+            Resume <span aria-hidden="true">↗</span>
+          </NavLink>
+        </div>
       </nav>
     </header>
   );

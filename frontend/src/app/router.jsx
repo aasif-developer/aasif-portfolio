@@ -5,12 +5,10 @@ import App from "./App";
 
 // Page imports
 import Home from "../features/home/Home";
-import About from "../features/about/About";
 import Projects from "../features/projects/Projects";
 import Skills from "../features/skills/Skills";
 import Experience from "../features/experience/Experience";
 import Achievements from "../features/achievements/Achievements";
-import Leadership from "../features/leadership/Leadership";
 import Contact from "../features/contact/Contact";
 import Resume from "../features/resume/Resume";
 
@@ -22,10 +20,6 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <Home />,
-      },
-      {
-        path: "about",
-        element: <About />,
       },
       {
         path: "projects",
@@ -44,17 +38,13 @@ const router = createBrowserRouter([
         element: <Achievements />,
       },
       {
-        path: "leadership",
-        element: <Leadership />,
-      },
-      {
         path: "contact",
         element: <Contact />,
       },
-      { path: "resume",
-         element: <Resume />,
+      {
+        path: "resume",
+        element: <Resume />,
       },
-      
     ],
   },
 ]);

@@ -3,12 +3,11 @@ import { Link } from "react-router-dom";
 
 const footerLinks = [
   { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Projects", path: "/projects" },
+  { name: "About", path: "/#about" },
   { name: "Skills", path: "/skills" },
+  { name: "Projects", path: "/projects" },
   { name: "Experience", path: "/experience" },
   { name: "Achievements", path: "/achievements" },
-  { name: "Leadership", path: "/leadership" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -19,6 +18,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-top">
+          {/* Brand */}
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
               AASIF<span>.</span>
@@ -30,6 +30,7 @@ function Footer() {
             </p>
           </div>
 
+          {/* Navigation */}
           <div className="footer-navigation">
             <h3>Quick Links</h3>
 
@@ -42,6 +43,7 @@ function Footer() {
             </div>
           </div>
 
+          {/* Social Links */}
           <div className="footer-social">
             <h3>Connect</h3>
 
@@ -67,10 +69,12 @@ function Footer() {
           </div>
         </div>
 
+        {/* Footer Bottom */}
         <div className="footer-bottom">
           <p>
             © {currentYear} Mohammed Aasif. All rights reserved.
           </p>
+
           <p>Designed & Developed with care.</p>
         </div>
       </div>
