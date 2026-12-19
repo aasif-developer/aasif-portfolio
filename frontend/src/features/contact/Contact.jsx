@@ -34,6 +34,7 @@ function Contact() {
 
   return (
     <main className="contact-page">
+
       {/* Hero */}
       <section className="contact-hero">
         <span className="contact-eyebrow">
@@ -52,6 +53,8 @@ function Contact() {
 
       {/* Contact content */}
       <section className="contact-section">
+
+        {/* Contact information */}
         <div className="contact-info">
           <span className="contact-section-label">
             CONTACT DETAILS
@@ -65,6 +68,7 @@ function Contact() {
           </p>
 
           <div className="contact-methods">
+
             {/* Email */}
             <a
               href={`mailto:${contactInfo.email}`}
@@ -110,6 +114,7 @@ function Contact() {
                 <strong>{contactInfo.location}</strong>
               </span>
             </div>
+
           </div>
 
           {/* Social links */}
@@ -117,6 +122,7 @@ function Contact() {
             <span>FIND ME ON</span>
 
             <div className="contact-social-links">
+
               {/* GitHub */}
               <a
                 href={contactInfo.github}
@@ -154,6 +160,7 @@ function Contact() {
                   <path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5V9h3ZM6.5 7.63a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.63 0-1.88 1.27-1.88 2.57V19h-3V9h2.88v1.37h.04a3.16 3.16 0 0 1 2.84-1.56c3.04 0 3.74 2 3.74 4.6Z" />
                 </svg>
               </a>
+
             </div>
           </div>
         </div>
@@ -170,6 +177,7 @@ function Contact() {
             onSubmit={handleSubmit}
           >
             <div className="contact-form-row">
+
               <div className="contact-field">
                 <label htmlFor="contact-name">
                   Your Name
@@ -180,6 +188,8 @@ function Contact() {
                   id="contact-name"
                   name="name"
                   placeholder="Enter your name"
+                  autoComplete="name"
+                  maxLength={80}
                   required
                 />
               </div>
@@ -194,9 +204,12 @@ function Contact() {
                   id="contact-email"
                   name="email"
                   placeholder="Enter your email"
+                  autoComplete="email"
+                  maxLength={120}
                   required
                 />
               </div>
+
             </div>
 
             <div className="contact-field">
@@ -209,6 +222,7 @@ function Contact() {
                 id="contact-subject"
                 name="subject"
                 placeholder="What is this regarding?"
+                maxLength={120}
                 required
               />
             </div>
@@ -223,6 +237,7 @@ function Contact() {
                 name="message"
                 rows="5"
                 placeholder="Write your message here..."
+                maxLength={2000}
                 required
               />
             </div>
@@ -235,6 +250,7 @@ function Contact() {
             </button>
           </form>
         </div>
+
       </section>
 
       {/* Closing CTA */}
@@ -247,6 +263,7 @@ function Contact() {
           Back to Home <span>↑</span>
         </Link>
       </section>
+
     </main>
   );
 }
