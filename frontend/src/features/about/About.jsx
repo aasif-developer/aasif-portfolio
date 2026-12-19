@@ -275,10 +275,10 @@ function AboutCTA() {
 
       <p>{aboutData.cta.description}</p>
 
-      <Link to="/projects" className="about-cta-link">
-        {aboutData.cta.buttonText}
-        <span aria-hidden="true"> →</span>
-      </Link>
+      <Link to="/skills" className="about-cta-link">
+  {aboutData.cta.buttonText}
+  <span aria-hidden="true"> →</span>
+</Link>
     </section>
   );
 }
