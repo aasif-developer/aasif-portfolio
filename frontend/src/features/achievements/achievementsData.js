@@ -10,7 +10,7 @@ export const achievementsData = [
       "Recognized as a finalist at DEVHOUSE 25, organized by GDG VIT Chennai.",
     year: "2025",
     icon: "trophy",
-    detailsUrl: "https://lnkd.in/p/gnGBWH-J",
+    detailsUrl: null,
   },
   {
     id: 2,
@@ -78,6 +78,7 @@ export const leadershipData = [
       "Coordination",
       "Team Leadership",
     ],
+    detailsUrl: null,
   },
   {
     id: 2,
@@ -95,6 +96,7 @@ export const leadershipData = [
       "Communication",
       "Hosting",
     ],
+    detailsUrl: null,
   },
   {
     id: 3,
@@ -111,6 +113,7 @@ export const leadershipData = [
       "Innovation",
       "Campus Activities",
     ],
+    detailsUrl: null,
   },
   {
     id: 4,
@@ -127,5 +130,69 @@ export const leadershipData = [
       "Volunteering",
       "Collaboration",
     ],
+    detailsUrl: "https://lnkd.in/p/ge9ZjQHA",
+  },
+  {
+    id: 5,
+    number: "05",
+    icon: "users",
+    category: "Workshop",
+    title: "Critical Thinking",
+    role: "Workshop Organizer",
+    description:
+      "Contributed to an interactive critical-thinking workshop for first-year students at CAHCET, including the Think Out of the Box activity.",
+    highlight: "SGC",
+    highlightLabel: "Student Guidance Cell",
+    tags: [
+      "Workshop",
+      "Critical Thinking",
+      "Team Coordination",
+    ],
+    detailsUrl: "https://lnkd.in/p/gVqvz2M6",
+  },
+];
+
+export const galleryData = [
+  {
+    id: 1,
+    title: "Critical Thinking Workshop",
+    category: "Workshops",
+    image: "/images/gallery/critical-thinking.jpg",
+    alt: "Critical Thinking workshop at CAHCET",
+  },
+  {
+    id: 2,
+    title: "NEXUS 2026",
+    category: "Hackathons",
+    image: "/images/gallery/nexus-2026.jpg",
+    alt: "NEXUS 2026 hackathon experience",
+  },
+  {
+    id: 3,
+    title: "ACTOUTFEST",
+    category: "Public Speaking",
+    image: "/images/gallery/actoutfest.jpg",
+    alt: "Hosting ACTOUTFEST on stage",
+  },
+  {
+    id: 4,
+    title: "BUILD X AI",
+    category: "Workshops",
+    image: "/images/gallery/buildx-ai.jpg",
+    alt: "BUILD X AI event experience",
+  },
+  {
+    id: 5,
+    title: "C3 Sprintathon",
+    category: "Campus Involvement",
+    image: "/images/gallery/sprintathon.jpg",
+    alt: "C3 Sprintathon campus event",
+  },
+  {
+    id: 6,
+    title: "EXAGENT AI 2026",
+    category: "Campus Events",
+    image: "/images/gallery/exagent-ai.jpg",
+    alt: "EXAGENT AI 2026 event experience",
   },
 ];

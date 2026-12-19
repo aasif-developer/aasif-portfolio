@@ -10,12 +10,14 @@ import {
   Lightbulb,
   Handshake,
   ArrowUpRight,
+  Camera,
 } from "lucide-react";
 
 import {
   achievementsData,
   leadershipData,
   leadershipHighlights,
+  galleryData,
 } from "./achievementsData";
 
 import "./achievements.css";
@@ -38,7 +40,7 @@ function Achievements() {
   return (
     <main className="achievements-page">
 
-      {/* Hero */}
+      {/* HERO */}
       <section className="achievements-hero">
         <span className="achievements-eyebrow">
           MILESTONES & RECOGNITION
@@ -55,7 +57,7 @@ function Achievements() {
         </p>
       </section>
 
-      {/* Achievements */}
+      {/* ACHIEVEMENTS */}
       <section className="achievements-section">
         <div className="achievements-heading">
           <span>MY JOURNEY</span>
@@ -121,9 +123,8 @@ function Achievements() {
         </div>
       </section>
 
-      {/* Leadership & Campus Involvement */}
+      {/* LEADERSHIP */}
       <section className="leadership-section">
-
         <div className="leadership-heading">
           <span>LEADERSHIP & CAMPUS INVOLVEMENT</span>
 
@@ -136,7 +137,7 @@ function Achievements() {
           </p>
         </div>
 
-        {/* Highlights */}
+        {/* Leadership highlights */}
         <div className="leadership-highlights">
           {leadershipHighlights.map((item) => (
             <div
@@ -149,7 +150,7 @@ function Achievements() {
           ))}
         </div>
 
-        {/* Leadership Cards */}
+        {/* Leadership cards */}
         <div className="leadership-grid">
           {leadershipData.map((item) => {
             const Icon = leadershipIcons[item.icon];
@@ -194,11 +195,74 @@ function Achievements() {
 
                 <div className="leadership-card-bottom">
                   <span>Campus Experience</span>
-                  <ArrowUpRight size={18} />
+
+                  {item.detailsUrl && (
+                    <a
+                      href={item.detailsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="leadership-details-link"
+                      aria-label={`View details for ${item.title}`}
+                    >
+                      View Details
+                      <ArrowUpRight size={16} />
+                    </a>
+                  )}
                 </div>
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* GALLERY WALL */}
+      <section className="gallery-section">
+        <div className="gallery-heading">
+          <div>
+            <span className="gallery-eyebrow">
+              MOMENTS & MEMORIES
+            </span>
+
+            <h2>Moments beyond the milestones.</h2>
+
+            <p>
+              A glimpse into the workshops, events, hackathons
+              and experiences that shaped my journey.
+            </p>
+          </div>
+
+          <span className="gallery-heading-icon">
+            <Camera size={25} strokeWidth={1.6} />
+          </span>
+        </div>
+
+        <div className="gallery-grid">
+          {galleryData.map((item) => (
+            <a
+              className="gallery-item"
+              href={item.image}
+              target="_blank"
+              rel="noopener noreferrer"
+              key={item.id}
+              aria-label={`View photograph: ${item.title}`}
+            >
+              <img
+                src={item.image}
+                alt={item.alt}
+                loading="lazy"
+              />
+
+              <div className="gallery-overlay">
+                <span>{item.category}</span>
+
+                <div className="gallery-caption">
+                  <h3>{item.title}</h3>
+
+                  <ArrowUpRight size={20} />
+                </div>
+              </div>
+            </a>
+          ))}
         </div>
       </section>
 
