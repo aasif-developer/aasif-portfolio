@@ -169,22 +169,22 @@ function Projects() {
       </section>
 
       <section className="projects-cta">
-        <p className="projects-eyebrow">WHAT'S NEXT?</p>
+  <p className="projects-eyebrow">WHAT'S NEXT?</p>
 
-        <h2>
-          Explore the technologies behind my work.
-        </h2>
+  <h2>
+    Discover the experience behind my work.
+  </h2>
 
-        <p>
-          Discover the tools, technologies and skills I use
-          to turn ideas into working applications.
-        </p>
+  <p>
+    Explore my professional journey, responsibilities and
+    the experiences that have shaped my development skills.
+  </p>
 
-        <Link to="/skills" className="projects-cta-link">
-          See My Technical Skills
-          <span aria-hidden="true"> →</span>
-        </Link>
-      </section>
+  <Link to="/experience" className="projects-cta-link">
+    Discover My Experience
+    <span aria-hidden="true"> →</span>
+  </Link>
+</section>
     </main>
   );
 }
