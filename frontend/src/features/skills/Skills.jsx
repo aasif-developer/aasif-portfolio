@@ -121,26 +121,26 @@ function Skills() {
       </section>
 
       {/* CTA */}
-      <section className="skills-cta">
-        <span className="skills-eyebrow">
-          WHAT'S NEXT?
-        </span>
+<section className="skills-cta">
+  <span className="skills-eyebrow">
+    WHAT'S NEXT?
+  </span>
 
-        <h2>Want to know where I've applied these skills?</h2>
+  <h2>Curious about what I've built?</h2>
 
-        <p>
-          Explore my professional experience, responsibilities
-          and contributions.
-        </p>
+  <p>
+    Explore my projects and see how I turn technical
+    knowledge into practical digital solutions.
+  </p>
 
-        <Link
-          to="/experience"
-          className="skills-cta-link"
-        >
-          Discover My Experience
-          <span aria-hidden="true"> →</span>
-        </Link>
-      </section>
+  <Link
+    to="/projects"
+    className="skills-cta-link"
+  >
+    Explore My Projects
+    <span aria-hidden="true"> →</span>
+  </Link>
+</section>
 
     </main>
   );
