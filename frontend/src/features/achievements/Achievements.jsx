@@ -137,7 +137,6 @@ function Achievements() {
           </p>
         </div>
 
-        {/* Leadership highlights */}
         <div className="leadership-highlights">
           {leadershipHighlights.map((item) => (
             <div
@@ -150,7 +149,6 @@ function Achievements() {
           ))}
         </div>
 
-        {/* Leadership cards */}
         <div className="leadership-grid">
           {leadershipData.map((item) => {
             const Icon = leadershipIcons[item.icon];
@@ -236,32 +234,58 @@ function Achievements() {
           </span>
         </div>
 
-        <div className="gallery-grid">
-          {galleryData.map((item) => (
-            <a
-              className="gallery-item"
-              href={item.image}
-              target="_blank"
-              rel="noopener noreferrer"
-              key={item.id}
-              aria-label={`View photograph: ${item.title}`}
+        <div className="gallery-events">
+          {galleryData.map((event) => (
+            <section
+              className="gallery-event"
+              key={event.id}
+              aria-label={event.title}
             >
-              <img
-                src={item.image}
-                alt={item.alt}
-                loading="lazy"
-              />
+              <div className="gallery-event-heading">
+                <div>
+                  <span className="gallery-event-category">
+                    {event.category}
+                  </span>
 
-              <div className="gallery-overlay">
-                <span>{item.category}</span>
+                  <h3>{event.title}</h3>
 
-                <div className="gallery-caption">
-                  <h3>{item.title}</h3>
-
-                  <ArrowUpRight size={20} />
+                  <p>{event.description}</p>
                 </div>
+
+                <span className="gallery-photo-count">
+                  {event.images.length} Photos
+                </span>
               </div>
-            </a>
+
+              <div className="gallery-grid">
+                {event.images.map((photo) => (
+                  <a
+                    className="gallery-item"
+                    href={photo.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    key={photo.id}
+                    aria-label={`View ${photo.alt}`}
+                  >
+                    <img
+                      src={photo.image}
+                      alt={photo.alt}
+                      loading="lazy"
+                    />
+
+                    <div className="gallery-overlay">
+                      <span>{event.category}</span>
+
+                      <div className="gallery-caption">
+                        <h3>{event.title}</h3>
+
+                        <ArrowUpRight size={20} />
+                      </div>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       </section>
