@@ -6,6 +6,8 @@ import "./experience.css";
 function Experience() {
   return (
     <main className="experience-page">
+
+      {/* HERO */}
       <section className="experience-hero">
         <span className="experience-eyebrow">
           MY PROFESSIONAL JOURNEY
@@ -16,29 +18,50 @@ function Experience() {
         </h1>
 
         <p>
-          My professional experiences, internships and contributions
-          where I've developed my technical skills and worked with teams.
+          My professional journey through internships,
+          leadership and development experiences where
+          I've applied my skills, collaborated with teams
+          and contributed to meaningful work.
         </p>
       </section>
 
+      {/* EXPERIENCE TIMELINE */}
       <section className="experience-section">
+
         <div className="experience-section-heading">
-          <span>CAREER TIMELINE</span>
-          <h2>Where I've worked.</h2>
-          <p>
-            A journey of learning, building and contributing through
-            real-world experiences.
-          </p>
+          <div>
+            <span className="experience-eyebrow">
+              CAREER TIMELINE
+            </span>
+
+            <h2>Where I've worked.</h2>
+
+            <p>
+              Learning, building and contributing through
+              professional and leadership experiences.
+            </p>
+          </div>
+
+          <span className="experience-count">
+            {String(experienceData.length).padStart(2, "0")} Experiences
+          </span>
         </div>
 
         <div className="experience-timeline">
+
           {experienceData.map((item) => (
-            <article className="experience-card" key={item.id}>
+            <article
+              className="experience-card"
+              key={item.id}
+            >
+
               <div className="experience-marker">
                 <span />
               </div>
 
               <div className="experience-card-content">
+
+                {/* CARD HEADER */}
                 <div className="experience-card-top">
                   <span className="experience-type">
                     {item.type}
@@ -49,42 +72,70 @@ function Experience() {
                   </span>
                 </div>
 
+                {/* ROLE */}
                 <h3>{item.role}</h3>
 
                 <h4>{item.organization}</h4>
 
                 <p className="experience-location">
-                  {item.institution} · {item.location}
+                  {item.location}
                 </p>
 
-                <ul className="experience-description">
-                  {item.description.map((point, index) => (
-                    <li key={index}>{point}</li>
-                  ))}
-                </ul>
+                {/* RESPONSIBILITIES */}
+                <div className="experience-responsibilities">
+                  <h5>Key Contributions</h5>
 
-                <div className="experience-technologies">
-                  {item.technologies.map((technology) => (
-                    <span key={technology}>{technology}</span>
-                  ))}
+                  <ul className="experience-description">
+                    {item.description.map((point, index) => (
+                      <li key={index}>{point}</li>
+                    ))}
+                  </ul>
                 </div>
+
+                {/* TECHNOLOGIES */}
+                <div className="experience-technologies-section">
+                  <h5>Technologies</h5>
+
+                  <div className="experience-technologies">
+                    {item.technologies.map((technology) => (
+                      <span key={technology}>
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
               </div>
             </article>
           ))}
+
         </div>
       </section>
 
+      {/* CTA */}
       <section className="experience-cta">
-        <p>What's next?</p>
-        <h2>Beyond experience, achievements.</h2>
+        <span className="experience-eyebrow">
+          WHAT'S NEXT?
+        </span>
+
+        <h2>
+          The journey continues with achievements.
+        </h2>
+
+        <p>
+          Discover the milestones, recognitions and
+          accomplishments along my journey.
+        </p>
 
         <Link
           to="/achievements"
-          className="button button-primary"
+          className="experience-cta-link"
         >
-          Explore My Achievements <span>→</span>
+          Explore My Achievements
+          <span aria-hidden="true"> →</span>
         </Link>
       </section>
+
     </main>
   );
 }
