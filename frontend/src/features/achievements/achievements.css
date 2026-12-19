@@ -1,4 +1,8 @@
 
+/* ==============================
+   ACHIEVEMENTS PAGE
+============================== */
+
 .achievements-page {
   width: 100%;
   overflow: hidden;
@@ -10,7 +14,7 @@
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  padding: 110px 24px 80px;
+  padding: 110px 24px 75px;
   text-align: center;
 }
 
@@ -35,45 +39,52 @@
 }
 
 .achievements-hero p {
-  max-width: 650px;
+  max-width: 680px;
   margin: 0 auto;
   color: var(--text);
   font-size: 1.05rem;
   line-height: 1.8;
 }
 
-/* Section */
+/* ==============================
+   ACHIEVEMENTS SECTION
+============================== */
 
 .achievements-section {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 60px 24px 100px;
+  padding: 65px 24px 100px;
 }
 
 .achievements-heading {
   margin-bottom: 42px;
 }
 
-.achievements-heading > span {
+.achievements-heading > span,
+.leadership-heading > span {
   color: var(--accent);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
-.achievements-heading h2 {
+.achievements-heading h2,
+.leadership-heading h2 {
   margin: 12px 0;
   color: var(--text-h);
   font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.3;
 }
 
-.achievements-heading p {
+.achievements-heading p,
+.leadership-heading p {
+  max-width: 680px;
   color: var(--text);
   line-height: 1.7;
 }
 
-/* Cards */
+/* Achievement cards */
 
 .achievements-grid {
   display: grid;
@@ -88,24 +99,24 @@
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface, #ffffff);
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
-    background 0.25s ease;
+    box-shadow 0.25s ease;
 }
 
 .achievement-card:hover {
   transform: translateY(-5px);
   border-color: var(--accent-border);
-  background: rgba(192, 132, 252, 0.04);
+  box-shadow: 0 12px 30px rgba(41, 39, 34, 0.06);
 }
 
 .achievement-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 28px;
+  margin-bottom: 25px;
 }
 
 .achievement-number {
@@ -114,9 +125,10 @@
   font-weight: 600;
 }
 
-.achievement-icon {
-  width: 48px;
-  height: 48px;
+.achievement-icon,
+.leadership-icon {
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
   border: 1px solid var(--accent-border);
@@ -125,7 +137,8 @@
   background: var(--accent-bg);
 }
 
-.achievement-category {
+.achievement-category,
+.leadership-category {
   align-self: flex-start;
   margin-bottom: 14px;
   padding: 5px 11px;
@@ -136,49 +149,215 @@
   font-weight: 600;
 }
 
-.achievement-card h3 {
-  margin-bottom: 7px;
+.achievement-card h3,
+.leadership-card h3 {
+  margin-bottom: 8px;
   color: var(--text-h);
-  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
-.achievement-card h4 {
-  margin-bottom: 13px;
+.achievement-card h4,
+.leadership-card h4 {
+  margin-bottom: 14px;
   color: var(--accent);
   font-size: 0.95rem;
   font-weight: 600;
 }
 
-.achievement-card > p {
+.achievement-description {
   flex: 1;
   color: var(--text);
   font-size: 0.93rem;
   line-height: 1.8;
 }
 
-.achievement-card-bottom {
+.achievement-card-bottom,
+.leadership-card-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 25px;
-  padding-top: 17px;
+  margin-top: 23px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
   color: var(--text);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
-.achievement-card-bottom svg {
+.achievement-card-bottom svg,
+.leadership-card-bottom svg {
   color: var(--accent);
 }
 
-/* CTA */
+/* View Details link */
+
+.achievement-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 0.2s ease;
+}
+
+.achievement-details-link:hover {
+  gap: 10px;
+}
+
+.achievement-details-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* ==============================
+   LEADERSHIP SECTION
+============================== */
+
+.leadership-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 65px 24px 100px;
+}
+
+.leadership-heading {
+  margin-bottom: 38px;
+}
+
+/* Highlights */
+
+.leadership-highlights {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 0 45px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface, #ffffff);
+}
+
+.leadership-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.leadership-highlight strong {
+  color: var(--accent);
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  line-height: 1.3;
+}
+
+.leadership-highlight span {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+/* Leadership cards */
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.leadership-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface, #ffffff);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.leadership-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-border);
+  box-shadow: 0 12px 30px rgba(41, 39, 34, 0.06);
+}
+
+.leadership-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.leadership-number {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.leadership-description {
+  flex: 1;
+  color: var(--text);
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+/* Card highlights */
+
+.leadership-card-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 24px;
+  padding: 15px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+}
+
+.leadership-card-highlight strong {
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.leadership-card-highlight span {
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+/* Tags */
+
+.leadership-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.leadership-tags span {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 0.75rem;
+}
+
+/* ==============================
+   CTA
+============================== */
 
 .achievements-cta {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  padding: 65px 24px 100px;
+  padding: 60px 24px 100px;
   text-align: center;
 }
 
@@ -194,25 +373,35 @@
   margin-bottom: 28px;
   color: var(--text-h);
   font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.4;
 }
 
-/* Tablet */
+/* ==============================
+   TABLET
+============================== */
 
 @media (max-width: 768px) {
   .achievements-hero {
-    padding: 85px 22px 65px;
+    padding: 85px 22px 60px;
   }
 
-  .achievements-section {
-    padding: 45px 22px 75px;
+  .achievements-section,
+  .leadership-section {
+    padding: 65px 22px 75px;
   }
 
-  .achievements-grid {
+  .achievements-grid,
+  .leadership-grid {
     gap: 16px;
   }
 
-  .achievement-card {
+  .achievement-card,
+  .leadership-card {
     padding: 22px;
+  }
+
+  .leadership-highlights {
+    padding: 22px 15px;
   }
 
   .achievements-cta {
@@ -220,32 +409,38 @@
   }
 }
 
-/* Mobile */
+/* ==============================
+   MOBILE
+============================== */
 
 @media (max-width: 560px) {
   .achievements-hero {
-    padding: 70px 18px 55px;
+    padding: 70px 18px 50px;
   }
 
   .achievements-hero p {
     font-size: 0.95rem;
   }
 
-  .achievements-section {
-    padding: 35px 18px 60px;
+  .achievements-section,
+  .leadership-section {
+    padding: 55px 18px 60px;
   }
 
-  .achievements-grid {
+  .achievements-grid,
+  .leadership-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
   }
 
-  .achievement-card {
+  .achievement-card,
+  .leadership-card {
     padding: 22px;
   }
 
-  .achievement-card-top {
-    margin-bottom: 22px;
+  .leadership-highlights {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 24px 15px;
   }
 
   .achievements-cta {
@@ -253,10 +448,22 @@
   }
 }
 
-/* Reduced motion */
+/* ==============================
+   REDUCED MOTION
+============================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .achievement-card {
+  .achievement-card,
+  .leadership-card {
+    transition: none;
+  }
+
+  .achievement-card:hover,
+  .leadership-card:hover {
+    transform: none;
+  }
+
+  .achievement-details-link {
     transition: none;
   }
 }

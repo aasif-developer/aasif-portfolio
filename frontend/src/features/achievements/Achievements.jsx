@@ -5,10 +5,19 @@ import {
   Award,
   Code2,
   Medal,
+  Users,
+  Mic2,
+  Lightbulb,
+  Handshake,
   ArrowUpRight,
 } from "lucide-react";
 
-import achievementsData from "./achievementsData";
+import {
+  achievementsData,
+  leadershipData,
+  leadershipHighlights,
+} from "./achievementsData";
+
 import "./achievements.css";
 
 const achievementIcons = {
@@ -18,9 +27,17 @@ const achievementIcons = {
   medal: Medal,
 };
 
+const leadershipIcons = {
+  users: Users,
+  mic: Mic2,
+  lightbulb: Lightbulb,
+  handshake: Handshake,
+};
+
 function Achievements() {
   return (
     <main className="achievements-page">
+
       {/* Hero */}
       <section className="achievements-hero">
         <span className="achievements-eyebrow">
@@ -33,18 +50,21 @@ function Achievements() {
 
         <p>
           Every milestone represents an opportunity to learn,
-          challenge myself and grow through technology.
+          challenge myself and grow through technology,
+          leadership and meaningful experiences.
         </p>
       </section>
 
-      {/* Achievement cards */}
+      {/* Achievements */}
       <section className="achievements-section">
         <div className="achievements-heading">
           <span>MY JOURNEY</span>
+
           <h2>Milestones worth sharing.</h2>
+
           <p>
             A collection of hackathon experiences, recognitions
-            and milestones from my journey.
+            and milestones throughout my academic journey.
           </p>
         </div>
 
@@ -75,10 +95,105 @@ function Achievements() {
 
                 <h4>{item.subtitle}</h4>
 
-                <p>{item.description}</p>
+                <p className="achievement-description">
+                  {item.description}
+                </p>
 
                 <div className="achievement-card-bottom">
                   <span>{item.year}</span>
+
+                  {item.detailsUrl && (
+                    <a
+                      href={item.detailsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="achievement-details-link"
+                      aria-label={`View details for ${item.title}`}
+                    >
+                      View Details
+                      <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Leadership & Campus Involvement */}
+      <section className="leadership-section">
+
+        <div className="leadership-heading">
+          <span>LEADERSHIP & CAMPUS INVOLVEMENT</span>
+
+          <h2>Leading beyond technology.</h2>
+
+          <p>
+            Beyond writing code, I believe in bringing people
+            together, taking initiative and creating meaningful
+            experiences through teamwork and leadership.
+          </p>
+        </div>
+
+        {/* Highlights */}
+        <div className="leadership-highlights">
+          {leadershipHighlights.map((item) => (
+            <div
+              className="leadership-highlight"
+              key={item.label}
+            >
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Leadership Cards */}
+        <div className="leadership-grid">
+          {leadershipData.map((item) => {
+            const Icon = leadershipIcons[item.icon];
+
+            return (
+              <article
+                className="leadership-card"
+                key={item.id}
+              >
+                <div className="leadership-card-top">
+                  <span className="leadership-number">
+                    {item.number}
+                  </span>
+
+                  <span className="leadership-icon">
+                    <Icon size={23} strokeWidth={1.7} />
+                  </span>
+                </div>
+
+                <span className="leadership-category">
+                  {item.category}
+                </span>
+
+                <h3>{item.title}</h3>
+
+                <h4>{item.role}</h4>
+
+                <p className="leadership-description">
+                  {item.description}
+                </p>
+
+                <div className="leadership-card-highlight">
+                  <strong>{item.highlight}</strong>
+                  <span>{item.highlightLabel}</span>
+                </div>
+
+                <div className="leadership-tags">
+                  {item.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+
+                <div className="leadership-card-bottom">
+                  <span>Campus Experience</span>
                   <ArrowUpRight size={18} />
                 </div>
               </article>
@@ -91,15 +206,18 @@ function Achievements() {
       <section className="achievements-cta">
         <p>BEYOND THE MILESTONES</p>
 
-        <h2>Leadership is part of my journey.</h2>
+        <h2>
+          Let's create something meaningful together.
+        </h2>
 
         <Link
-          to="/leadership"
+          to="/contact"
           className="button button-primary"
         >
-          Discover My Leadership <span>→</span>
+          Let's Connect <span>→</span>
         </Link>
       </section>
+
     </main>
   );
 }
