@@ -103,7 +103,7 @@ function Footer() {
           </p>
 
           <p>Designed & Developed with care.</p>
-        </div>
+        </div>6
       </div>
     </footer>
   );

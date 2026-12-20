@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import Lanyard from "./Lanyard";
 import MeteorGrid from "../../components/ui/MeteorGridBackground";
+import QuickGlanceRibbon from "./QuickGlanceRibbon";
 
 import {
   heroData,
-  highlights,
   lanyardData,
   aboutData,
 } from "./aboutData";
@@ -74,46 +74,6 @@ function Hero() {
    QUICK HIGHLIGHTS
 ================================= */
 
-function QuickHighlights() {
-  return (
-    <section className="quick-highlights">
-      <div className="quick-highlights-container">
-        <p className="section-label">
-          A QUICK GLANCE
-        </p>
-
-        <h2>
-          Beyond <span>the Code.</span>
-        </h2>
-
-        <div className="highlights-orbit">
-          <div className="orbit-track">
-            {highlights.map((item, index) => (
-              <div
-                className={`orbit-position orbit-position-${index + 1}`}
-                key={item.label}
-              >
-                <article className="orbit-card">
-                  <div className="orbit-card-content">
-                    <h3>{item.value}</h3>
-                    <p>{item.label}</p>
-                    <span>{item.detail}</span>
-                  </div>
-                </article>
-              </div>
-            ))}
-          </div>
-
-          <div className="orbit-center">
-            <span>MORE THAN</span>
-            <strong>CODE.</strong>
-            <span>REAL EXPERIENCES</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* =================================
    ABOUT INTRODUCTION
@@ -321,7 +281,7 @@ function About() {
 
       <Hero />
 
-      <QuickHighlights />
+      <QuickGlanceRibbon />
 
       <div className="home-about-content">
         <AboutHero />

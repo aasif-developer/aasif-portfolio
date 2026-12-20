@@ -60,6 +60,11 @@ export const highlights = [
     label: "Events Organized",
     detail: "Workshops and college events",
   },
+    {
+    value: "1,500+",
+    label: "Event Audience",
+    detail: "Handled across events",
+  },
 ];
 
 /* =================================
