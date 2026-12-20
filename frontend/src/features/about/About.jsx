@@ -1,6 +1,6 @@
-
 import { Link } from "react-router-dom";
 import Lanyard from "./Lanyard";
+import MeteorGrid from "../../components/ui/MeteorGridBackground";
 
 import {
   heroData,
@@ -18,6 +18,10 @@ import "./about.css";
 function Hero() {
   return (
     <section className="hero" id="home">
+      <div className="hero-welcome" aria-hidden="true">
+        <span className="hero-welcome-small">WELCOME TO MY</span>
+        <span className="hero-welcome-big">PORTFOLIO</span>
+      </div>
       <div className="hero-container">
         <div className="hero-content">
           <p className="hero-greeting">
@@ -275,10 +279,10 @@ function AboutCTA() {
 
       <p>{aboutData.cta.description}</p>
 
-      <Link to="/skills" className="about-cta-link">
-  {aboutData.cta.buttonText}
-  <span aria-hidden="true"> →</span>
-</Link>
+      <Link to="/projects" className="about-cta-link">
+        {aboutData.cta.buttonText}
+        <span aria-hidden="true"> →</span>
+      </Link>
     </section>
   );
 }
@@ -290,6 +294,31 @@ function AboutCTA() {
 function About() {
   return (
     <main className="home-page">
+      {/* FULL-PAGE METEOR GRID BACKGROUND (light champagne floor) */}
+      <MeteorGrid
+        className="about-meteor-grid"
+        backgroundColor="#F7F5F0"
+        blockColor="#E8D9B0"
+        glowColor="#D9BC72"
+        scanColor="#F2DC96"
+        meteorColor="#B8955A"
+        shardColor="#D4B87A"
+        fieldHeight={0.75}
+        waves={2}
+        waveDuration={7}
+        waveWidth={12}
+        waveLift={0.22}
+        wallGlow={0.3}
+        meteors={true}
+        meteorInterval={3}
+        meteorFlight={1.8}
+        clickPulse={false}
+        parallax={0.2}
+        bloom={0.25}
+        vignette={0.12}
+        riseIn={true}
+      />
+
       <Hero />
 
       <QuickHighlights />

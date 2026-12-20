@@ -1,23 +1,30 @@
-
 /* =========================================
    COMBINED HOME + ABOUT PAGE
-   IVORY + CHAMPAGNE GOLD + CHARCOAL
+   BRIGHT WHITE + CHAMPAGNE GOLD
+   Text sits on small, tight, 86% white
+   backings so the 3D floor stays visible.
 ========================================= */
 
 .home-page {
-  --home-bg: #f7f5f0;
+  --home-bg: #fdfcf9;
   --home-surface: #ffffff;
-  --home-card: #f1eee7;
-  --home-text: #252525;
-  --home-muted: #625e56;
-  --home-accent: #b6975d;
-  --home-accent-dark: #8f713f;
-  --home-border: #e7e1d6;
+  --home-text: #26221b;
+  --home-muted: #4f493d;
+  --home-accent: #b8955a;
+  --home-accent-dark: #8f6f33;
+  --home-border: rgba(184, 149, 90, 0.32);
+
+  /* Backings: fitted behind text, crisp edges, no blur */
+  --home-backing: rgba(255, 255, 255, 0.75);
+  --home-backing-card: rgba(255, 255, 255, 0.9);
+  --home-backing-edge: rgba(184, 149, 90, 0.55);
 
   width: 100%;
   min-width: 0;
+  position: relative;
+  isolation: isolate;
   overflow-x: clip;
-  background: var(--home-bg);
+  background: transparent;
   color: var(--home-text);
   box-sizing: border-box;
 }
@@ -29,12 +36,17 @@
 }
 
 /* =========================================
-   SHARED EYEBROWS
+   SHARED EYEBROWS (small white pills)
 ========================================= */
 
 .home-page .section-label,
 .home-page .about-eyebrow {
+  display: inline-block;
   margin: 0 0 14px;
+  padding: 4px 14px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 999px;
+  background: var(--home-backing);
   color: var(--home-accent-dark);
   font-size: 12px;
   font-weight: 700;
@@ -48,11 +60,55 @@
 ========================================= */
 
 .home-page .hero {
+  position: relative;
   width: 100%;
   padding: clamp(55px, 8vw, 100px) 24px;
-  background: var(--home-bg);
+  background: transparent;
 }
 
+/* "WELCOME TO MY PORTFOLIO" over the sky / strap area */
+.home-page .hero-welcome {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-page .hero-welcome-small {
+  padding: 4px 18px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 999px;
+  background: var(--home-backing-card);
+  color: #4a3512;
+  font-size: clamp(13px, 2.2vw, 20px);
+  font-weight: 800;
+  letter-spacing: 6px;
+  text-indent: 6px;
+}
+
+.home-page .hero-welcome-big {
+  font-size: clamp(40px, 8.5vw, 88px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: clamp(2px, 1vw, 8px);
+  background: linear-gradient(135deg, #4a3512, #8f6f33 50%, #3a2a0e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 2px 14px rgba(255, 255, 255, 0.7));
+}
+
+/* RESTORED: the two-column hero grid (text card + lanyard) */
 .home-page .hero-container {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
@@ -63,12 +119,20 @@
   margin: 0 auto;
 }
 
+/* Hero card: 86% white, no blur, so the floor shows through */
 .home-page .hero-content {
+  position: relative;
+  z-index: 1;
   min-width: 0;
+  padding: clamp(20px, 2.6vw, 30px);
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 18px;
+  background: var(--home-backing);
+  box-shadow: 0 10px 30px rgba(60, 48, 25, 0.1);
 }
 
 .home-page .hero-greeting {
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   color: var(--home-accent-dark);
   font-size: 14px;
   font-weight: 700;
@@ -76,7 +140,7 @@
 }
 
 .home-page .hero-content h1 {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   color: var(--home-text);
   font-size: clamp(36px, 5.5vw, 66px);
   line-height: 1.12;
@@ -85,12 +149,17 @@
   overflow-wrap: anywhere;
 }
 
-.home-page .hero-content h1 span {
-  color: var(--home-accent-dark);
+/* Gold gradient on the highlighted words */
+.home-page .hero-content h1 span,
+.home-page .about-hero h2 span {
+  background: linear-gradient(135deg, #a8803a, #c9a45c 55%, #8f6f33);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .home-page .hero-content h2 {
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   color: var(--home-muted);
   font-size: clamp(21px, 3vw, 29px);
   line-height: 1.3;
@@ -102,7 +171,7 @@
   margin: 0;
   color: var(--home-muted);
   font-size: 16px;
-  line-height: 1.9;
+  line-height: 1.85;
 }
 
 /* =========================================
@@ -114,7 +183,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 24px;
-  margin-top: 34px;
+  margin-top: 28px;
 }
 
 .home-page .hero-socials a {
@@ -173,7 +242,7 @@
   width: 100%;
   padding: clamp(55px, 8vw, 90px) 24px 100px;
   border-top: 1px solid var(--home-border);
-  background: var(--home-bg);
+  background: transparent;
 }
 
 .home-page .quick-highlights-container {
@@ -184,7 +253,14 @@
 }
 
 .home-page .quick-highlights h2 {
-  margin: 12px 0 65px;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 65px;
+  padding: 6px 20px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 12px;
+  background: var(--home-backing);
   color: var(--home-text);
   font-size: clamp(30px, 4vw, 44px);
   letter-spacing: -1px;
@@ -277,10 +353,10 @@
   width: 100%;
   min-height: 105px;
   padding: 13px 10px;
-  border: 1px solid var(--home-border);
+  border: 1px solid var(--home-backing-edge);
   border-radius: 15px;
-  background: var(--home-surface);
-  box-shadow: 0 8px 25px rgba(37, 37, 37, 0.045);
+  background: var(--home-backing-card);
+  box-shadow: 0 8px 25px rgba(60, 48, 25, 0.1);
   animation: home-orbit-counter 38s linear infinite;
   transition:
     border-color 0.25s ease,
@@ -289,7 +365,7 @@
 
 .home-page .orbit-card:hover {
   border-color: var(--home-accent);
-  box-shadow: 0 10px 28px rgba(182, 151, 93, 0.13);
+  box-shadow: 0 10px 28px rgba(184, 149, 90, 0.25);
 }
 
 .home-page .orbit-card-content h3 {
@@ -327,10 +403,10 @@
   gap: 6px;
   width: 170px;
   height: 170px;
-  border: 1px solid var(--home-border);
+  border: 1px solid var(--home-backing-edge);
   border-radius: 50%;
-  background: var(--home-surface);
-  box-shadow: 0 10px 35px rgba(37, 37, 37, 0.055);
+  background: var(--home-backing-card);
+  box-shadow: 0 10px 35px rgba(60, 48, 25, 0.1);
 }
 
 .home-page .orbit-center span {
@@ -388,12 +464,20 @@
 .home-page .about-hero {
   padding: 75px 15px 65px;
   border-top: 1px solid var(--home-border);
+  background: transparent;
   text-align: center;
   scroll-margin-top: 100px;
 }
 
 .home-page .about-hero h2 {
-  margin: 0 0 20px;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  padding: 6px 22px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 14px;
+  background: var(--home-backing);
   color: var(--home-text);
   font-size: clamp(38px, 5vw, 58px);
   font-weight: 800;
@@ -401,13 +485,14 @@
   letter-spacing: -2px;
 }
 
-.home-page .about-hero h2 span {
-  color: var(--home-accent-dark);
-}
-
 .home-page .about-hero-subtitle {
+  width: fit-content;
   max-width: 720px;
   margin: 0 auto;
+  padding: 10px 18px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 12px;
+  background: var(--home-backing);
   color: var(--home-muted);
   font-size: 17px;
   line-height: 1.9;
@@ -430,7 +515,14 @@
 }
 
 .home-page .about-section-heading h2 {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
+  padding: 6px 18px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 12px;
+  background: var(--home-backing);
   color: var(--home-text);
   font-size: clamp(27px, 3.5vw, 39px);
   font-weight: 750;
@@ -442,17 +534,28 @@
    JOURNEY
 ========================================= */
 
+.home-page .about-journey {
+  background: transparent;
+}
+
 .home-page .about-journey-content {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .home-page .about-journey-content p {
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 12px;
+  background: var(--home-backing);
   color: var(--home-muted);
   font-size: 16px;
-  line-height: 1.95;
+  line-height: 1.9;
 }
 
 /* =========================================
@@ -480,9 +583,10 @@
   min-width: 0;
   min-height: 235px;
   padding: 25px;
-  border: 1px solid var(--home-border);
+  border: 1px solid var(--home-backing-edge);
   border-radius: 15px;
-  background: var(--home-surface);
+  background: var(--home-backing-card);
+  box-shadow: 0 8px 25px rgba(60, 48, 25, 0.08);
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
@@ -492,7 +596,7 @@
 .home-page .about-education-card:hover {
   transform: translateY(-3px);
   border-color: var(--home-accent);
-  box-shadow: 0 10px 25px rgba(37, 37, 37, 0.045);
+  box-shadow: 0 12px 30px rgba(184, 149, 90, 0.22);
 }
 
 .home-page .about-education-main {
@@ -573,9 +677,10 @@
 .home-page .about-beyond-card {
   min-width: 0;
   padding: 25px;
-  border: 1px solid var(--home-border);
+  border: 1px solid var(--home-backing-edge);
   border-radius: 14px;
-  background: var(--home-surface);
+  background: var(--home-backing-card);
+  box-shadow: 0 8px 25px rgba(60, 48, 25, 0.08);
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
@@ -585,7 +690,7 @@
 .home-page .about-beyond-card:hover {
   transform: translateY(-3px);
   border-color: var(--home-accent);
-  box-shadow: 0 10px 25px rgba(37, 37, 37, 0.045);
+  box-shadow: 0 12px 30px rgba(184, 149, 90, 0.22);
 }
 
 .home-page .about-card-number {
@@ -617,15 +722,21 @@
 
 .home-page .about-looking-ahead {
   margin: 25px 0 0;
-  padding: 55px 35px;
-  border: 1px solid var(--home-border);
-  border-radius: 18px;
-  background: var(--home-card);
+  padding: 55px 20px;
+  border: 0;
+  background: transparent;
   text-align: center;
 }
 
 .home-page .about-looking-ahead h2 {
-  margin: 0 0 18px;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 18px;
+  padding: 6px 22px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 14px;
+  background: var(--home-backing);
   color: var(--home-text);
   font-size: clamp(27px, 4vw, 42px);
   font-weight: 750;
@@ -634,8 +745,13 @@
 }
 
 .home-page .about-looking-ahead > p:last-child {
+  width: fit-content;
   max-width: 720px;
   margin: 0 auto;
+  padding: 10px 18px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 12px;
+  background: var(--home-backing);
   color: var(--home-muted);
   font-size: 15px;
   line-height: 1.9;
@@ -647,11 +763,19 @@
 
 .home-page .about-cta {
   padding: 75px 20px 10px;
+  background: transparent;
   text-align: center;
 }
 
 .home-page .about-cta h2 {
-  margin: 0 0 16px;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 6px 22px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 14px;
+  background: var(--home-backing);
   color: var(--home-text);
   font-size: clamp(28px, 4vw, 42px);
   font-weight: 750;
@@ -660,13 +784,19 @@
 }
 
 .home-page .about-cta > p:not(.about-eyebrow) {
+  width: fit-content;
   max-width: 650px;
   margin: 0 auto 27px;
+  padding: 10px 18px;
+  border: 1px solid var(--home-backing-edge);
+  border-radius: 12px;
+  background: var(--home-backing);
   color: var(--home-muted);
   font-size: 15px;
   line-height: 1.8;
 }
 
+/* Champagne gold button with dark text */
 .home-page .about-cta-link {
   display: inline-flex;
   align-items: center;
@@ -674,23 +804,26 @@
   gap: 12px;
   min-height: 50px;
   padding: 15px 27px;
-  border: 1px solid var(--home-accent);
+  border: 1px solid #b8955a;
   border-radius: 8px;
-  background: var(--home-accent);
-  color: #252525;
+  background: #c9a45c;
+  color: #26221b;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
+  box-shadow: 0 6px 18px rgba(184, 149, 90, 0.3);
   transition:
     background 0.25s ease,
     border-color 0.25s ease,
+    box-shadow 0.25s ease,
     transform 0.25s ease;
 }
 
 .home-page .about-cta-link:hover {
   transform: translateY(-2px);
-  border-color: #d1b77f;
-  background: #d1b77f;
+  border-color: #d4b87a;
+  background: #d4b87a;
+  box-shadow: 0 10px 24px rgba(184, 149, 90, 0.4);
 }
 
 /* =========================================
@@ -727,6 +860,7 @@
   }
 
   .home-page .hero-content {
+    padding: 22px 18px;
     text-align: center;
   }
 
@@ -816,13 +950,16 @@
   .home-page .orbit-center {
     grid-column: 1 / -1;
     grid-row: 1;
-    width: 100%;
+    justify-self: center;
+    width: fit-content;
+    min-width: 200px;
     height: auto;
     min-height: 76px;
     margin-bottom: 2px;
+    padding: 10px 24px;
     gap: 3px;
-    border-radius: 12px;
-    background: transparent;
+    border-radius: 14px;
+    background: var(--home-backing);
     box-shadow: none;
   }
 
@@ -860,7 +997,7 @@
   }
 
   .home-page .about-looking-ahead {
-    padding: 45px 25px;
+    padding: 45px 15px;
   }
 
   .home-page .about-cta {
@@ -924,11 +1061,13 @@
   }
 
   .home-page .about-hero h2 {
+    padding: 5px 14px;
     font-size: clamp(35px, 9vw, 46px);
     letter-spacing: -1.5px;
   }
 
   .home-page .about-hero-subtitle {
+    padding: 8px 12px;
     font-size: 14px;
     line-height: 1.8;
   }
@@ -939,14 +1078,16 @@
   }
 
   .home-page .about-section-heading h2 {
+    padding: 5px 14px;
     font-size: 29px;
   }
 
   .home-page .about-journey-content {
-    gap: 15px;
+    gap: 12px;
   }
 
   .home-page .about-journey-content p {
+    padding: 8px 12px;
     font-size: 14px;
     line-height: 1.85;
   }
@@ -966,15 +1107,16 @@
 
   .home-page .about-looking-ahead {
     margin-top: 15px;
-    padding: 38px 20px;
-    border-radius: 15px;
+    padding: 38px 10px;
   }
 
   .home-page .about-looking-ahead h2 {
+    padding: 5px 14px;
     font-size: 28px;
   }
 
   .home-page .about-looking-ahead > p:last-child {
+    padding: 8px 12px;
     font-size: 13px;
   }
 
@@ -983,10 +1125,12 @@
   }
 
   .home-page .about-cta h2 {
+    padding: 5px 14px;
     font-size: 28px;
   }
 
   .home-page .about-cta > p:not(.about-eyebrow) {
+    padding: 8px 12px;
     font-size: 13px;
   }
 
@@ -1005,9 +1149,30 @@
     padding: 38px 16px;
   }
 
+  /* Welcome text: moved here from the broken nested block */
+  .home-page .hero-welcome {
+    top: 10px;
+  }
+
+  .home-page .hero-welcome-small {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-indent: 4px;
+  }
+
+  .home-page .hero-welcome-big {
+    font-size: clamp(34px, 10vw, 48px);
+    letter-spacing: 3px;
+  }
+
   .home-page .hero-lanyard {
     max-width: 310px;
     height: 390px;
+  }
+
+  .home-page .hero-content {
+    padding: 20px 16px;
+    border-radius: 16px;
   }
 
   .home-page .hero-content h1 {
@@ -1025,7 +1190,7 @@
 
   .home-page .hero-socials {
     gap: 18px;
-    margin-top: 26px;
+    margin-top: 24px;
   }
 
   .home-page .hero-socials a {
@@ -1038,6 +1203,7 @@
 
   .home-page .quick-highlights h2 {
     margin-bottom: 28px;
+    padding: 5px 14px;
     font-size: 30px;
   }
 
@@ -1141,6 +1307,49 @@
   .home-page .about-education-card,
   .home-page .about-beyond-card,
   .home-page .about-cta-link {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   METEOR GRID BACKGROUND
+========================================= */
+
+.home-page .about-meteor-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Keep all page content above the background renderer. */
+.home-page > :not(.about-meteor-grid) {
+  position: relative;
+  z-index: 1;
+}
+
+/* The grid canvas must fill its fixed background wrapper. */
+.home-page .about-meteor-grid .meteor-grid-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep the vignette decorative and non-interactive. */
+.home-page .about-meteor-grid .meteor-grid-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .about-meteor-grid .meteor-grid-canvas {
     transition: none !important;
   }
 }

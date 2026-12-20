@@ -3,8 +3,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-
-
 const CARD_SIZES = {
   portrait: [1.6, 2.25],
   landscape: [2.25, 1.6]
@@ -35,6 +33,9 @@ const FINISHES = {
 const BAND_COLUMNS = [0, 0.07, 0.93, 1];
 const BAND_BEND = [-0.95, -0.28, 0.28, 0.95];
 const FLIP_SPIN = 9;
+
+// Strength of the slow left-to-right sway, in world units per second squared at sway = 1
+const SWAY_ACCEL = 8;
 
 const FOIL_VERTEX_HEAD = `
 varying vec2 vFoilUv;
@@ -423,12 +424,32 @@ const drawFitted = (ctx, image, width, height, fit) => {
   ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
 };
 
-const paintFace = (canvas, image, color, fit) => {
+// Pushes every color value at or below `point` (0 to 0.5) down to pure black, then stretches the rest to keep the
+// highlights. This turns the dark grey backdrop of a photo into true black without touching the bright areas.
+const crushBlacks = (ctx, width, height, point) => {
+  try {
+    const frame = ctx.getImageData(0, 0, width, height);
+    const data = frame.data;
+    const scale = 1 / (1 - point);
+    for (let i = 0; i < data.length; i += 4) {
+      for (let c = 0; c < 3; c++) {
+        const v = (data[i + c] / 255 - point) * scale;
+        data[i + c] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255;
+      }
+    }
+    ctx.putImageData(frame, 0, 0);
+  } catch {
+    // A cross-origin picture cannot be read back; it is shown as it is.
+  }
+};
+
+const paintFace = (canvas, image, color, fit, blackPoint) => {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   ctx.fillStyle = toCss(color);
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   if (image) drawFitted(ctx, image, canvas.width, canvas.height, fit);
+  if (blackPoint > 0) crushBlacks(ctx, canvas.width, canvas.height, clamp(blackPoint, 0, 0.5));
 };
 
 const paintStrap = (canvas, image, color) => {
@@ -616,6 +637,9 @@ const stepSimulation = (sim, dt, physics, time) => {
   const { nodes, previous, velocities, body } = sim;
   const windX = physics.breeze * (Math.sin(time * 0.53) * 0.7 + Math.sin(time * 1.31 + 1.7) * 0.3) * 3;
   const windZ = physics.breeze * Math.sin(time * 0.37 + 0.6) * 2;
+  // A slow, steady left-to-right push on the whole tag; it is far slower than the tag's own swing, so it
+  // leans the tag gently from side to side instead of shaking it
+  const swayX = physics.sway * SWAY_ACCEL * (0.75 * Math.sin(time * 1.1) + 0.25 * Math.sin(time * 0.47 + 1.3));
   const grab = sim.grab;
   const pin = scratch.pin;
   const nodeDrag = Math.exp(-physics.nodeDrag * h);
@@ -626,7 +650,7 @@ const stepSimulation = (sim, dt, physics, time) => {
     for (let i = 1; i < JOINTS; i++) {
       const v = velocities[i];
       v.y -= physics.gravity * h;
-      v.x += windX * h;
+      v.x += (windX + swayX) * h;
       v.z += windZ * h;
       previous[i].copy(nodes[i]);
       nodes[i].addScaledVector(v, h);
@@ -658,7 +682,7 @@ const stepSimulation = (sim, dt, physics, time) => {
       body.angular.addScaledVector(up, (physics.twist * (sim.turn - sim.twist) - physics.twistDamping * spin) * h);
     }
     body.velocity.y -= physics.gravity * h;
-    body.velocity.x += windX * 0.35 * h;
+    body.velocity.x += (windX * 0.35 + swayX) * h;
     body.velocity.z += windZ * 0.35 * h;
     body.position.addScaledVector(body.velocity, h);
     rotateBody(body.quaternion, scratch.f.copy(body.angular).multiplyScalar(h));
@@ -706,6 +730,7 @@ const Lanyard = ({
   backImage,
   imageFit = 'cover',
   cardColor = '#ffffff',
+  blackPoint = 0,
   orientation = 'portrait',
   finish = 'glossy',
   cornerRadius = 0.3,
@@ -720,6 +745,11 @@ const Lanyard = ({
   damping = 0.5,
   elasticity = 0.5,
   breeze = 0.5,
+  sway = 0.5,
+  flipEvery = 6,
+  boundsSelector = '',
+  reachX = 700,
+  reachDown = 140,
   interactive = true,
   intro = true,
   className = '',
@@ -734,6 +764,7 @@ const Lanyard = ({
     backImage,
     imageFit: imageFit === 'contain' ? 'contain' : 'cover',
     cardColor,
+    blackPoint,
     orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
     finish,
     cornerRadius,
@@ -748,6 +779,11 @@ const Lanyard = ({
     damping,
     elasticity,
     breeze,
+    sway,
+    flipEvery,
+    boundsSelector,
+    reachX,
+    reachDown,
     interactive,
     intro
   };
@@ -774,6 +810,31 @@ const Lanyard = ({
     canvas.className = 'lanyard-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     container.appendChild(canvas);
+
+    // With a bounds element (for example the whole hero section) the canvas grows past the box it was given, so the
+    // tag can swing anywhere inside that area and the strap can reach the very top of it. The box itself still
+    // decides the size and place of the tag; only the drawing area is larger.
+    const boundsEl = (() => {
+      const selector = settingsRef.current.boundsSelector;
+      if (!selector) return null;
+      try {
+        return container.closest(selector);
+      } catch {
+        return null;
+      }
+    })();
+    const eventHost = boundsEl || container;
+    canvas.style.position = 'absolute';
+    canvas.style.display = 'block';
+    canvas.style.pointerEvents = boundsEl ? 'none' : 'auto';
+    // The page's global CSS caps canvases at max-width: 100%, which would squeeze the wider drawing area
+    canvas.style.maxWidth = 'none';
+    canvas.style.maxHeight = 'none';
+    if (boundsEl) {
+      container.style.position = 'relative';
+      container.style.overflow = 'visible';
+      container.style.zIndex = '2';
+    }
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
@@ -866,7 +927,9 @@ const Lanyard = ({
     const mouth = new THREE.Vector3();
     const tuck = new THREE.Vector3();
     const curve = new THREE.CatmullRomCurve3(controls, false, 'centripetal');
-    const view = { width: 1, height: 1 };
+    // `view` is the layout box; the canvas is that box plus the bleed on each side
+    const view = { width: 1, height: 1, canvasWidth: 1, canvasHeight: 1 };
+    const bleed = { left: 0, right: 0, top: 0, bottom: 0 };
     let layout = cardLayout('portrait', 0.3);
     let applied = {};
     let strapScale = STRAP_WIDTH;
@@ -874,6 +937,7 @@ const Lanyard = ({
     let raf = 0;
     let last = performance.now();
     let time = 0;
+    let autoClock = 0;
     let visible = true;
     let alive = true;
     let placed = false;
@@ -895,8 +959,8 @@ const Lanyard = ({
         frontTexture.dispose();
         backTexture.dispose();
       }
-      paintFace(frontCanvas, images.front, color, s.imageFit);
-      paintFace(backCanvas, images.back || images.front, color, s.imageFit);
+      paintFace(frontCanvas, images.front, color, s.imageFit, s.blackPoint);
+      paintFace(backCanvas, images.back || images.front, color, s.imageFit, s.blackPoint);
       frontTexture.needsUpdate = true;
       backTexture.needsUpdate = true;
       start();
@@ -921,13 +985,18 @@ const Lanyard = ({
       camera.aspect = aspect;
       camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
       camera.lookAt(0, 0, 0);
+      // The camera frames the layout box exactly as before; the canvas shows a larger window onto the same view
+      camera.setViewOffset(view.width, view.height, -bleed.left, -bleed.top, view.canvasWidth, view.canvasHeight);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
       foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
       foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
       const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
-      const anchorY = viewHeight / 2 + 0.2;
+      // The strap starts above the top edge of the canvas, so it is cut off right where the canvas begins: the
+      // bottom edge of the navbar when the canvas reaches the top of the hero
+      const unitsPerPixel = viewHeight / view.height;
+      const anchorY = viewHeight / 2 + bleed.top * unitsPerPixel + 0.3;
       const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
       const hangTop = cardTop + (layout.hangY - layout.height / 2);
       sim.anchor.set(anchorX, anchorY, 0);
@@ -954,7 +1023,18 @@ const Lanyard = ({
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = '';
       }
-      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+      const framingKey = [
+        layoutKey,
+        s.size,
+        s.anchor,
+        s.strapLength,
+        view.width,
+        view.height,
+        view.canvasWidth,
+        view.canvasHeight,
+        bleed.left,
+        bleed.top
+      ].join('|');
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
@@ -981,7 +1061,7 @@ const Lanyard = ({
           repaintStrap();
         });
       }
-      const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
+      const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}|${s.blackPoint}`;
       if (faceKey !== applied.faceKey) paintFaces();
       if (s.strapColor !== applied.strapColor) repaintStrap();
 
@@ -1009,7 +1089,7 @@ const Lanyard = ({
         clampMesh.geometry.dispose();
         clampMesh.geometry = buildClampGeometry(strapScale);
       }
-      canvas.style.touchAction = s.interactive ? 'pan-y' : 'auto';
+      canvas.style.touchAction = s.interactive && !boundsEl ? 'pan-y' : 'auto';
 
       applied = { layoutKey, framingKey, imageKey, faceKey, strapColor: s.strapColor, strapScale };
       start();
@@ -1124,33 +1204,9 @@ const Lanyard = ({
         twistDamping: 3,
         grip: 40,
         gripDamping: 6,
-        breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1)
+        breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1),
+        sway: reducedMotion ? 0 : clamp(s.sway, 0, 1)
       };
-    };
-
-    const tick = now => {
-      raf = 0;
-      if (!alive) return;
-      const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
-      last = now;
-      time += dt;
-      const current = physics();
-      stepSimulation(sim, dt, current, time);
-      const body = sim.body;
-      if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
-        sim.grab = null;
-        placeHanging(sim, layout, false);
-      }
-      render();
-      const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
-      if (visible && !resting) raf = requestAnimationFrame(tick);
-    };
-
-    const start = () => {
-      if (raf || !visible || !alive) return;
-      sim.calm = 0;
-      last = performance.now();
-      raf = requestAnimationFrame(tick);
     };
 
     const raycaster = new THREE.Raycaster();
@@ -1172,7 +1228,7 @@ const Lanyard = ({
     };
 
     const setCursor = value => {
-      if (canvas.style.cursor !== value) canvas.style.cursor = value;
+      if (eventHost.style.cursor !== value) eventHost.style.cursor = value;
     };
 
     const flip = point => {
@@ -1185,6 +1241,51 @@ const Lanyard = ({
       }
       sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
       body.angular.addScaledVector(up, FLIP_SPIN * direction);
+    };
+
+    // The tag turns over on its own every few seconds, front to back and back to front
+    const autoFlip = () => {
+      const body = sim.body;
+      const up = scratch.a.set(0, 1, 0).applyQuaternion(body.quaternion);
+      const direction = sim.turn > 0 ? -1 : 1;
+      sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
+      body.angular.addScaledVector(up, FLIP_SPIN * direction);
+    };
+
+    const tick = now => {
+      raf = 0;
+      if (!alive) return;
+      const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
+      last = now;
+      time += dt;
+      const current = physics();
+      const flipEvery = reducedMotion ? 0 : Math.max(0, Number(settingsRef.current.flipEvery) || 0);
+      if (flipEvery > 0 && !sim.grab) {
+        autoClock += dt;
+        if (autoClock >= flipEvery) {
+          autoClock = 0;
+          autoFlip();
+        }
+      } else {
+        autoClock = 0;
+      }
+      stepSimulation(sim, dt, current, time);
+      const body = sim.body;
+      if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
+        sim.grab = null;
+        placeHanging(sim, layout, false);
+      }
+      render();
+      const moving = current.breeze > 0 || current.sway > 0 || flipEvery > 0;
+      const resting = sim.calm > 1.2 && !sim.grab && !moving;
+      if (visible && !resting) raf = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (raf || !visible || !alive) return;
+      sim.calm = 0;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
     };
 
     const onPointerDown = event => {
@@ -1200,7 +1301,7 @@ const Lanyard = ({
         target: hit.point.clone()
       };
       press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
-      canvas.setPointerCapture?.(event.pointerId);
+      eventHost.setPointerCapture?.(event.pointerId);
       setCursor('grabbing');
       event.preventDefault();
       start();
@@ -1225,9 +1326,15 @@ const Lanyard = ({
       sim.grab = null;
       if (press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
       press = null;
-      canvas.releasePointerCapture?.(event.pointerId);
+      eventHost.releasePointerCapture?.(event.pointerId);
       setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
       start();
+    };
+
+    const onPointerLeave = () => {
+      if (sim.grab) return;
+      hovering = false;
+      setCursor('');
     };
 
     const onTouchStart = event => {
@@ -1236,24 +1343,50 @@ const Lanyard = ({
       if (pickCard()) event.preventDefault();
     };
 
-    canvas.addEventListener('pointerdown', onPointerDown);
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerup', onPointerUp);
-    canvas.addEventListener('pointercancel', onPointerUp);
-    canvas.addEventListener('lostpointercapture', onPointerUp);
-    canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+    eventHost.addEventListener('pointerdown', onPointerDown);
+    eventHost.addEventListener('pointermove', onPointerMove);
+    eventHost.addEventListener('pointerup', onPointerUp);
+    eventHost.addEventListener('pointercancel', onPointerUp);
+    eventHost.addEventListener('lostpointercapture', onPointerUp);
+    eventHost.addEventListener('pointerleave', onPointerLeave);
+    eventHost.addEventListener('touchstart', onTouchStart, { passive: false });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(view.width, view.height, false);
+      const s = settingsRef.current;
+      if (boundsEl) {
+        const c = container.getBoundingClientRect();
+        const b = boundsEl.getBoundingClientRect();
+        const reachX = Math.max(0, Number(s.reachX) || 0);
+        const reachDown = Math.max(0, Number(s.reachDown) || 0);
+        bleed.left = Math.max(0, Math.min(c.left - b.left, reachX));
+        bleed.right = Math.max(0, Math.min(b.right - c.right, reachX));
+        bleed.top = Math.max(0, c.top - b.top);
+        bleed.bottom = Math.max(0, Math.min(b.bottom - c.bottom, reachDown));
+      } else {
+        bleed.left = 0;
+        bleed.right = 0;
+        bleed.top = 0;
+        bleed.bottom = 0;
+      }
+      view.canvasWidth = Math.max(1, Math.round(view.width + bleed.left + bleed.right));
+      view.canvasHeight = Math.max(1, Math.round(view.height + bleed.top + bleed.bottom));
+      canvas.style.left = `${-bleed.left}px`;
+      canvas.style.top = `${-bleed.top}px`;
+      canvas.style.width = `${view.canvasWidth}px`;
+      canvas.style.height = `${view.canvasHeight}px`;
+      // A canvas that fills the whole hero is large, so it is drawn at a slightly lower resolution
+      const maxRatio = view.canvasWidth * view.canvasHeight > 1600000 ? 1.5 : 2;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxRatio));
+      renderer.setSize(view.canvasWidth, view.canvasHeight, false);
       apply();
       render();
     };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
+    if (boundsEl) resizeObserver.observe(boundsEl);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) start();
@@ -1274,12 +1407,14 @@ const Lanyard = ({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerup', onPointerUp);
-      canvas.removeEventListener('pointercancel', onPointerUp);
-      canvas.removeEventListener('lostpointercapture', onPointerUp);
-      canvas.removeEventListener('touchstart', onTouchStart);
+      eventHost.removeEventListener('pointerdown', onPointerDown);
+      eventHost.removeEventListener('pointermove', onPointerMove);
+      eventHost.removeEventListener('pointerup', onPointerUp);
+      eventHost.removeEventListener('pointercancel', onPointerUp);
+      eventHost.removeEventListener('lostpointercapture', onPointerUp);
+      eventHost.removeEventListener('pointerleave', onPointerLeave);
+      eventHost.removeEventListener('touchstart', onTouchStart);
+      eventHost.style.cursor = '';
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());

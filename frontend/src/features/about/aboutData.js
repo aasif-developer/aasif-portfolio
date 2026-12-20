@@ -1,4 +1,3 @@
-
 /* =================================
    HOME HERO DATA
 ================================= */
@@ -65,29 +64,47 @@ export const highlights = [
 
 /* =================================
    LANYARD CONFIGURATION
+   Pure black card, plain champagne-gold strap
+   that hangs from the navbar, gold clasp and ring.
+   The tag sways left and right and turns over
+   by itself to show the second photo.
 ================================= */
 
 export const lanyardData = {
   frontImage: "/frontpic.png",
   backImage: "/backpic.png",
-  strapImage: "/lanyard.png",
+
+  // strapImage removed: it carried the ChatGPT symbol.
+  // With no image, the strap is one uniform gold color.
 
   imageFit: "cover",
-  cardColor: "#353638",
+  cardColor: "#000000",
+  blackPoint: 0.2,
   orientation: "portrait",
   finish: "glossy",
   cornerRadius: 0.3,
-  size: 0.6,
+  size: 0.7,
   anchor: "center",
   strapLength: 0.5,
-  strapColor: "#353638",
+  strapColor: "#000000",
   strapWidth: 0.65,
-  metal: "silver",
+  metal: "gold",
 
-  gravity: 1,
-  damping: 0.5,
+  gravity: 0.5,
+  damping: 0.3,
   elasticity: 0.5,
-  breeze: 0.5,
+  breeze: 0.7,
+
+  // Automatic movement
+  sway: 0.8,
+  flipEvery: 4,
+
+  // Drawing area: the whole hero section (these are only upper limits,
+  // the hero edges decide), so the strap reaches the navbar and the
+  // tag stays visible wherever it is dragged
+  boundsSelector: ".hero",
+  reachX: 4000,
+  reachDown: 4000,
 
   interactive: true,
   intro: true,
@@ -176,10 +193,10 @@ export const aboutData = {
   },
 
   cta: {
-  eyebrow: "WHAT'S NEXT?",
-  title: "Ready to explore my technical skills?",
-  description:
-    "Discover the technologies, tools and skills I use to build digital solutions.",
-  buttonText: "See My Technical Skills",
-},
+    eyebrow: "WHAT'S NEXT?",
+    title: "Curious about what I create?",
+    description:
+      "Explore my projects and discover how I turn ideas into working solutions.",
+    buttonText: "Explore What I Build",
+  },
 };

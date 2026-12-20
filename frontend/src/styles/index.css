@@ -1,7 +1,6 @@
-
 /* =========================================
    GLOBAL THEME
-   IVORY + CHAMPAGNE GOLD + CHARCOAL
+   BRIGHT WHITE + CHAMPAGNE GOLD
 ========================================= */
 
 :root {
@@ -12,28 +11,28 @@
   --heading: system-ui, "Segoe UI", Roboto, sans-serif;
 
   /* Main Colors */
-  --bg: #f7f5ef;
+  --bg: #fdfcf9;
   --surface: #ffffff;
-  --surface-soft: #f0ece3;
+  --surface-soft: #f6f2ea;
 
   /* Text */
-  --text: #716d65;
-  --text-h: #292722;
+  --text: #5f594b;
+  --text-h: #26221b;
 
   /* Champagne Gold */
-  --accent: #a98b53;
-  --accent-dark: #8f713f;
-  --accent-light: #c5ad7d;
-  --accent-bg: rgba(169, 139, 83, 0.10);
-  --accent-border: rgba(169, 139, 83, 0.35);
+  --accent: #b8955a;
+  --accent-dark: #8f6f33;
+  --accent-light: #d4b87a;
+  --accent-bg: rgba(184, 149, 90, 0.12);
+  --accent-border: rgba(184, 149, 90, 0.4);
 
   /* Borders */
-  --border: #e6e0d5;
-  --border-strong: #d8cfbf;
+  --border: #ebe4d6;
+  --border-strong: #d9cbb0;
 
   /* Effects */
-  --shadow-sm: 0 4px 15px rgba(41, 39, 34, 0.04);
-  --shadow-md: 0 10px 30px rgba(41, 39, 34, 0.07);
+  --shadow-sm: 0 4px 15px rgba(38, 34, 27, 0.05);
+  --shadow-md: 0 10px 30px rgba(38, 34, 27, 0.09);
 
   /* Layout */
   --container-width: 1200px;
@@ -173,7 +172,7 @@ img {
 ========================================= */
 
 ::selection {
-  background: rgba(169, 139, 83, 0.22);
+  background: rgba(184, 149, 90, 0.25);
   color: var(--text-h);
 }
 
