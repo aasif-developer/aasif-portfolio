@@ -550,7 +550,7 @@ L.cw = U * (mobile ? 0.36 : 0.4);;
       goal = target();
       if (reduced) cur = goal;
       else {
-        const k = 1 - Math.exp(-dt / 110);
+        const k = 1 - Math.exp(-dt / 240);
         cur += (goal - cur) * k;
         if (Math.abs(goal - cur) < 0.00005) cur = goal;
       }
