@@ -157,7 +157,7 @@ const CSS = [
   ".hrh-root{position:relative;width:100%;isolation:isolate}",
   ".hrh-root img{max-width:none;display:block}",
   ".hrh-stage{position:sticky;overflow:hidden;width:100%;pointer-events:none}",
-  ".hrh-title{position:absolute;left:0;right:0;top:16%;z-index:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px;text-align:center}",
+  ".hrh-title{position:absolute;left:0;right:0;top:12%;z-index:6;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px;text-align:center}",
   ".hrh-eyebrow{padding:4px 14px;border:1px solid var(--home-backing-edge,rgba(184,149,90,.55));border-radius:999px;background:var(--home-backing,rgba(255,255,255,.75));color:var(--home-accent-dark,#8f6f33);font-size:12px;font-weight:700;letter-spacing:2px;line-height:1.6;text-transform:uppercase}",
   ".hrh-h{margin:0;padding:6px 20px;border:1px solid var(--home-backing-edge,rgba(184,149,90,.55));border-radius:12px;background:var(--home-backing,rgba(255,255,255,.75));color:var(--home-text,#26221b);font-size:clamp(30px,5vw,56px);font-weight:800;line-height:1.15;letter-spacing:-1px}",
   ".hrh-h span{color:var(--home-accent-dark,#8f6f33)}",
@@ -170,6 +170,8 @@ const CSS = [
   ".hrh-card-img{position:relative;overflow:visible}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}",
   ".hrh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+  ".hrh-grid-title{position:absolute;top:3.5%;left:0;right:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px;text-align:center;opacity:0;pointer-events:none}",
+  "@media (max-width:719px){.hrh-title{top:8%;gap:9px;padding:0 12px}.hrh-grid-title{top:3%;gap:7px;padding:0 10px}.hrh-h{font-size:clamp(27px,7.2vw,38px);padding:6px 12px;letter-spacing:-.7px}.hrh-eyebrow{font-size:10px;letter-spacing:1.5px;padding:4px 11px}}",
 ].join("\n");
 
 const px = (v) => v.toFixed(2) + "px";
@@ -204,6 +206,7 @@ export default function QuickGlanceRibbon({
   const groupRef = React.useRef(null);
   const screwRef = React.useRef(null);
   const titleRef = React.useRef(null);
+  const gridTitleRef = React.useRef(null);
   const gridRef = React.useRef(null);
 
   const [urls, setUrls] = React.useState([]);
@@ -292,6 +295,7 @@ export default function QuickGlanceRibbon({
     const group = groupRef.current;
     const screw = screwRef.current;
     const title = titleRef.current;
+    const gridTitle = gridTitleRef.current;
     const grid = gridRef.current;
     if (
       !urls.length ||
@@ -300,7 +304,8 @@ export default function QuickGlanceRibbon({
       !view ||
       !group ||
       !screw ||
-      !title ||
+            !title ||
+      !gridTitle ||
       !grid
     )
       return undefined;
@@ -326,6 +331,7 @@ export default function QuickGlanceRibbon({
       gridH: 0,
       top: 0,
       g: 0,
+      titleSpace: 0,
     };
 
     let cur = 0;
@@ -344,6 +350,13 @@ export default function QuickGlanceRibbon({
         : seg(p, PHASE.titleOut[0], PHASE.titleOut[1]);
       title.style.opacity = String(1 - tT);
       title.style.transform = "translateY(" + px(-tT * 24) + ")";
+      // Bring the section heading back as the final grid arrives.
+      const gridTitleT = easeOut(
+        seg(p, PHASE.grid[0], PHASE.grid[0] + 0.12)
+      );
+      gridTitle.style.opacity = String(gridTitleT);
+      gridTitle.style.transform =
+        "translateY(" + px((1 - gridTitleT) * 20) + ")";
 
       // helix
       const hx = helix(p);
@@ -352,7 +365,8 @@ export default function QuickGlanceRibbon({
       } else {
         group.style.visibility = "visible";
         const span = (L.pitch * ((n - 1) * L.dTheta)) / (Math.PI * 2);
-        const reach = H / 2 + span / 2 + L.ch * 1.6;
+        // Start the helix closer to the title so the opening scene does not feel empty.
+        const reach = H * 0.3 + span * 0.45 + L.ch * 0.8;
         const rise = reach - hx.rise * 2 * reach;
         const phi = hx.spin;
         const screwY = -(L.pitch * phi) / (Math.PI * 2);
@@ -391,11 +405,12 @@ export default function QuickGlanceRibbon({
 
       // grid
       const scrollY = gridScroll(p);
-      const avail = H - L.top - L.g;
-      const landY = H * 0.4;
+      const landY = H * 0.32;
+      const titleSpace = L.titleSpace;
+      const gridAvail = H - L.top - L.g - titleSpace;
       const endY =
-        L.gridH <= avail
-          ? L.top + (avail - L.gridH) / 2
+        L.gridH <= gridAvail
+          ? L.top + titleSpace + (gridAvail - L.gridH) / 2
           : H - L.g - L.gridH;
       const baseY = landY + (endY - landY) * scrollY;
 
@@ -463,13 +478,16 @@ export default function QuickGlanceRibbon({
       const mobile = W < 720;
       const g = Math.max(16, Math.min(32, W * 0.022));
       L.g = g;
+      L.titleSpace = mobile
+        ? Math.max(112, H * 0.17)
+        : Math.max(132, H * 0.18);
 
       // helix
-      const U = mobile
-  ? W
-  : Math.max(Math.min(W, H * 1.6), H * 0.62);
+            const U = mobile
+        ? W
+        : Math.max(Math.min(W, H * 1.6), H * 0.62);
 
-L.cw = U * (mobile ? 0.36 : 0.4);;
+      L.cw = U * (mobile ? 0.46 : 0.4);
       L.ch = L.cw / 1.5;
       L.dTheta = (Math.PI * 2) / HELIX.perTurn;
       L.R = L.cw / L.dTheta;
@@ -511,8 +529,8 @@ L.cw = U * (mobile ? 0.36 : 0.4);;
 
       // grid: 3 columns on desktop, 2 on phones, never wider than 1180px
       const cols = mobile ? 2 : 3;
-      const gx = mobile ? 12 : Math.round(g * 0.9);
-      const gy = mobile ? 12 : Math.round(g * 0.9);
+      const gx = mobile ? 8 : Math.round(g * 0.9);
+      const gy = mobile ? 10 : Math.round(g * 0.9);
       const gridW = Math.min(W - 2 * g, 1180);
       const left = (W - gridW) / 2;
       L.cols = cols;
@@ -627,6 +645,16 @@ L.cw = U * (mobile ? 0.36 : 0.4);;
               </div>
             </div>
           </div>
+        </div>
+        <div
+          ref={gridTitleRef}
+          className="hrh-grid-title"
+          aria-hidden="true"
+        >
+          <p className="hrh-eyebrow">{eyebrow}</p>
+          <h2 className="hrh-h">
+            {titleLead} <span>{titleAccent}</span>
+          </h2>
         </div>
 
         <div ref={gridRef} className="hrh-grid" aria-hidden="true">
