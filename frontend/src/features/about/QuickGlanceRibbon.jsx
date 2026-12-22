@@ -325,11 +325,9 @@ export default function QuickGlanceRibbon({
       top: 0,
       g: 0,
     };
-
     let cur = 0;
     let goal = 0;
     const shade = new Float32Array(slices.length).fill(-1);
-
     const draw = (force) => {
       const p = cur;
       const { W, H } = L;
@@ -388,10 +386,8 @@ export default function QuickGlanceRibbon({
           }
         }
       }
-
       // grid
       const baseY = L.gridY;
-
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i];
         const slot = L.slot[i];
