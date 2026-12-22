@@ -62,7 +62,7 @@
 .home-page .hero {
   position: relative;
   width: 100%;
-  padding: clamp(55px, 8vw, 100px) 24px;
+  padding: clamp(55px, 8vw, 90px) 24px 36px;
   background: transparent;
 }
 

@@ -274,7 +274,7 @@ function About() {
         meteorFlight={1.8}
         clickPulse={false}
         parallax={0.2}
-        bloom={0.25}
+        bloom={typeof window !== "undefined" && window.innerWidth < 768 ? 0 : 0.25}
         vignette={0.12}
         riseIn={true}
       />

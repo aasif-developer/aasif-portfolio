@@ -28,17 +28,19 @@ const easeSine = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
 
 /* Scroll windows of the story, 0 to 1 over the pinned distance. */
 const PHASE = {
-  titleOut: [0.3, 0.48],
-  helix: [0.02, 0.62],
-  grid: [0.53, 0.63],
-  gridStagger: 0.026,
-  gridScroll: [0.8, 1],
-  calmOut: [0.04, 0.2],
+  titleMove: [0.42, 0.56], // title slides from the middle up to sit over the grid
+  helix: [0.0, 0.65],
+  grid: [0.54, 0.62],
+  gridStagger: 0.02,
   calmIn: [0.42, 0.58],
 };
 
 /* Cards per helix turn, slices per card, rise per turn, tilts. */
 const HELIX = { perTurn: 7, slices: 4, pitch: 1.34, tiltZ: -17, tiltX: -9 };
+
+/* Phones draw each card as one flat piece: far fewer 3D layers. */
+const SLICES =
+  typeof window !== "undefined" && window.innerWidth < 720 ? 1 : HELIX.slices;
 
 const RIBBON_CARDS = 12; // cards on the ribbon (items repeat to fill it)
 
@@ -54,10 +56,6 @@ function helix(p) {
 function gridCard(p, i) {
   const a = PHASE.grid[0] + i * PHASE.gridStagger;
   return easeOut(seg(p, a, a + (PHASE.grid[1] - PHASE.grid[0])));
-}
-
-function gridScroll(p) {
-  return easeInOut(seg(p, PHASE.gridScroll[0], PHASE.gridScroll[1]));
 }
 
 /* ---------------------------------------------------------------
@@ -157,7 +155,7 @@ const CSS = [
   ".hrh-root{position:relative;width:100%;isolation:isolate}",
   ".hrh-root img{max-width:none;display:block}",
   ".hrh-stage{position:sticky;overflow:hidden;width:100%;pointer-events:none}",
-  ".hrh-title{position:absolute;left:0;right:0;top:12%;z-index:6;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px;text-align:center}",
+  ".hrh-title{position:absolute;left:0;right:0;top:0;z-index:0;will-change:transform;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px;text-align:center}",
   ".hrh-eyebrow{padding:4px 14px;border:1px solid var(--home-backing-edge,rgba(184,149,90,.55));border-radius:999px;background:var(--home-backing,rgba(255,255,255,.75));color:var(--home-accent-dark,#8f6f33);font-size:12px;font-weight:700;letter-spacing:2px;line-height:1.6;text-transform:uppercase}",
   ".hrh-h{margin:0;padding:6px 20px;border:1px solid var(--home-backing-edge,rgba(184,149,90,.55));border-radius:12px;background:var(--home-backing,rgba(255,255,255,.75));color:var(--home-text,#26221b);font-size:clamp(30px,5vw,56px);font-weight:800;line-height:1.15;letter-spacing:-1px}",
   ".hrh-h span{color:var(--home-accent-dark,#8f6f33)}",
@@ -170,8 +168,6 @@ const CSS = [
   ".hrh-card-img{position:relative;overflow:visible}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}",
   ".hrh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
-  ".hrh-grid-title{position:absolute;top:3.5%;left:0;right:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px;text-align:center;opacity:0;pointer-events:none}",
-  "@media (max-width:719px){.hrh-title{top:8%;gap:9px;padding:0 12px}.hrh-grid-title{top:3%;gap:7px;padding:0 10px}.hrh-h{font-size:clamp(27px,7.2vw,38px);padding:6px 12px;letter-spacing:-.7px}.hrh-eyebrow{font-size:10px;letter-spacing:1.5px;padding:4px 11px}}",
 ].join("\n");
 
 const px = (v) => v.toFixed(2) + "px";
@@ -194,7 +190,7 @@ export default function QuickGlanceRibbon({
   titleLead = "Beyond",
   titleAccent = "the Code.",
   /** screen heights of scroll the story takes */
-  screens = 2,
+  screens = 2.2,
   /** fixed navbar height in px; leave undefined to measure navSelector */
   topOffset,
   navSelector = "header",
@@ -206,7 +202,6 @@ export default function QuickGlanceRibbon({
   const groupRef = React.useRef(null);
   const screwRef = React.useRef(null);
   const titleRef = React.useRef(null);
-  const gridTitleRef = React.useRef(null);
   const gridRef = React.useRef(null);
 
   const [urls, setUrls] = React.useState([]);
@@ -222,7 +217,7 @@ export default function QuickGlanceRibbon({
     if (!urls.length) return [];
     return Array.from(
       { length: RIBBON_CARDS },
-      (_, i) => urls[i % urls.length]
+      (_, i) => urls[(i + 3 * Math.floor(i / 6)) % urls.length]
     ).reverse();
   }, [urls]);
   const tiles = urls;
@@ -295,7 +290,6 @@ export default function QuickGlanceRibbon({
     const group = groupRef.current;
     const screw = screwRef.current;
     const title = titleRef.current;
-    const gridTitle = gridTitleRef.current;
     const grid = gridRef.current;
     if (
       !urls.length ||
@@ -304,8 +298,7 @@ export default function QuickGlanceRibbon({
       !view ||
       !group ||
       !screw ||
-            !title ||
-      !gridTitle ||
+      !title ||
       !grid
     )
       return undefined;
@@ -313,7 +306,7 @@ export default function QuickGlanceRibbon({
     const slices = Array.from(screw.children);
     const cards = Array.from(grid.children);
     const n = ribbon.length;
-    const S = HELIX.slices;
+    const S = SLICES;
 
     const L = {
       W: 0,
@@ -331,7 +324,6 @@ export default function QuickGlanceRibbon({
       gridH: 0,
       top: 0,
       g: 0,
-      titleSpace: 0,
     };
 
     let cur = 0;
@@ -344,44 +336,37 @@ export default function QuickGlanceRibbon({
       if (!W) return;
       const calm = reduced;
 
-      // title fades and lifts as the ribbon takes over
-      const tT = calm
-        ? seg(p, PHASE.calmOut[0], PHASE.calmOut[1])
-        : seg(p, PHASE.titleOut[0], PHASE.titleOut[1]);
-      title.style.opacity = String(1 - tT);
-      title.style.transform = "translateY(" + px(-tT * 24) + ")";
-      // Bring the section heading back as the final grid arrives.
-      const gridTitleT = easeOut(
-        seg(p, PHASE.grid[0], PHASE.grid[0] + 0.12)
-      );
-      gridTitle.style.opacity = String(gridTitleT);
-      gridTitle.style.transform =
-        "translateY(" + px((1 - gridTitleT) * 20) + ")";
+      // title: starts in the middle where the ribbon passes, then slides up
+      // and stays as the heading of the grid
+      const moveT = calm
+        ? 1
+        : easeInOut(seg(p, PHASE.titleMove[0], PHASE.titleMove[1]));
+      const titleY = L.titleCenter + (L.titleTop - L.titleCenter) * moveT;
+      title.style.transform = "translateY(" + px(titleY) + ")";
 
       // helix
       const hx = helix(p);
-      if (calm || hx.t <= 0 || hx.t >= 1) {
+      if (calm || hx.t >= 1) {
         group.style.visibility = "hidden";
       } else {
         group.style.visibility = "visible";
         const span = (L.pitch * ((n - 1) * L.dTheta)) / (Math.PI * 2);
-        // Start the helix closer to the title so the opening scene does not feel empty.
-        const reach = H * 0.3 + span * 0.45 + L.ch * 0.8;
-        const rise = reach - hx.rise * 2 * reach;
+        const reach = H / 2 + span / 2 + L.ch * 1.6;
+        const rise = reach * 0.65 - hx.rise * 1.65 * reach;
         const phi = hx.spin;
         const screwY = -(L.pitch * phi) / (Math.PI * 2);
         const centre = -(span / 2) + screwY;
         group.style.transform =
           "translate3d(" +
-          px(-W * 0.04) +
+          px(L.shiftX) +
           "," +
           px(rise - centre) +
           "," +
           px(-L.R) +
           ") rotateZ(" +
-          HELIX.tiltZ +
+          L.tiltZ +
           "deg) rotateX(" +
-          HELIX.tiltX +
+          L.tiltX +
           "deg)";
         screw.style.transform =
           "rotateY(" +
@@ -389,7 +374,8 @@ export default function QuickGlanceRibbon({
           "deg) translateY(" +
           px(screwY) +
           ")";
-        for (let k = 0; k < slices.length; k++) {
+        // shading is desktop only: changing filters is slow on phones
+        for (let k = 0; !L.mobile && k < slices.length; k++) {
           const i = Math.floor(k / (2 * S));
           const j = Math.floor(k / 2) % S;
           const a = i * L.dTheta + (j + 0.5) * (L.dTheta / S) + phi;
@@ -404,15 +390,7 @@ export default function QuickGlanceRibbon({
       }
 
       // grid
-      const scrollY = gridScroll(p);
-      const landY = H * 0.32;
-      const titleSpace = L.titleSpace;
-      const gridAvail = H - L.top - L.g - titleSpace;
-      const endY =
-        L.gridH <= gridAvail
-          ? L.top + titleSpace + (gridAvail - L.gridH) / 2
-          : H - L.g - L.gridH;
-      const baseY = landY + (endY - landY) * scrollY;
+      const baseY = L.gridY;
 
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i];
@@ -451,21 +429,26 @@ export default function QuickGlanceRibbon({
         else fromY = -h * 1.05;
         const x = sx + (fromX - sx) * k;
         const y = sy + (fromY - sy) * k;
-        img.style.width = px(w);
-        img.style.height = px(h);
-        el.style.width = px(w);
+        // phones scale with transform below; resizing every frame is slow
+        if (!L.mobile) {
+          img.style.width = px(w);
+          img.style.height = px(h);
+          el.style.width = px(w);
+        }
         el.style.opacity = String(Math.min(1, t * 3));
-        img.style.filter = k > 0.01 ? "blur(" + (k * 7).toFixed(2) + "px)" : "";
+        img.style.filter =
+          !L.mobile && k > 0.01 ? "blur(" + (k * 7).toFixed(2) + "px)" : "";
         el.style.transform =
           "translate(" +
-          px(x) +
+          px(L.mobile ? x + (w - L.tw) / 2 : x) +
           "," +
           px(y) +
           ") perspective(" +
           px(L.persp) +
           ") rotateX(" +
           (k * 16).toFixed(2) +
-          "deg)";
+          "deg)" +
+          (L.mobile ? " scale(" + grow.toFixed(3) + ")" : "");
       }
     };
 
@@ -476,23 +459,27 @@ export default function QuickGlanceRibbon({
       L.W = W;
       L.H = H;
       const mobile = W < 720;
+      L.mobile = mobile;
       const g = Math.max(16, Math.min(32, W * 0.022));
       L.g = g;
-      L.titleSpace = mobile
-        ? Math.max(112, H * 0.17)
-        : Math.max(132, H * 0.18);
 
       // helix
-            const U = mobile
-        ? W
-        : Math.max(Math.min(W, H * 1.6), H * 0.62);
-
-      L.cw = U * (mobile ? 0.46 : 0.4);
+      const U = Math.max(Math.min(W, H * 1.6), H * 0.62);
+      // phones: 6 cards per turn makes a tighter ring, so the cards can be
+      // larger while the helix still fits the screen
+      const perTurn = mobile ? 6 : HELIX.perTurn;
+      // (phones skip the height-based cap, which kept the cards at about 160px)
+      L.cw = mobile ? W * 0.8 : Math.min(U * 0.4, W * 0.34);
+      // phones: ring stays upright and centred (a sideways lean pushes it off
+      // the narrow screen) and is tipped toward the camera so its depth shows
+      L.tiltZ = mobile ? -9 : HELIX.tiltZ;
+      L.tiltX = mobile ? -14 : HELIX.tiltX;
+      L.shiftX = mobile ? 0 : -W * 0.04;
       L.ch = L.cw / 1.5;
-      L.dTheta = (Math.PI * 2) / HELIX.perTurn;
+      L.dTheta = (Math.PI * 2) / perTurn;
       L.R = L.cw / L.dTheta;
       L.pitch = L.ch * HELIX.pitch;
-      L.persp = U * 1.05;
+      L.persp = U * (mobile ? 1.0 : 1.05);
       view.style.perspective = px(L.persp);
 
       const sw = 2 * L.R * Math.sin(L.dTheta / S / 2);
@@ -520,28 +507,42 @@ export default function QuickGlanceRibbon({
           "," +
           px(y - L.ch / 2 + dy / 2) +
           "," +
-          px(L.R) +
+          px(L.R * Math.cos(L.dTheta / S / 2)) +
           ") skewY(" +
           (-skew).toFixed(3) +
           "deg)" +
           (back ? " translateX(" + px(sw + 2) + ") rotateY(180deg)" : "");
       }
 
-      // grid: 3 columns on desktop, 2 on phones, never wider than 1180px
+      // title: measured, so the grid can sit right under it
+      L.titleH = title.offsetHeight;
+      L.titleTop = mobile ? 10 : g * 0.5;
+      L.titleCenter = H * 0.4 - L.titleH / 2;
+
+      // grid: 3 columns on desktop, 2 on phones, shrunk to fit under the title
       const cols = mobile ? 2 : 3;
-      const gx = mobile ? 8 : Math.round(g * 0.9);
-      const gy = mobile ? 10 : Math.round(g * 0.9);
+      const gx = mobile ? 12 : Math.round(g * 0.9);
+      const gy = mobile ? 12 : Math.round(g * 0.9);
       const gridW = Math.min(W - 2 * g, 1180);
-      const left = (W - gridW) / 2;
-      L.cols = cols;
-      L.tw = (gridW - (cols - 1) * gx) / cols;
-      L.th = L.tw / 1.5;
       const rows = Math.ceil(tiles.length / cols);
-      L.gridH = rows * L.th + (rows - 1) * gy;
-      L.top = mobile ? 12 : g * 0.6;
+      const top = L.titleTop + L.titleH + (mobile ? 14 : g * 0.8);
+      const availH = H - top - g;
+      let tw = (gridW - (cols - 1) * gx) / cols;
+      let th = tw / 1.5;
+      const maxTh = (availH - (rows - 1) * gy) / rows;
+      if (th > maxTh) {
+        th = Math.max(maxTh, 60);
+        tw = th * 1.5;
+      }
+      const left = (W - (cols * tw + (cols - 1) * gx)) / 2;
+      L.cols = cols;
+      L.tw = tw;
+      L.th = th;
+      L.gridH = rows * th + (rows - 1) * gy;
+      L.gridY = top + Math.max(0, (availH - L.gridH) / 2);
       L.slot = tiles.map((_, i) => ({
-        x: left + (i % cols) * (L.tw + gx),
-        y: Math.floor(i / cols) * (L.th + gy),
+        x: left + (i % cols) * (tw + gx),
+        y: Math.floor(i / cols) * (th + gy),
       }));
       cards.forEach((c) => {
         const img = c.firstElementChild;
@@ -562,17 +563,23 @@ export default function QuickGlanceRibbon({
     let visible = true;
     let raf = 0;
     let last = performance.now();
+    let drawn = -1;
     const tick = (now) => {
       const dt = Math.min(64, now - last);
       last = now;
       goal = target();
-      if (reduced) cur = goal;
+      // phones follow the finger directly, with no extra easing delay
+      if (reduced || L.mobile) cur = goal;
       else {
-        const k = 1 - Math.exp(-dt / 240);
+        const k = 1 - Math.exp(-dt / 110);
         cur += (goal - cur) * k;
         if (Math.abs(goal - cur) < 0.00005) cur = goal;
       }
-      draw();
+      // redraw only when the position changed
+      if (cur !== drawn) {
+        drawn = cur;
+        draw();
+      }
       raf = visible ? requestAnimationFrame(tick) : 0;
     };
 
@@ -634,7 +641,7 @@ export default function QuickGlanceRibbon({
             >
               <div ref={screwRef} className="hrh-screw">
                 {ribbon.flatMap((src, i) =>
-                  Array.from({ length: HELIX.slices * 2 }, (_, j) => (
+                  Array.from({ length: SLICES * 2 }, (_, j) => (
                     <div
                       key={i + "-" + j}
                       className="hrh-slice"
@@ -645,16 +652,6 @@ export default function QuickGlanceRibbon({
               </div>
             </div>
           </div>
-        </div>
-        <div
-          ref={gridTitleRef}
-          className="hrh-grid-title"
-          aria-hidden="true"
-        >
-          <p className="hrh-eyebrow">{eyebrow}</p>
-          <h2 className="hrh-h">
-            {titleLead} <span>{titleAccent}</span>
-          </h2>
         </div>
 
         <div ref={gridRef} className="hrh-grid" aria-hidden="true">
