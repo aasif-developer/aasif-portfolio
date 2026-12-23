@@ -198,10 +198,10 @@ export const aboutData = {
   },
 
   cta: {
-    eyebrow: "WHAT'S NEXT?",
-    title: "Curious about what I create?",
+    eyebrow: "NEXT SECTION",
+    title: "Want to see my stack in action?",
     description:
-      "Explore my projects and discover how I turn ideas into working solutions.",
-    buttonText: "Explore What I Build",
+      "Explore my skills across React, Java, Spring Boot, SQL, and the tools I use to ship.",
+    buttonText: "Explore My Skills",
   },
 };

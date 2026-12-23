@@ -225,7 +225,7 @@ function LookingAhead() {
 }
 
 /* =================================
-   PROJECTS CTA
+   SKILLS CTA
 ================================= */
 
 function AboutCTA() {
@@ -239,14 +239,13 @@ function AboutCTA() {
 
       <p>{aboutData.cta.description}</p>
 
-      <Link to="/projects" className="about-cta-link">
+      <Link to="/skills" className="about-cta-link">
         {aboutData.cta.buttonText}
         <span aria-hidden="true"> →</span>
       </Link>
     </section>
   );
 }
-
 /* =================================
    COMBINED HOME PAGE
 ================================= */
