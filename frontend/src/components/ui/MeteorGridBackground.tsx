@@ -1497,6 +1497,11 @@ function MeteorGrid({
           height: 100vh;
           height: 100dvh;
         }
+
+        .page-layout > .footer {
+          position: relative;
+          z-index: 2;
+        }
       `}</style>
       {!failed && (
         <canvas
