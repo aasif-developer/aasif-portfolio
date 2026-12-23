@@ -140,7 +140,6 @@ export const aboutData = {
       "Through hands-on learning and collaboration, I've developed a mindset centered on continuous improvement, problem-solving and building software with purpose.",
     ],
   },
-
   education: {
     eyebrow: "ACADEMIC BACKGROUND",
     title: "Where my journey began.",
@@ -166,11 +165,9 @@ export const aboutData = {
       },
     ],
   },
-
   beyond: {
     eyebrow: "BEYOND THE CODE",
     title: "What defines my approach.",
-
     items: [
       {
         title: "Continuous Learning",
@@ -189,14 +186,12 @@ export const aboutData = {
       },
     ],
   },
-
   lookingAhead: {
     eyebrow: "THE ROAD AHEAD",
     title: "Always learning. Always building.",
     description:
       "My goal is to grow as a Full Stack Developer, strengthen my backend engineering skills and contribute to building reliable software that makes a meaningful difference.",
   },
-
   cta: {
     eyebrow: "NEXT SECTION",
     title: "Want to see my stack in action?",
