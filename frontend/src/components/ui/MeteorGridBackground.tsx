@@ -1,16 +1,16 @@
 /**
- * Meteor Grid Background: a 3D animated background in plain three.js. A field of graphite blocks lit from below rolls
- * into view, scan waves of light sweep across it lifting the blocks, meteors fall and break on an invisible hex shield,
- * and a click sends a pulse ringing out through the field. The camera leans toward the cursor; bloom, fog and a vignette
- * finish it. Fills its nearest positioned parent, renders only while on screen, and honours reduced motion.
+- Meteor Grid Background: a 3D animated background in plain three.js. A field of graphite blocks lit from below rolls
+- into view, scan waves of light sweep across it lifting the blocks, meteors fall and break on an invisible hex shield,
+- and a click sends a pulse ringing out through the field. The camera leans toward the cursor; bloom, fog and a vignette
+- finish it. Fills its nearest positioned parent, renders only while on screen, and honours reduced motion.
  *
- * Dependencies: react, three.
+- Dependencies: react, three.
  *
- * Usage:
- * <section className="relative h-[600px]">
- *   <MeteorGrid />
- *   <h1 className="relative">Your headline</h1>
- * </section>
+- Usage:
+- <section className="relative h-[600px]">
+-   <MeteorGrid />
+-   <h1 className="relative">Your headline</h1>
+- </section>
  */
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
@@ -56,8 +56,8 @@ type ClassValue = string | false | null | undefined
 const cn = (...classes: ClassValue[]) => classes.filter(Boolean).join(' ')
 
 /**
- * Props for MeteorGrid. It fills its nearest positioned parent: put it first inside a `relative` element and give the
- * content over it `relative`. Clicks are read on that parent, so the background never blocks your content.
+- Props for MeteorGrid. It fills its nearest positioned parent: put it first inside a `relative` element and give the
+- content over it `relative`. Clicks are read on that parent, so the background never blocks your content.
  */
 export interface MeteorGridProps extends Omit<ComponentProps<'div'>, 'color' | 'children' | 'ref'> {
   /** The sky and the fog the far blocks fade into. Default `#060405`. */
@@ -267,9 +267,9 @@ type UniformsType = {
 }
 
 /**
- * Graphite blocks, lit from below at their base by the glowing floor. Two scan waves loop across the field and lift
- * each block as they pass, with a soft band of light on the tops; a click sends a pulse that rings out from where it
- * landed, kicking the blocks up as it passes; a meteor's target glows until it is stopped, then turns the scan color
+- Graphite blocks, lit from below at their base by the glowing floor. Two scan waves loop across the field and lift
+- each block as they pass, with a soft band of light on the tops; a click sends a pulse that rings out from where it
+- landed, kicking the blocks up as it passes; a meteor's target glows until it is stopped, then turns the scan color
  */
 const blockMaterial = (uniforms: UniformsType) => {
   const material = new MeshStandardMaterial({ roughness: 0.62, metalness: 0.16 })
@@ -483,9 +483,9 @@ const SKY_FRAGMENT = /* glsl */ `
 `
 
 /**
- * The light under the field, seen only through the gaps between the blocks: a dim glow that drifts slowly, brighter
- * where a scan wave passes, under a targeted block, and in a ring under a click pulse. It shares the blocks' uniforms,
- * so it always agrees with them
+- The light under the field, seen only through the gaps between the blocks: a dim glow that drifts slowly, brighter
+- where a scan wave passes, under a targeted block, and in a ring under a click pulse. It shares the blocks' uniforms,
+- so it always agrees with them
  */
 const FLOOR_VERTEX = /* glsl */ `
   varying vec2 vXZ;
@@ -594,9 +594,9 @@ type SceneHandle = {
 }
 
 /**
- * Builds the whole scene on a canvas with plain three.js: the block field and its lit floor, the horizon glow, the scan
- * walls, the shield, the meteors with their trails, paths, shards and lights, and the click pulse; then runs it while
- * the component is on screen. Null when WebGL is not available
+- Builds the whole scene on a canvas with plain three.js: the block field and its lit floor, the horizon glow, the scan
+- walls, the shield, the meteors with their trails, paths, shards and lights, and the click pulse; then runs it while
+- the component is on screen. Null when WebGL is not available
  */
 const createMeteorScene = (
   root: HTMLDivElement,
@@ -1488,8 +1488,9 @@ function MeteorGrid({
           }
         }
 
-        /* Full-page placement used by the About page. */
-        .about-meteor-grid {
+        /* Full-page fixed placement used by PageLayout. */
+        .about-meteor-grid,
+        .site-meteor-grid {
           position: fixed;
           inset: 0;
           z-index: 0;
