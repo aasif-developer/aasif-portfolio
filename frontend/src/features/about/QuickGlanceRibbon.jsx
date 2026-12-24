@@ -93,9 +93,9 @@ function cardBlob(item, family) {
 
   // 1. Soft warm drop shadow + frosted crystal glass base gradient
   const baseGrad = ctx.createLinearGradient(x, y, x + w, y + h);
-  baseGrad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
-  baseGrad.addColorStop(0.48, "rgba(253, 250, 242, 0.84)");
-  baseGrad.addColorStop(1, "rgba(247, 240, 224, 0.90)");
+  baseGrad.addColorStop(0, "#ffffff");
+  baseGrad.addColorStop(0.5, "#fdfaf2");
+  baseGrad.addColorStop(1, "#f6eedc");
 
   ctx.shadowColor = "rgba(60, 48, 25, 0.22)";
   ctx.shadowBlur = 30;
@@ -297,7 +297,7 @@ export default function QuickGlanceRibbon({
   }, []);
 
   const slicesPerCard = isMobile ? 1 : HELIX.slices;
-  const ribbonCount = isMobile ? 12 : 16;
+  const ribbonCount = isMobile ? 10 : 16;
 
   // ribbon: items repeated to fill the longer helix cylinder, reversed like the demo
   const ribbon = React.useMemo(() => {
@@ -742,13 +742,14 @@ export default function QuickGlanceRibbon({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urls, ribbon, tiles, reduced, navH, slicesPerCard, isMobile]);
 
+  const activeScreens = isMobile ? 1.8 : screens;
   const stageHeight = "calc(100svh - " + navH + "px)";
 
   return (
     <section
       ref={rootRef}
       className={"hrh-root" + (className ? " " + className : "")}
-      style={{ height: "calc(" + stageHeight + " * " + (screens + 1) + ")" }}
+      style={{ height: "calc(" + stageHeight + " * " + (activeScreens + 1) + ")" }}
       aria-label="Quick glance"
     >
       <style>{CSS}</style>

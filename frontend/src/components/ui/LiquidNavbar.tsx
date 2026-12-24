@@ -289,6 +289,7 @@ function makeState() {
     h: 0,
     visible: true,
     reduce: false,
+    mobile: false,
     raf: 0,
     last: 0,
     time: 0,
@@ -329,8 +330,9 @@ function initGL(canvas: HTMLCanvasElement) {
 
 function supportsRefraction() {
   if (typeof window === "undefined" || typeof CSS === "undefined") return false
+  if (window.matchMedia?.("(pointer: coarse)").matches) return false
   const ua = navigator.userAgent
-  return /Chrome\/|Chromium\/|Edg\//.test(ua) && !/Firefox\//.test(ua) && !!(CSS as any).supports?.("backdrop-filter", "url(#a)")
+  return /Chrome\/|Chromium\/|Edg\//.test(ua) && !/Firefox\/|Android|Mobile/i.test(ua) && !!(CSS as any).supports?.("backdrop-filter", "url(#a)")
 }
 
 export function LiquidNavbar({
@@ -396,7 +398,7 @@ export function LiquidNavbar({
       g.uniform4fv(u.uRip, rips)
       g.uniform3f(u.uMouse, s.mouse.x, s.mouse.y, s.mouse.s)
       g.uniform1f(u.uDark, darkRef.current)
-      g.uniform1f(u.uAmb, s.reduce ? 0 : 1)
+      g.uniform1f(u.uAmb, s.reduce || s.mobile ? 0 : 1)
       g.clearColor(0, 0, 0, 0)
       g.clear(g.COLOR_BUFFER_BIT)
       g.drawArrays(g.TRIANGLES, 0, 3)
@@ -496,7 +498,7 @@ export function LiquidNavbar({
       step(dt, now)
       draw()
       const busy = s.moving || s.rips.length || s.sats.length || s.mouse.s > 0.01
-      if (s.visible && (!s.reduce || busy)) s.raf = requestAnimationFrame(tick)
+      if (s.visible && ((!s.reduce && !s.mobile) || busy)) s.raf = requestAnimationFrame(tick)
       else s.raf = 0
     }
     s.raf = requestAnimationFrame(tick)
@@ -547,6 +549,7 @@ export function LiquidNavbar({
     setRefract(supportsRefraction())
     const s = st.current
     s.reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    s.mobile = !!window.matchMedia?.("(pointer: coarse)").matches
     const cv = canvasRef.current
     s.glc = cv ? initGL(cv) : null
     if (!s.glc) setGl("off")

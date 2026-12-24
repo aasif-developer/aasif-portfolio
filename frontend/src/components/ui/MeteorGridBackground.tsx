@@ -615,7 +615,7 @@ const createMeteorScene = (
   }
 
   const initial = getSettings()
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
+  const pixelRatio = compact ? 1 : Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
 
   renderer.setPixelRatio(pixelRatio)
   renderer.toneMapping = ACESFilmicToneMapping
@@ -1148,11 +1148,17 @@ const createMeteorScene = (
   const loop = (now: number) => {
     frameId = 0
 
+    if (compact && last && now - last < 30) {
+      if (visible && !document.hidden && !disposed) frameId = requestAnimationFrame(loop)
+      return
+    }
+
     const delta = last ? (now - last) / 1000 : 1 / 60
     const keepGoing = step(delta)
 
     last = now
-    composer.render()
+    if (compact) renderer.render(scene, camera)
+    else composer.render()
 
     if (!ready) {
       ready = true
@@ -1178,7 +1184,7 @@ const createMeteorScene = (
     width = Math.max(1, root.clientWidth)
     height = Math.max(1, root.clientHeight)
     renderer.setSize(width, height, false)
-    composer.setSize(width, height)
+    if (!compact) composer.setSize(width, height)
     camera.aspect = width / height
     camera.updateProjectionMatrix()
     requestFrame()
@@ -1496,7 +1502,7 @@ function MeteorGrid({
           z-index: 0;
           width: 100vw;
           height: 100vh;
-          height: 100dvh;
+          height: 100lvh;
         }
 
         .page-layout > .footer {
