@@ -1,13 +1,13 @@
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import LiquidNavbar, { NimbusIcons } from "../ui/LiquidNavbar";
 
-import { Link, NavLink, useLocation } from "react-router-dom";
-
-const navLinks = [
-  { name: "About", path: "/" },
-  { name: "Skills", path: "/skills" },
-  { name: "Projects", path: "/projects" },
-  { name: "Experience", path: "/experience" },
-  { name: "Achievements", path: "/achievements" },
-  { name: "Contact", path: "/contact" },
+const navItems = [
+  { label: "About", path: "/", icon: NimbusIcons.home, fx: "glow" },
+  { label: "Skills", path: "/skills", icon: NimbusIcons.skills, fx: "spin" },
+  { label: "Projects", path: "/projects", icon: NimbusIcons.projects, fx: "plane" },
+  { label: "Experience", path: "/experience", icon: NimbusIcons.experience, fx: "drop" },
+  { label: "Achievements", path: "/achievements", icon: NimbusIcons.achievements, fx: "pop" },
+  { label: "Contact", path: "/contact", icon: NimbusIcons.contact, fx: "wave" },
 ];
 
 function scrollToTop() {
@@ -18,84 +18,61 @@ function scrollToTop() {
   });
 }
 
-function handleSamePageClick(event, currentPath, targetPath) {
-  if (currentPath === targetPath) {
-    event.preventDefault();
-    scrollToTop();
-  }
-}
-
 function Navbar() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const activeIndex = navItems.findIndex((item) => item.path === pathname);
+
+  const handleNavChange = (_index, item) => {
+    if (!item?.path) return;
+    if (pathname === item.path) {
+      scrollToTop();
+    } else {
+      navigate(item.path);
+    }
+  };
+
+  const handleSamePageClick = (event, targetPath) => {
+    if (pathname === targetPath) {
+      event.preventDefault();
+      scrollToTop();
+    }
+  };
 
   return (
     <header className="navbar">
-      <nav className="navbar-container">
-        {/* Brand */}
-        <Link
-          to="/"
-          className="navbar-logo"
-          onClick={(event) =>
-            handleSamePageClick(event, pathname, "/")
-          }
-        >
-          AASIF<span>.</span>
-        </Link>
-
-        {/* Main Navigation */}
-        <div className="navbar-links">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              end={link.path === "/"}
-              onClick={(event) =>
-                handleSamePageClick(
-                  event,
-                  pathname,
-                  link.path
-                )
-              }
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
+      <div className="navbar-container">
+        <div className="navbar-pill-wrap">
+          <LiquidNavbar
+            items={navItems}
+            active={activeIndex}
+            onChange={handleNavChange}
+            tone="light"
+            sound={false}
+          />
         </div>
 
-        {/* Action Buttons */}
         <div className="navbar-actions">
           <Link
             to="/contact"
             className="navbar-feedback"
-            onClick={(event) =>
-              handleSamePageClick(
-                event,
-                pathname,
-                "/contact"
-              )
-            }
+            onClick={(event) => handleSamePageClick(event, "/contact")}
           >
             Feedback
           </Link>
 
           <NavLink
             to="/resume"
-            className="navbar-resume"
-            onClick={(event) =>
-              handleSamePageClick(
-                event,
-                pathname,
-                "/resume"
-              )
+            className={({ isActive }) =>
+              isActive ? "navbar-resume active" : "navbar-resume"
             }
+            onClick={(event) => handleSamePageClick(event, "/resume")}
           >
             Resume <span aria-hidden="true">↗</span>
           </NavLink>
         </div>
-      </nav>
+      </div>
     </header>
   );
 }
