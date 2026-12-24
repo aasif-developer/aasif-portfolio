@@ -153,6 +153,10 @@
     gap: 8px;
   }
 
+  .navbar-pill-wrap {
+    width: 100%;
+  }
+
   .navbar-feedback,
   .navbar-resume {
     min-height: 34px;

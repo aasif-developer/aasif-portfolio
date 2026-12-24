@@ -129,7 +129,7 @@ const NIMBUS_CSS = `
   -webkit-backdrop-filter:url(#nimbus-refract) blur(2px) saturate(1.25) brightness(1.08);
   backdrop-filter:url(#nimbus-refract) blur(2px) saturate(1.25) brightness(1.08)
 }
-.nimbus-water{position:absolute;left:${-PAD}px;top:${-PAD}px;z-index:-1;pointer-events:none}
+.nimbus-water{position:absolute;left:${-PAD}px;top:${-PAD}px;max-width:none!important;max-height:none!important;z-index:-1;pointer-events:none}
 .nimbus-nav[data-gl="off"] .nimbus-water{display:none}
 .nimbus-drop{
   display:none;position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width;
@@ -176,18 +176,26 @@ const NIMBUS_CSS = `
   .nimbus-item{padding:0 11px;gap:6px;font-size:12px}
 }
 
-/* Mobile: icon on top, label below so every tab has full context */
+/* Mobile: full-width pill with evenly spaced icon + label tabs */
 @media (max-width:768px){
-  .nimbus-nav{padding:5px 6px;gap:2px}
+  .nimbus-nav{
+    display:flex;
+    width:100%;
+    justify-content:space-between;
+    padding:5px 6px;
+    gap:2px;
+  }
   .nimbus-item{
+    flex:1 1 0;
+    min-width:0;
     flex-direction:column;
-    height:48px;
-    padding:4px 9px;
-    gap:3px;
+    height:50px;
+    padding:4px 2px;
+    gap:4px;
   }
   .nv-ico svg{width:17px;height:17px}
   .nimbus-label{
-    font-size:9.5px;
+    font-size:10px;
     font-weight:600;
     letter-spacing:-.01em;
     line-height:1;
@@ -195,15 +203,15 @@ const NIMBUS_CSS = `
 }
 
 @media (max-width:440px){
-  .nimbus-nav{padding:4px 5px;gap:1px}
+  .nimbus-nav{padding:4px 4px;gap:1px}
   .nimbus-item{
-    height:44px;
-    padding:4px 5px;
-    gap:2.5px;
+    height:46px;
+    padding:4px 1px;
+    gap:3px;
   }
-  .nv-ico svg{width:15px;height:15px}
+  .nv-ico svg{width:16px;height:16px}
   .nimbus-label{
-    font-size:8px;
+    font-size:8.5px;
     letter-spacing:-.02em;
   }
 }
