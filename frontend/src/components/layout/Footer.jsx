@@ -1,4 +1,3 @@
-
 import { Link, useLocation } from "react-router-dom";
 
 const footerLinks = [
@@ -103,7 +102,7 @@ function Footer() {
           </p>
 
           <p>Designed & Developed with care.</p>
-        </div>6
+        </div>
       </div>
     </footer>
   );
