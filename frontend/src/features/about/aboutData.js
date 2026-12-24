@@ -31,7 +31,7 @@ export const heroData = {
 };
 
 /* =================================
-   QUICK HIGHLIGHTS
+   QUICK HIGHLIGHTS (8 CARDS)
 ================================= */
 
 export const highlights = [
@@ -51,16 +51,26 @@ export const highlights = [
     detail: "Participation",
   },
   {
+    value: "3×",
+    label: "SIH Qualifier",
+    detail: "Internal Round · 2024–2026",
+  },
+  {
     value: "CSE",
     label: "Department Topper",
-    detail: "Computer Science & Engineering",
+    detail: "8.9 CGPA · CAHCET",
+  },
+  {
+    value: "2",
+    label: "Tech Internships",
+    detail: "Azero Tech · TechnoHacks",
   },
   {
     value: "50+",
     label: "Events Organized",
     detail: "Workshops and college events",
   },
-    {
+  {
     value: "1,500+",
     label: "Event Audience",
     detail: "Handled across events",

@@ -6,13 +6,8 @@ import { highlights as defaultItems } from "./aboutData";
  *
  * Scroll story for the "Quick Glance" stats, on top of the fixed MeteorGrid:
  *   1. the stage pins, the title "Beyond the Code." is shown
- *   2. a ribbon of stat cards, bent around a helix, rises and spins past
- *   3. the stat cards land one by one in a grid
- *
- * The cards are drawn on a canvas from `items` (value / label / detail),
- * so nothing has to be designed or exported by hand.
- *
- * Needs: React 18+, no other dependency. Put it in features/about/.
+ *   2. a ribbon of glassy stat cards, bent around a helix, rises and spins past
+ *   3. the stat cards land in a centered grid (3-3-2 desktop, 2x4 mobile)
  */
 
 /* ---------------------------------------------------------------
@@ -28,7 +23,7 @@ const easeSine = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
 
 /* Scroll windows of the story, 0 to 1 over the pinned distance. */
 const PHASE = {
-  titleMove: [0.42, 0.56], // title slides from the middle up to sit over the grid
+  titleMove: [0.42, 0.56],
   helix: [0.0, 0.65],
   grid: [0.54, 0.62],
   gridStagger: 0.02,
@@ -36,13 +31,7 @@ const PHASE = {
 };
 
 /* Cards per helix turn, slices per card, rise per turn, tilts. */
-const HELIX = { perTurn: 7, slices: 4, pitch: 1.34, tiltZ: -17, tiltX: -9 };
-
-/* Phones draw each card as one flat piece: far fewer 3D layers. */
-const SLICES =
-  typeof window !== "undefined" && window.innerWidth < 720 ? 1 : HELIX.slices;
-
-const RIBBON_CARDS = 12; // cards on the ribbon (items repeat to fill it)
+const HELIX = { perTurn: 7, slices: 3, pitch: 1.34, tiltZ: -17, tiltX: -9 };
 
 function helix(p) {
   const t = seg(p, PHASE.helix[0], PHASE.helix[1]);
@@ -59,12 +48,13 @@ function gridCard(p, i) {
 }
 
 /* ---------------------------------------------------------------
-   card drawing (canvas -> blob URL)
+   card drawing (baked glassy shine -> cached lightweight WebP)
 --------------------------------------------------------------- */
 
 const CARD_W = 1200;
 const CARD_H = 800;
-const pad2 = (n) => String(n).padStart(2, "0");
+const TEX_SCALE = 0.6; // renders crisp 720x480 textures (~70% lighter on GPU)
+const CARD_CACHE = new Map();
 
 function roundRectPath(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -86,65 +76,146 @@ function fitFont(ctx, text, weight, size, maxW, family) {
   return s;
 }
 
-function cardBlob(item, index, total, family) {
+function cardBlob(item, family) {
   const canvas = document.createElement("canvas");
-  canvas.width = CARD_W;
-  canvas.height = CARD_H;
+  canvas.width = Math.round(CARD_W * TEX_SCALE);
+  canvas.height = Math.round(CARD_H * TEX_SCALE);
   const ctx = canvas.getContext("2d");
+  ctx.scale(TEX_SCALE, TEX_SCALE);
 
   const m = 36;
   const x = m;
   const y = m;
   const w = CARD_W - 2 * m;
   const h = CARD_H - 2 * m;
+  const r = 64;
   const cx = CARD_W / 2;
 
-  // white card with a soft shadow and a gold edge
+  // 1. Soft warm drop shadow + frosted crystal glass base gradient
+  const baseGrad = ctx.createLinearGradient(x, y, x + w, y + h);
+  baseGrad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+  baseGrad.addColorStop(0.48, "rgba(253, 250, 242, 0.84)");
+  baseGrad.addColorStop(1, "rgba(247, 240, 224, 0.90)");
+
   ctx.shadowColor = "rgba(60, 48, 25, 0.22)";
   ctx.shadowBlur = 30;
   ctx.shadowOffsetY = 10;
-  ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
-  roundRectPath(ctx, x, y, w, h, 64);
+  ctx.fillStyle = baseGrad;
+  roundRectPath(ctx, x, y, w, h, r);
   ctx.fill();
   ctx.shadowColor = "transparent";
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = "rgba(184, 149, 90, 0.6)";
+
+  // 2. Clipped inner glass reflections & champagne sheen (baked once -> 0 lag)
+  ctx.save();
+  roundRectPath(ctx, x, y, w, h, r);
+  ctx.clip();
+
+  // Warm ambient corner highlights
+  const topGlow = ctx.createRadialGradient(
+    x + w * 0.16,
+    y + h * 0.08,
+    10,
+    x + w * 0.16,
+    y + h * 0.08,
+    w * 0.55
+  );
+  topGlow.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+  topGlow.addColorStop(0.5, "rgba(255, 247, 226, 0.35)");
+  topGlow.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = topGlow;
+  ctx.fillRect(x, y, w, h);
+
+  const bottomGlow = ctx.createRadialGradient(
+    x + w * 0.88,
+    y + h * 0.92,
+    10,
+    x + w * 0.88,
+    y + h * 0.92,
+    w * 0.52
+  );
+  bottomGlow.addColorStop(0, "rgba(214, 182, 114, 0.28)");
+  bottomGlow.addColorStop(0.6, "rgba(214, 182, 114, 0.08)");
+  bottomGlow.addColorStop(1, "rgba(214, 182, 114, 0)");
+  ctx.fillStyle = bottomGlow;
+  ctx.fillRect(x, y, w, h);
+
+  // Diagonal crystal glass specular sweep (broad + crisp thin streak)
+  const shineGrad = ctx.createLinearGradient(x, y, x + w * 0.9, y + h);
+  shineGrad.addColorStop(0.0, "rgba(255, 255, 255, 0)");
+  shineGrad.addColorStop(0.24, "rgba(255, 255, 255, 0)");
+  shineGrad.addColorStop(0.36, "rgba(255, 255, 255, 0.58)");
+  shineGrad.addColorStop(0.45, "rgba(255, 255, 255, 0.12)");
+  shineGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.42)");
+  shineGrad.addColorStop(0.54, "rgba(255, 255, 255, 0)");
+  shineGrad.addColorStop(1.0, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = shineGrad;
+  ctx.fillRect(x, y, w, h);
+
+  // Top glossy glass lip reflection
+  const topLip = ctx.createLinearGradient(x, y, x, y + 70);
+  topLip.addColorStop(0, "rgba(255, 255, 255, 0.85)");
+  topLip.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = topLip;
+  ctx.fillRect(x, y, w, 70);
+
+  // Inner bright glass bevel rim
+  roundRectPath(ctx, x + 5, y + 5, w - 10, h - 10, r - 4);
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.88)";
   ctx.stroke();
 
-  // small counter, top right
-  ctx.textAlign = "right";
-  ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#8f6f33";
-  ctx.font = `700 34px ${family}`;
-  ctx.fillText(`${pad2(index + 1)} / ${pad2(total)}`, x + w - 56, y + 86);
+  ctx.restore();
 
+  // 3. Outer metallic champagne-gold shining rim
+  const rimGrad = ctx.createLinearGradient(x, y, x + w, y + h);
+  rimGrad.addColorStop(0, "rgba(246, 232, 194, 0.95)");
+  rimGrad.addColorStop(0.32, "rgba(184, 149, 90, 0.72)");
+  rimGrad.addColorStop(0.65, "rgba(242, 224, 174, 0.95)");
+  rimGrad.addColorStop(1, "rgba(154, 118, 56, 0.75)");
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = rimGrad;
+  roundRectPath(ctx, x, y, w, h, r);
+  ctx.stroke();
+
+  // 4. Centered typography (no 01/06 counter)
   ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
 
-  // big gold number
-  fitFont(ctx, item.value, 800, 260, w - 160, family);
-  const gold = ctx.createLinearGradient(cx - 300, 0, cx + 300, 0);
-  gold.addColorStop(0, "#a8803a");
-  gold.addColorStop(0.5, "#c9a45c");
-  gold.addColorStop(1, "#8f6f33");
+  // Big metallic gold value
+  fitFont(ctx, item.value, 800, 268, w - 160, family);
+  const gold = ctx.createLinearGradient(cx - 280, y + h * 0.25, cx + 280, y + h * 0.55);
+  gold.addColorStop(0, "#9b732d");
+  gold.addColorStop(0.45, "#d8b464");
+  gold.addColorStop(0.6, "#c49a47");
+  gold.addColorStop(1, "#846123");
   ctx.fillStyle = gold;
-  const numberY = y + h * 0.46;
+  const numberY = y + h * 0.45;
   ctx.fillText(item.value, cx, numberY);
 
-  // label
+  // Label
   fitFont(ctx, item.label, 700, 68, w - 160, family);
   ctx.fillStyle = "#26221b";
-  ctx.fillText(item.label, cx, numberY + 112);
+  ctx.fillText(item.label, cx, numberY + 110);
 
-  // detail
+  // Detail
   if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
   fitFont(ctx, item.detail || "", 600, 40, w - 160, family);
   ctx.fillStyle = "#4f493d";
-  ctx.fillText((item.detail || "").toUpperCase(), cx, numberY + 192);
+  ctx.fillText((item.detail || "").toUpperCase(), cx, numberY + 188);
   if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
-  return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  return new Promise((resolve) => {
+    canvas.toBlob(
+      (blob) => {
+        if (blob) resolve(blob);
+        else canvas.toBlob(resolve, "image/png");
+      },
+      "image/webp",
+      0.88
+    );
+  });
 }
 
 /* ---------------------------------------------------------------
@@ -154,17 +225,17 @@ function cardBlob(item, index, total, family) {
 const CSS = [
   ".hrh-root{position:relative;width:100%;isolation:isolate}",
   ".hrh-root img{max-width:none;display:block}",
-  ".hrh-stage{position:sticky;overflow:hidden;width:100%;pointer-events:none}",
+  ".hrh-stage{position:sticky;overflow:hidden;width:100%;pointer-events:none;contain:style}",
   ".hrh-title{position:absolute;left:0;right:0;top:0;z-index:0;will-change:transform;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px;text-align:center}",
   ".hrh-eyebrow{padding:4px 14px;border:1px solid var(--home-backing-edge,rgba(184,149,90,.55));border-radius:999px;background:var(--home-backing,rgba(255,255,255,.75));color:var(--home-accent-dark,#8f6f33);font-size:12px;font-weight:700;letter-spacing:2px;line-height:1.6;text-transform:uppercase}",
   ".hrh-h{margin:0;padding:6px 20px;border:1px solid var(--home-backing-edge,rgba(184,149,90,.55));border-radius:12px;background:var(--home-backing,rgba(255,255,255,.75));color:var(--home-text,#26221b);font-size:clamp(30px,5vw,56px);font-weight:800;line-height:1.15;letter-spacing:-1px}",
   ".hrh-h span{color:var(--home-accent-dark,#8f6f33)}",
   ".hrh-view{position:absolute;inset:0;perspective-origin:50% 50%}",
   ".hrh-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}",
-  ".hrh-screw,.hrh-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}",
+  ".hrh-screw,.hrh-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}",
   ".hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
-  ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
+  ".hrh-card{position:absolute;left:0;top:0;opacity:0;visibility:hidden;will-change:transform,opacity}",
   ".hrh-card-img{position:relative;overflow:visible}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}",
   ".hrh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
@@ -190,7 +261,7 @@ export default function QuickGlanceRibbon({
   titleLead = "Beyond",
   titleAccent = "the Code.",
   /** screen heights of scroll the story takes */
-  screens = 2.2,
+  screens = 2.6,
   /** fixed navbar height in px; leave undefined to measure navSelector */
   topOffset,
   navSelector = "header",
@@ -204,22 +275,40 @@ export default function QuickGlanceRibbon({
   const titleRef = React.useRef(null);
   const gridRef = React.useRef(null);
 
-  const [urls, setUrls] = React.useState([]);
+  const itemsKey = JSON.stringify(items);
+
+  const [urls, setUrls] = React.useState(() => CARD_CACHE.get(itemsKey) || []);
   const [reduced, setReduced] = React.useState(false);
+  const [isMobile, setIsMobile] = React.useState(() =>
+    typeof window !== "undefined" ? window.innerWidth < 720 : false
+  );
   const [navH, setNavH] = React.useState(
     typeof topOffset === "number" ? topOffset : 0
   );
 
-  const itemsKey = JSON.stringify(items);
+  // Reactively switch slice & card counts when crossing 720px (real phones & DevTools)
+  React.useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const mq = window.matchMedia("(max-width: 719px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
-  // ribbon: items repeated to RIBBON_CARDS cards, reversed like the demo
+  const slicesPerCard = isMobile ? 1 : HELIX.slices;
+  const ribbonCount = isMobile ? 12 : 16;
+
+  // ribbon: items repeated to fill the longer helix cylinder, reversed like the demo
   const ribbon = React.useMemo(() => {
     if (!urls.length) return [];
+    const count = urls.length;
+    const shift = Math.floor(count / 2);
     return Array.from(
-      { length: RIBBON_CARDS },
-      (_, i) => urls[(i + 3 * Math.floor(i / 6)) % urls.length]
+      { length: ribbonCount },
+      (_, i) => urls[(i + shift * Math.floor(i / count)) % count]
     ).reverse();
-  }, [urls]);
+  }, [urls, ribbonCount]);
   const tiles = urls;
 
   // height of the site's fixed header, so the pinned stage sits under it
@@ -239,7 +328,7 @@ export default function QuickGlanceRibbon({
       );
     };
     measure();
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", measure, { passive: true });
     const ro =
       el && typeof ResizeObserver !== "undefined"
         ? new ResizeObserver(measure)
@@ -251,11 +340,15 @@ export default function QuickGlanceRibbon({
     };
   }, [topOffset, navSelector]);
 
-  // draw the cards once the page fonts are ready
+  // draw the glassy cards once and cache them across route visits
   React.useEffect(() => {
     setReduced(prefersReduced());
+    const cached = CARD_CACHE.get(itemsKey);
+    if (cached) {
+      setUrls(cached);
+      return undefined;
+    }
     let live = true;
-    const made = [];
     const build = async () => {
       try {
         if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -266,23 +359,23 @@ export default function QuickGlanceRibbon({
       const family = getComputedStyle(document.body).fontFamily;
       const list = [];
       for (let i = 0; i < items.length; i++) {
-        const blob = await cardBlob(items[i], i, items.length, family);
+        const blob = await cardBlob(items[i], family);
         if (!live) return;
-        const url = URL.createObjectURL(blob);
-        made.push(url);
-        list.push(url);
+        list.push(URL.createObjectURL(blob));
       }
-      if (live) setUrls(list);
+      if (live) {
+        CARD_CACHE.set(itemsKey, list);
+        setUrls(list);
+      }
     };
     build();
     return () => {
       live = false;
-      made.forEach((u) => URL.revokeObjectURL(u));
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [itemsKey]);
 
-  // the scroll engine
+  // the scroll engine (event-driven: sleeps at 0% CPU when not scrolling)
   React.useEffect(() => {
     const root = rootRef.current;
     const stage = stageRef.current;
@@ -306,11 +399,12 @@ export default function QuickGlanceRibbon({
     const slices = Array.from(screw.children);
     const cards = Array.from(grid.children);
     const n = ribbon.length;
-    const S = SLICES;
+    const S = slicesPerCard;
 
     const L = {
       W: 0,
       H: 0,
+      run: 1,
       R: 0,
       cw: 0,
       ch: 0,
@@ -322,12 +416,22 @@ export default function QuickGlanceRibbon({
       tw: 0,
       th: 0,
       gridH: 0,
+      gridY: 0,
       top: 0,
       g: 0,
+      mobile: isMobile,
+      tiltZ: HELIX.tiltZ,
+      tiltX: HELIX.tiltX,
+      shiftX: 0,
+      titleH: 0,
+      titleTop: 0,
+      titleCenter: 0,
     };
+
     let cur = 0;
     let goal = 0;
     const shade = new Float32Array(slices.length).fill(-1);
+
     const draw = (force) => {
       const p = cur;
       const { W, H } = L;
@@ -335,12 +439,11 @@ export default function QuickGlanceRibbon({
       const calm = reduced;
 
       // title: starts in the middle where the ribbon passes, then slides up
-      // and stays as the heading of the grid
       const moveT = calm
         ? 1
         : easeInOut(seg(p, PHASE.titleMove[0], PHASE.titleMove[1]));
       const titleY = L.titleCenter + (L.titleTop - L.titleCenter) * moveT;
-      title.style.transform = "translateY(" + px(titleY) + ")";
+      title.style.transform = "translate3d(0," + px(titleY) + ",0)";
 
       // helix
       const hx = helix(p);
@@ -369,24 +472,28 @@ export default function QuickGlanceRibbon({
         screw.style.transform =
           "rotateY(" +
           ((phi * 180) / Math.PI).toFixed(3) +
-          "deg) translateY(" +
+          "deg) translate3d(0," +
           px(screwY) +
-          ")";
+          ",0)";
+
         // shading is desktop only: changing filters is slow on phones
-        for (let k = 0; !L.mobile && k < slices.length; k++) {
-          const i = Math.floor(k / (2 * S));
-          const j = Math.floor(k / 2) % S;
-          const a = i * L.dTheta + (j + 0.5) * (L.dTheta / S) + phi;
-          const c = k % 2 ? -Math.cos(a) : Math.cos(a);
-          if (c < -0.05) continue;
-          const b = 0.66 + 0.34 * Math.max(0, c);
-          if (force || Math.abs(b - shade[k]) > 0.015) {
-            shade[k] = b;
-            slices[k].style.filter = "brightness(" + b.toFixed(3) + ")";
+        if (!L.mobile) {
+          for (let k = 0; k < slices.length; k++) {
+            const i = Math.floor(k / (2 * S));
+            const j = Math.floor(k / 2) % S;
+            const a = i * L.dTheta + (j + 0.5) * (L.dTheta / S) + phi;
+            const c = k % 2 ? -Math.cos(a) : Math.cos(a);
+            if (c < -0.05) continue;
+            const b = 0.66 + 0.34 * Math.max(0, c);
+            if (force || Math.abs(b - shade[k]) > 0.015) {
+              shade[k] = b;
+              slices[k].style.filter = "brightness(" + b.toFixed(3) + ")";
+            }
           }
         }
       }
-      // grid
+
+      // grid (pure GPU transforms: zero per-frame width/height reflows)
       const baseY = L.gridY;
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i];
@@ -396,23 +503,21 @@ export default function QuickGlanceRibbon({
           : gridCard(p, i);
         if (t <= 0) {
           el.style.opacity = "0";
+          el.style.visibility = "hidden";
           continue;
         }
+        el.style.visibility = "visible";
         const img = el.firstElementChild;
         if (calm) {
           el.style.opacity = String(t);
           el.style.transform =
-            "translate(" + px(slot.x) + "," + px(baseY + slot.y) + ")";
-          img.style.width = px(L.tw);
-          img.style.height = px(L.th);
+            "translate3d(" + px(slot.x) + "," + px(baseY + slot.y) + ",0)";
           continue;
         }
-        // arrive from the top edge: larger, tipped back, blurred
         const k = 1 - t;
         const grow = 1 + 0.4 * k;
         const w = L.tw * grow;
         const h = L.th * grow;
-        // each card enters from its own side so none crosses a landed one
         const row = Math.floor(i / L.cols);
         const col = i % L.cols;
         const sx = slot.x - (w - L.tw) / 2;
@@ -425,35 +530,88 @@ export default function QuickGlanceRibbon({
         else fromY = -h * 1.05;
         const x = sx + (fromX - sx) * k;
         const y = sy + (fromY - sy) * k;
-        // phones scale with transform below; resizing every frame is slow
-        if (!L.mobile) {
-          img.style.width = px(w);
-          img.style.height = px(h);
-          el.style.width = px(w);
-        }
+
         el.style.opacity = String(Math.min(1, t * 3));
-        img.style.filter =
-          !L.mobile && k > 0.01 ? "blur(" + (k * 7).toFixed(2) + "px)" : "";
+        if (!L.mobile) {
+          img.style.filter =
+            k > 0.01 ? "blur(" + (k * 7).toFixed(2) + "px)" : "";
+        } else if (img.style.filter) {
+          img.style.filter = "";
+        }
         el.style.transform =
-          "translate(" +
-          px(L.mobile ? x + (w - L.tw) / 2 : x) +
+          "translate3d(" +
+          px(x + (w - L.tw) / 2) +
           "," +
           px(y) +
-          ") perspective(" +
+          ",0) perspective(" +
           px(L.persp) +
           ") rotateX(" +
           (k * 16).toFixed(2) +
-          "deg)" +
-          (L.mobile ? " scale(" + grow.toFixed(3) + ")" : "");
+          "deg) scale(" +
+          grow.toFixed(3) +
+          ")";
       }
+    };
+
+    const readGoal = () => {
+      const top = root.getBoundingClientRect().top;
+      return L.run > 0 ? clamp01(-top / L.run) : 0;
+    };
+
+    let visible = true;
+    let raf = 0;
+    let last = 0;
+    let drawn = -1;
+
+    const tick = (now) => {
+      raf = 0;
+      if (!visible) return;
+      const dt = last ? Math.min(48, now - last) : 16;
+      last = now;
+
+      if (reduced) {
+        cur = goal;
+      } else {
+        // responsive easing on phones (65ms) and silky easing on desktop (100ms)
+        const tau = L.mobile ? 65 : 100;
+        const k = 1 - Math.exp(-dt / tau);
+        cur += (goal - cur) * k;
+        if (Math.abs(goal - cur) < 0.0002) cur = goal;
+      }
+
+      if (cur !== drawn) {
+        drawn = cur;
+        draw(false);
+      }
+
+      if (cur !== goal) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        last = 0;
+      }
+    };
+
+    const wake = () => {
+      if (!visible || raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      if (!visible) return;
+      goal = readGoal();
+      if (goal !== cur) wake();
     };
 
     const layout = () => {
       const W = stage.clientWidth;
       const H = stage.clientHeight;
       if (!W || !H) return;
+      if (W === L.W && Math.abs(H - L.H) < 2 && L.run > 1) return;
+
       L.W = W;
       L.H = H;
+      L.run = Math.max(1, root.offsetHeight - H);
       const mobile = W < 720;
       L.mobile = mobile;
       const g = Math.max(16, Math.min(32, W * 0.022));
@@ -461,28 +619,21 @@ export default function QuickGlanceRibbon({
 
       // helix
       const U = Math.max(Math.min(W, H * 1.6), H * 0.62);
-      // phones: 6 cards per turn makes a tighter ring, so the cards can be
-      // larger while the helix still fits the screen
       const perTurn = mobile ? 6 : HELIX.perTurn;
-      // (phones skip the height-based cap, which kept the cards at about 160px)
-      L.cw = mobile ? W * 0.8 : Math.min(U * 0.4, W * 0.34);
-      // phones: ring stays upright and centred (a sideways lean pushes it off
-      // the narrow screen) and is tipped toward the camera so its depth shows
-      L.tiltZ = mobile ? -9 : HELIX.tiltZ;
-      L.tiltX = mobile ? -14 : HELIX.tiltX;
+      L.cw = mobile ? W * 0.92 : Math.min(U * 0.4, W * 0.34);
+      L.tiltZ = mobile ? -8 : HELIX.tiltZ;
+      L.tiltX = mobile ? -12 : HELIX.tiltX;
       L.shiftX = mobile ? 0 : -W * 0.04;
       L.ch = L.cw / 1.5;
       L.dTheta = (Math.PI * 2) / perTurn;
       L.R = L.cw / L.dTheta;
       L.pitch = L.ch * HELIX.pitch;
-      L.persp = U * (mobile ? 1.0 : 1.05);
+      L.persp = U * (mobile ? 1.35 : 1.05);
       view.style.perspective = px(L.persp);
 
       const sw = 2 * L.R * Math.sin(L.dTheta / S / 2);
       const dy = (L.pitch * (L.dTheta / S)) / (Math.PI * 2);
       const skew = (Math.atan2(dy, sw) * 180) / Math.PI;
-      // two faces per slice, both readable: the back one is turned round and
-      // shows the mirror segment, so the ribbon never shows reversed text
       for (let k = 0; k < slices.length; k++) {
         const back = k % 2;
         const i = Math.floor(k / (2 * S));
@@ -495,6 +646,7 @@ export default function QuickGlanceRibbon({
         el.style.backgroundSize = px(sw * S) + " " + px(L.ch);
         el.style.backgroundPosition =
           px(1 - (back ? S - 1 - j : j) * sw) + " 0px";
+        if (mobile && el.style.filter) el.style.filter = "";
         el.style.transform =
           "rotateY(" +
           ((a * 180) / Math.PI).toFixed(3) +
@@ -510,12 +662,12 @@ export default function QuickGlanceRibbon({
           (back ? " translateX(" + px(sw + 2) + ") rotateY(180deg)" : "");
       }
 
-      // title: measured, so the grid can sit right under it
+      // title: measured so the grid can sit right under it
       L.titleH = title.offsetHeight;
       L.titleTop = mobile ? 10 : g * 0.5;
       L.titleCenter = H * 0.4 - L.titleH / 2;
 
-      // grid: 3 columns on desktop, 2 on phones, shrunk to fit under the title
+      // grid: 3 columns on desktop (3 + 3 + 2 centered), 2 columns on phones (2 x 4)
       const cols = mobile ? 2 : 3;
       const gx = mobile ? 12 : Math.round(g * 0.9);
       const gy = mobile ? 12 : Math.round(g * 0.9);
@@ -530,79 +682,65 @@ export default function QuickGlanceRibbon({
         th = Math.max(maxTh, 60);
         tw = th * 1.5;
       }
-      const left = (W - (cols * tw + (cols - 1) * gx)) / 2;
       L.cols = cols;
       L.tw = tw;
       L.th = th;
       L.gridH = rows * th + (rows - 1) * gy;
       L.gridY = top + Math.max(0, (availH - L.gridH) / 2);
-      L.slot = tiles.map((_, i) => ({
-        x: left + (i % cols) * (tw + gx),
-        y: Math.floor(i / cols) * (th + gy),
-      }));
+      L.slot = tiles.map((_, i) => {
+        const row = Math.floor(i / cols);
+        const col = i % cols;
+        const itemsInRow = Math.min(cols, tiles.length - row * cols);
+        const rowWidth = itemsInRow * tw + (itemsInRow - 1) * gx;
+        const rowLeft = (W - rowWidth) / 2;
+        return {
+          x: rowLeft + col * (tw + gx),
+          y: row * (th + gy),
+        };
+      });
       cards.forEach((c) => {
         const img = c.firstElementChild;
         img.style.width = px(L.tw);
         img.style.height = px(L.th);
         c.style.width = px(L.tw);
       });
+
+      goal = readGoal();
+      cur = goal;
+      drawn = cur;
       draw(true);
     };
 
-    // scroll position of the pinned story, 0 to 1
-    const target = () => {
-      const r = root.getBoundingClientRect();
-      const run = r.height - stage.offsetHeight;
-      return run > 0 ? clamp01(-r.top / run) : 0;
-    };
-
-    let visible = true;
-    let raf = 0;
-    let last = performance.now();
-    let drawn = -1;
-    const tick = (now) => {
-      const dt = Math.min(64, now - last);
-      last = now;
-      goal = target();
-      // phones follow the finger directly, with no extra easing delay
-      if (reduced || L.mobile) cur = goal;
-      else {
-        const k = 1 - Math.exp(-dt / 110);
-        cur += (goal - cur) * k;
-        if (Math.abs(goal - cur) < 0.00005) cur = goal;
-      }
-      // redraw only when the position changed
-      if (cur !== drawn) {
-        drawn = cur;
-        draw();
-      }
-      raf = visible ? requestAnimationFrame(tick) : 0;
-    };
-
-    // the loop sleeps while the section is off screen
-    const io = new IntersectionObserver((es) => {
-      visible = es[es.length - 1].isIntersecting;
-      if (visible && !raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
-    });
+    const io = new IntersectionObserver(
+      (es) => {
+        visible = es[es.length - 1].isIntersecting;
+        if (visible) {
+          goal = readGoal();
+          if (goal !== cur) wake();
+        } else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          last = 0;
+        }
+      },
+      { rootMargin: "150px 0px" }
+    );
     io.observe(root);
 
     const ro = new ResizeObserver(() => layout());
     ro.observe(stage);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     layout();
-    cur = target();
-    draw(true);
-    raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
       ro.disconnect();
       io.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urls, ribbon, tiles, reduced, navH]);
+  }, [urls, ribbon, tiles, reduced, navH, slicesPerCard, isMobile]);
 
   const stageHeight = "calc(100svh - " + navH + "px)";
 
@@ -637,7 +775,7 @@ export default function QuickGlanceRibbon({
             >
               <div ref={screwRef} className="hrh-screw">
                 {ribbon.flatMap((src, i) =>
-                  Array.from({ length: SLICES * 2 }, (_, j) => (
+                  Array.from({ length: slicesPerCard * 2 }, (_, j) => (
                     <div
                       key={i + "-" + j}
                       className="hrh-slice"
