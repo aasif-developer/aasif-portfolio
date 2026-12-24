@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import Lanyard from "./Lanyard";
-import MeteorGrid from "../../components/ui/MeteorGridBackground";
 import QuickGlanceRibbon from "./QuickGlanceRibbon";
 
 import {
@@ -69,11 +68,6 @@ function Hero() {
     </section>
   );
 }
-
-/* =================================
-   QUICK HIGHLIGHTS
-================================= */
-
 
 /* =================================
    ABOUT INTRODUCTION
@@ -246,6 +240,7 @@ function AboutCTA() {
     </section>
   );
 }
+
 /* =================================
    COMBINED HOME PAGE
 ================================= */
@@ -253,31 +248,6 @@ function AboutCTA() {
 function About() {
   return (
     <main className="home-page">
-      {/* FULL-PAGE METEOR GRID BACKGROUND (light champagne floor) */}
-      <MeteorGrid
-        className="about-meteor-grid"
-        backgroundColor="#F7F5F0"
-        blockColor="#E8D9B0"
-        glowColor="#D9BC72"
-        scanColor="#F2DC96"
-        meteorColor="#B8955A"
-        shardColor="#D4B87A"
-        fieldHeight={0.75}
-        waves={2}
-        waveDuration={7}
-        waveWidth={12}
-        waveLift={0.22}
-        wallGlow={0.3}
-        meteors={true}
-        meteorInterval={3}
-        meteorFlight={1.8}
-        clickPulse={false}
-        parallax={0.2}
-        bloom={typeof window !== "undefined" && window.innerWidth < 768 ? 0 : 0.25}
-        vignette={0.12}
-        riseIn={true}
-      />
-
       <Hero />
 
       <QuickGlanceRibbon />
