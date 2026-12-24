@@ -1,23 +1,30 @@
+/* =========================================
+   RESUME VIEWER
+   Transparent canvas over the 3D floor
+   with a crisp frosted-white toolbar.
+========================================= */
 
 .resume-viewer {
   width: 100%;
   min-height: 80vh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: transparent;
 }
 
 .resume-toolbar {
   position: sticky;
-  top: 0;
+  top: var(--navbar-height, 76px);
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 16px 5%;
-  background: #1d1e26;
-  border-bottom: 1px solid var(--border);
+  padding: 14px 5%;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(184, 149, 90, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .resume-toolbar-info {
@@ -27,12 +34,12 @@
 .resume-toolbar-info h1 {
   color: var(--text-h);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .resume-toolbar-info p {
   margin-top: 2px;
-  color: var(--text);
+  color: #4f493d;
   font-size: 12px;
 }
 
@@ -54,31 +61,39 @@
   border-radius: 8px;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .resume-download {
-  color: #fff;
-  background: var(--accent);
-  border: 1px solid var(--accent);
+  color: #26221b;
+  background: #c9a45c;
+  border: 1px solid #b8955a;
+  box-shadow: 0 4px 14px rgba(184, 149, 90, 0.25);
 }
 
 .resume-download:hover {
-  opacity: 0.85;
+  transform: translateY(-1px);
+  background: #d4b87a;
+  border-color: #d4b87a;
 }
 
 .resume-close {
   color: var(--text-h);
-  background: transparent;
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(184, 149, 90, 0.55);
 }
 
 .resume-close:hover {
-  color: var(--accent);
+  color: var(--accent-dark);
   border-color: var(--accent);
+  background: #ffffff;
 }
 
 .resume-preview {
@@ -102,8 +117,10 @@
 .resume-page {
   max-width: 100%;
   overflow: hidden;
+  border: 1px solid rgba(184, 149, 90, 0.45);
+  border-radius: 6px;
   background: #fff;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 35px rgba(60, 48, 25, 0.18);
 }
 
 .resume-page canvas {
@@ -112,22 +129,21 @@
   height: auto !important;
 }
 
-.resume-status {
-  padding: 24px;
-  color: var(--text);
-  text-align: center;
-}
-
+.resume-status,
 .resume-error {
-  padding: 30px;
+  padding: 20px 28px;
+  border: 1px solid rgba(184, 149, 90, 0.55);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #4f493d;
   text-align: center;
-  color: var(--text);
 }
 
 .resume-error a {
   display: inline-block;
   margin-top: 12px;
-  color: var(--accent);
+  color: var(--accent-dark);
+  font-weight: 600;
   text-decoration: underline;
 }
 
