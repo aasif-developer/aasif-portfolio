@@ -1,9 +1,9 @@
 "use client"
 
 /**
- * Nimbus UI · Liquid Navbar — "Waterline" (Champagne Gold Theme)
- * WebGL liquid glass pill with stretching/splitting droplets, cursor meniscus,
- * tap ripples, and micro-animated icons. Falls back to CSS drop without WebGL.
+ * Nimbus UI · Liquid Navbar — "Waterline"
+ * Crystal-clear WebGL liquid glass pill with stretching/splitting droplets,
+ * prismatic iridescent rim, cursor meniscus, tap ripples, and icon scenes.
  */
 
 import * as React from "react"
@@ -99,52 +99,51 @@ const DEFAULT_ITEMS: LiquidNavItem[] = [
 
 const PAD = 14
 
-/* ---------- champagne gold liquid glass styles ---------- */
+/* ---------- crystal-clear liquid glass styles ---------- */
 const NIMBUS_CSS = `
 .nimbus-nav{
-  --n-tint:rgba(253,252,249,.62);
-  --n-fg:#26221b;
-  --n-fg-soft:rgba(38,34,27,.62);
-  --n-rim:rgba(255,252,244,.92);
+  --n-tint:rgba(255,255,255,.16);
+  --n-fg:#1a1712;
+  --n-fg-soft:rgba(26,23,18,.62);
+  --n-rim:rgba(255,255,255,.78);
   position:relative;display:inline-flex;align-items:center;gap:2px;padding:6px;border-radius:999px;isolation:isolate;
   font-family:var(--sans,system-ui,"Segoe UI",Roboto,sans-serif);-webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent
 }
 .nimbus-nav[data-tone="dark"]{
-  --n-tint:rgba(38,34,27,.55);
-  --n-fg:#fdfcf9;
-  --n-fg-soft:rgba(253,252,249,.68);
-  --n-rim:rgba(212,184,122,.42)
+  --n-tint:rgba(10,18,40,.26);
+  --n-fg:#F1F7FF;
+  --n-fg-soft:rgba(241,247,255,.66);
+  --n-rim:rgba(255,255,255,.34)
 }
 .nimbus-glass{
   position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;background:var(--n-tint);
-  -webkit-backdrop-filter:blur(12px) saturate(1.25) brightness(1.04);
-  backdrop-filter:blur(12px) saturate(1.25) brightness(1.04);
+  -webkit-backdrop-filter:blur(10px) saturate(1.25) brightness(1.08);
+  backdrop-filter:blur(10px) saturate(1.25) brightness(1.08);
   box-shadow:
     inset 0 1px 1px var(--n-rim),
-    inset 0 0 0 1px rgba(184,149,90,.42),
-    0 12px 32px -12px rgba(90,68,28,.32),
-    0 2px 8px rgba(90,68,28,.1)
+    inset 0 0 0 1px rgba(255,255,255,.28),
+    0 12px 32px -14px rgba(55,42,18,.42),
+    0 2px 6px rgba(55,42,18,.1)
 }
 .nimbus-nav[data-refract="on"] .nimbus-glass{
-  -webkit-backdrop-filter:url(#nimbus-refract) blur(2px) saturate(1.2) brightness(1.04);
-  backdrop-filter:url(#nimbus-refract) blur(2px) saturate(1.2) brightness(1.04)
+  -webkit-backdrop-filter:url(#nimbus-refract) blur(2px) saturate(1.25) brightness(1.08);
+  backdrop-filter:url(#nimbus-refract) blur(2px) saturate(1.25) brightness(1.08)
 }
 .nimbus-water{position:absolute;left:${-PAD}px;top:${-PAD}px;z-index:-1;pointer-events:none}
 .nimbus-nav[data-gl="off"] .nimbus-water{display:none}
 .nimbus-drop{
   display:none;position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width;
-  background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.85),rgba(242,220,150,0) 58%),rgba(232,217,176,.55);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(184,149,90,.35),inset 0 0 0 1px rgba(184,149,90,.48),0 6px 16px -6px rgba(120,92,38,.35)
+  background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.8),rgba(255,255,255,0) 55%),rgba(255,255,255,.36);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(184,149,90,.28),inset 0 0 0 1px rgba(255,255,255,.6),0 6px 16px -6px rgba(80,60,24,.35)
 }
 .nimbus-nav[data-gl="off"] .nimbus-drop{display:block}
 .nimbus-item{
-  position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--n-fg-soft);
-  font-family:inherit;font-weight:600;font-size:13px;line-height:1;letter-spacing:-.01em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:color .25s
+  position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 15px;border:0;border-radius:999px;background:none;color:var(--n-fg-soft);
+  font-family:inherit;font-weight:600;font-size:13.5px;line-height:1;letter-spacing:-.01em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:color .25s
 }
 .nimbus-item:hover,.nimbus-item[aria-current="page"]{color:var(--n-fg)}
-.nimbus-item[aria-current="page"] .nv-ico{color:#8f6f33}
 .nimbus-item:focus-visible{outline:2px solid #b8955a;outline-offset:2px}
-.nv-ico{position:relative;display:inline-flex;flex:none;transition:color .25s}
+.nv-ico{position:relative;display:inline-flex;flex:none}
 .nv-ico svg{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .nimbus-item[aria-current="page"] .nv-ico svg{transform:translateY(-1px) scale(1.08)}
 .nv-door{fill:transparent}
@@ -153,11 +152,11 @@ const NIMBUS_CSS = `
 .nv-ico[data-fx="plane"] svg{animation:nvPlane 1.15s cubic-bezier(.55,0,.3,1) both}
 @keyframes nvPlane{0%{transform:none}12%{transform:translate(-3px,2px) rotate(7deg)}42%{transform:translate(64px,-26px) rotate(-24deg) scale(.9);opacity:0}43%{transform:translate(-60px,16px) rotate(-12deg) scale(.9);opacity:0}58%{opacity:1}80%{transform:translate(3px,-1px) rotate(2deg)}100%{transform:translateY(-1px) scale(1.08)}}
 .nv-ico[data-fx="plane"]::after{content:"";position:absolute;left:55%;top:48%;height:2px;width:46px;border-radius:2px;transform-origin:0 50%;
-  background:linear-gradient(90deg,rgba(184,149,90,0),rgba(184,149,90,.95));animation:nvTrail 1.15s ease-out both;pointer-events:none}
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95));animation:nvTrail 1.15s ease-out both;pointer-events:none}
 @keyframes nvTrail{0%,8%{opacity:0;transform:rotate(-22deg) scaleX(0)}30%{opacity:.9;transform:rotate(-22deg) scaleX(1)}55%,100%{opacity:0;transform:rotate(-22deg) translateX(30px) scaleX(.2)}}
 .nv-ico[data-fx="drop"] svg{animation:nvDrop .95s cubic-bezier(.4,0,.3,1) both;transform-origin:50% 100%}
 @keyframes nvDrop{0%{transform:translateY(-1px)}26%{transform:translateY(-13px) scale(.88,1.12)}46%{transform:translateY(3px) scale(1.3,.68)}62%{transform:translateY(-3px) scale(.92,1.08)}80%{transform:translateY(0) scale(1.04,.97)}100%{transform:translateY(-1px) scale(1.08)}}
-.nv-ico[data-fx="drop"]::before,.nv-ico[data-fx="drop"]::after{content:"";position:absolute;bottom:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#b8955a;opacity:0;pointer-events:none}
+.nv-ico[data-fx="drop"]::before,.nv-ico[data-fx="drop"]::after{content:"";position:absolute;bottom:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:0;pointer-events:none}
 .nv-ico[data-fx="drop"]::before{animation:nvSplashL .95s ease-out both}
 .nv-ico[data-fx="drop"]::after{animation:nvSplashR .95s ease-out both}
 @keyframes nvSplashL{0%,44%{opacity:0;transform:none}50%{opacity:.9;transform:translate(-5px,-6px)}75%,100%{opacity:0;transform:translate(-11px,1px) scale(.4)}}
@@ -167,26 +166,52 @@ const NIMBUS_CSS = `
 .nv-ico[data-fx="glow"] svg{animation:nvHop .8s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 100%}
 @keyframes nvHop{0%{transform:none}30%{transform:translateY(-5px) scale(1.04,.96)}55%{transform:translateY(0) scale(1.12,.88)}75%{transform:translateY(-2px) scale(.98,1.04)}100%{transform:translateY(-1px) scale(1.08)}}
 .nv-ico[data-fx="glow"] .nv-door{animation:nvDoor 1.3s ease both}
-@keyframes nvDoor{0%{fill:transparent}30%{fill:#f2dc96}100%{fill:rgba(184,149,90,.55)}}
+@keyframes nvDoor{0%{fill:transparent}30%{fill:#FFF3A8}100%{fill:rgba(212,184,122,.65)}}
 .nv-ico[data-fx="wave"] svg{animation:nvWave .9s ease-in-out both;transform-origin:50% 92%}
 @keyframes nvWave{0%{transform:none}20%{transform:rotate(-15deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}100%{transform:translateY(-1px) scale(1.08)}}
 .nimbus-nav[data-compact="true"] .nimbus-item{padding:0 12px}
 .nimbus-nav[data-compact="true"] .nimbus-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 @media (max-width:1024px){
   .nimbus-item{padding:0 11px;gap:6px;font-size:12px}
 }
+
+/* Mobile: icon on top, label below so every tab has full context */
 @media (max-width:768px){
-  .nimbus-nav:not([data-compact="false"]) .nimbus-item{padding:0 12px;height:38px}
-  .nimbus-nav:not([data-compact="false"]) .nimbus-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nimbus-nav{padding:5px 6px;gap:2px}
+  .nimbus-item{
+    flex-direction:column;
+    height:48px;
+    padding:4px 9px;
+    gap:3px;
+  }
+  .nv-ico svg{width:17px;height:17px}
+  .nimbus-label{
+    font-size:9.5px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    line-height:1;
+  }
 }
-@media (max-width:420px){
-  .nimbus-nav{padding:5px;gap:1px}
-  .nimbus-nav:not([data-compact="false"]) .nimbus-item{padding:0 10px;height:36px}
+
+@media (max-width:440px){
+  .nimbus-nav{padding:4px 5px;gap:1px}
+  .nimbus-item{
+    height:44px;
+    padding:4px 5px;
+    gap:2.5px;
+  }
+  .nv-ico svg{width:15px;height:15px}
+  .nimbus-label{
+    font-size:8px;
+    letter-spacing:-.02em;
+  }
 }
+
 @media (prefers-reduced-motion:reduce){.nv-ico svg,.nv-ico::before,.nv-ico::after,.nv-door{animation:none!important;transition:none}}
 `
 
-/* ---------- champagne gold liquid glass shader ---------- */
+/* ---------- original prismatic liquid glass water shader ---------- */
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`
 const FRAG = `precision highp float;
 uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uPill;
@@ -211,23 +236,23 @@ void main(){
  float spec=pow(max(dot(reflect(-normalize(vec3(-.45,-.8,.85)),n),V),0.),70.);
  float spec2=pow(max(dot(reflect(-normalize(vec3(.6,.75,.7)),n),V),0.),22.)*.3;
  float fres=clamp((1.-n.z)*4.,0.,1.);
- vec3 irid=mix(vec3(1.,.96,.86),vec3(.84,.69,.42),.5+.5*cos(6.2831*(vec3(0.,.14,.28)+fres*.85+p.x*.0028+uTime*.035)));
+ vec3 irid=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+fres*.85+p.x*.0028+uTime*.035));
  float pm=smoothstep(1.,-1.,dp);float dm=smoothstep(1.,-1.,dd)*smoothstep(1.,-2.,dp);
- float sh=smoothstep(9.,-9.,dropD(p-vec2(0.,5.)))*(1.-dm)*pm*(.14+.07*uDark);
- vec3 c=vec3(.36,.26,.11)*sh;float a=sh;
- float pa=clamp(pm*(fres*.48+spec*.88+spec2),0.,1.);
- c=mix(vec3(1.,.98,.93),irid,.55*fres)*pa+c*(1.-pa);a=pa+a*(1.-pa);
+ float sh=smoothstep(9.,-9.,dropD(p-vec2(0.,5.)))*(1.-dm)*pm*(.11+.07*uDark);
+ vec3 c=vec3(.16,.12,.06)*sh;float a=sh;
+ float pa=clamp(pm*(fres*.5+spec*.9+spec2),0.,1.);
+ c=mix(vec3(1.),irid,.5*fres)*pa+c*(1.-pa);a=pa+a*(1.-pa);
  float th=lens(dd,11.);
  float cs=caus((p+n.xy*th*18.)*.085,uTime*.9);
- vec3 tint=mix(vec3(.98,.94,.82),vec3(.84,.70,.44),uDark);
+ vec3 tint=mix(vec3(.92,.95,.98),vec3(.78,.84,.92),uDark);
  float rim=dm*(1.-smoothstep(0.,8.,-dd));
  float cres=dm*smoothstep(.12,.55,dot(n.xy,normalize(vec2(.55,.85))))*smoothstep(0.,3.,-dd);
  float body=.5+.5*clamp(-n.y*3.,-1.,1.);
- float da=dm*(.30+.14*body)*(1.-.28*uDark);vec3 dc=mix(tint,vec3(1.,.99,.95),body*.6);
- float la=rim*.26;vec3 lc=mix(vec3(.72,.58,.35),vec3(.86,.73,.48),uDark);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
- la=clamp(cres*.7+smoothstep(.6,1.,cs)*.28*th*dm,0.,1.);dc=vec3(1.,.98,.92)*la+dc*(1.-la);da=la+da*(1.-la);
+ float da=dm*(.26+.14*body)*(1.-.35*uDark);vec3 dc=mix(tint,vec3(1.),body*.6);
+ float la=rim*.22;vec3 lc=mix(vec3(.62,.52,.36),vec3(.78,.68,.48),uDark);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
+ la=clamp(cres*.7+smoothstep(.6,1.,cs)*.28*th*dm,0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
  la=clamp(dm*(spec*1.2+spec2*.5),0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
- la=dm*smoothstep(-2.,0.,dd)*.45;dc=mix(vec3(1.,.97,.90),irid,.45)*la+dc*(1.-la);da=la+da*(1.-la);
+ la=dm*smoothstep(-2.,0.,dd)*.45;dc=mix(vec3(1.),irid,.45)*la+dc*(1.-la);da=la+da*(1.-la);
  c=dc+c*(1.-da);a=da+a*(1.-da);
  gl_FragColor=vec4(c,a);
 }`
@@ -245,7 +270,7 @@ function makeState() {
     lagFrom: 0,
     sats: [] as Sat[],
     rips: [] as Rip[],
-    t: { x: 0, cy: 0, q: 0, r: 20 },
+    t: { x: 0, cy: 0, q: 0, r: 21 },
     q: 0,
     mouse: { x: 0, y: 0, s: 0, on: false },
     moving: false,
