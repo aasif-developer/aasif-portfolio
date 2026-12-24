@@ -34,26 +34,25 @@ function scrollToTop() {
 }
 
 /* =========================================
-   CINEMATIC OBSIDIAN + CHAMPAGNE GOLD CSS
+   COMPACT IVORY + SHINING GOLD FOOTER CSS
 ========================================= */
 
 const FOOTER_STYLES = `
 .cf-curtain {
-  --cf-height: clamp(640px, 100svh, 920px);
-  --cf-bg: #14120f;
-  --cf-bg-deep: #0e0c0a;
-  --cf-fg: #fdfaf2;
-  --cf-muted: rgba(242, 232, 210, 0.64);
-  --cf-gold: #d4b87a;
-  --cf-gold-strong: #c9a45c;
-  --cf-gold-soft: rgba(212, 184, 122, 0.28);
-  --cf-border: rgba(212, 184, 122, 0.18);
+  --cf-height: clamp(335px, 44svh, 385px);
+  --cf-ink: #26221b;
+  --cf-muted: #5f594b;
+  --cf-gold: #b8955a;
+  --cf-gold-dark: #8f6f33;
+  --cf-gold-light: #d4b87a;
 
   position: relative;
   z-index: 2;
   width: 100%;
   height: var(--cf-height);
   margin-top: auto;
+  border-top: 1px solid rgba(184, 149, 90, 0.45);
+  box-shadow: 0 -12px 32px -16px rgba(60, 48, 25, 0.18);
   clip-path: polygon(0% 0, 100% 0%, 100% 100%, 0 100%);
   -webkit-clip-path: polygon(0% 0, 100% 0%, 100% 100%, 0 100%);
 }
@@ -68,119 +67,168 @@ const FOOTER_STYLES = `
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, #221d16 0%, var(--cf-bg) 52%, var(--cf-bg-deep) 100%);
-  color: var(--cf-fg);
+  background: #ffffff;
+  color: var(--cf-ink);
   font-family: var(--sans, system-ui, "Segoe UI", Roboto, sans-serif);
   -webkit-font-smoothing: antialiased;
 }
 
 /* Pause looping animations while footer is off-screen (0% idle GPU) */
 .cf-curtain[data-visible="false"] .cf-aurora,
-.cf-curtain[data-visible="false"] .cf-marquee-track,
-.cf-curtain[data-visible="false"] .cf-heart {
+.cf-curtain[data-visible="false"] .cf-grid-sheen,
+.cf-curtain[data-visible="false"] .cf-marquee-track {
   animation-play-state: paused;
 }
 
-/* Soft Champagne Aurora (gradient-feathered, no heavy GPU blur) */
+/* Subtle Center Glow on White */
 .cf-aurora {
   position: absolute;
   left: 50%;
-  top: 48%;
-  width: min(1100px, 120vw);
-  height: 75vh;
+  top: 50%;
+  width: min(920px, 110vw);
+  height: 110%;
   transform: translate(-50%, -50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(201, 164, 92, 0.2) 0%,
-    rgba(184, 149, 90, 0.08) 36%,
-    transparent 70%
+    rgba(212, 184, 122, 0.1) 0%,
+    transparent 65%
   );
   pointer-events: none;
   z-index: 0;
-  animation: cf-breathe 8s ease-in-out infinite alternate;
+  animation: cf-breathe 7s ease-in-out infinite alternate;
 }
 
 @keyframes cf-breathe {
-  0% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.65; }
-  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  0% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.72; }
+  100% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
 }
 
-/* Subtle Architectural Grid */
+/* Soft Gold Grid + Metallic Shine Sweep */
 .cf-grid {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-size: 56px 56px;
+  background-size: 46px 46px;
   background-image:
-    linear-gradient(to right, rgba(212, 184, 122, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 184, 122, 0.05) 1px, transparent 1px);
-  mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 74%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 74%, transparent);
+    linear-gradient(to right, rgba(184, 149, 90, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 149, 90, 0.13) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), #000 20%, #000 82%, rgba(0, 0, 0, 0.4));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), #000 20%, #000 82%, rgba(0, 0, 0, 0.4));
 }
 
-/* Giant Watermark Text */
+.cf-grid-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: 46px 46px;
+  background-image:
+    linear-gradient(to right, rgba(201, 164, 92, 0.48) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 164, 92, 0.48) 1px, transparent 1px);
+  mask-image: linear-gradient(115deg, transparent 36%, #000 50%, transparent 64%);
+  -webkit-mask-image: linear-gradient(115deg, transparent 36%, #000 50%, transparent 64%);
+  mask-size: 240% 100%;
+  -webkit-mask-size: 240% 100%;
+  animation: cf-grid-glint 6.5s ease-in-out infinite;
+}
+
+@keyframes cf-grid-glint {
+  0% { mask-position: 130% 0; -webkit-mask-position: 130% 0; }
+  100% { mask-position: -130% 0; -webkit-mask-position: -130% 0; }
+}
+
+/* Full Embossed Watermark */
 .cf-giant {
   position: absolute;
-  bottom: -4vh;
+  bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 0;
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
-  font-size: clamp(130px, 25vw, 360px);
-  line-height: 0.78;
+  font-size: clamp(78px, 16vw, 210px);
+  line-height: 0.9;
   font-weight: 900;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(212, 184, 122, 0.14);
-  background: linear-gradient(180deg, rgba(212, 184, 122, 0.16) 0%, transparent 66%);
+  -webkit-text-stroke: 1.25px rgba(168, 128, 58, 0.34);
+  background: linear-gradient(180deg, rgba(184, 149, 90, 0.22) 0%, rgba(184, 149, 90, 0.1) 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
 
-/* Diagonal Sleek Marquee (sits cleanly below floating navbar) */
+/* Styled Metallic Ribbon Marquee with Pill Badges */
 .cf-marquee {
   position: absolute;
-  top: 84px;
-  left: -5%;
-  width: 110%;
+  top: 16px;
+  left: -4%;
+  width: 108%;
   overflow: hidden;
-  border-top: 1px solid rgba(212, 184, 122, 0.24);
-  border-bottom: 1px solid rgba(212, 184, 122, 0.24);
-  background: rgba(20, 18, 15, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 13px 0;
+  border-top: 1px solid rgba(154, 118, 56, 0.48);
+  border-bottom: 1px solid rgba(154, 118, 56, 0.48);
+  background: linear-gradient(
+    90deg,
+    rgba(244, 232, 204, 0.88) 0%,
+    rgba(255, 251, 241, 0.94) 50%,
+    rgba(244, 232, 204, 0.88) 100%
+  );
+  padding: 9px 0;
   z-index: 10;
-  transform: rotate(-1.8deg);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+  transform: rotate(-1.1deg);
+  box-shadow:
+    0 10px 24px -14px rgba(90, 68, 28, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .cf-marquee-track {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: cf-scroll-marquee 34s linear infinite;
+  animation: cf-scroll-marquee 30s linear infinite;
 }
 
 .cf-marquee-group {
   display: flex;
   align-items: center;
-  gap: 36px;
-  padding: 0 18px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--cf-muted);
+  gap: 16px;
+  padding: 0 8px;
   white-space: nowrap;
 }
 
+.cf-marquee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 118, 56, 0.46);
+  background: linear-gradient(135deg, #ffffff 0%, #f9f1de 100%);
+  color: #3a3122;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow:
+    0 3px 10px -4px rgba(120, 92, 38, 0.28),
+    inset 0 1px 0 #ffffff;
+}
+
+.cf-marquee-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d4b87a, #8f6f33);
+  box-shadow: 0 0 6px rgba(184, 149, 90, 0.8);
+  flex-shrink: 0;
+}
+
 .cf-marquee-star {
-  color: var(--cf-gold);
-  opacity: 0.8;
+  color: #9e7732;
+  font-size: 12px;
+  text-shadow: 0 0 8px rgba(212, 184, 122, 0.8);
 }
 
 @keyframes cf-scroll-marquee {
@@ -194,9 +242,9 @@ const FOOTER_STYLES = `
   z-index: 10;
   flex: 1;
   width: 100%;
-  max-width: 980px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 136px 24px 20px;
+  padding: 68px 24px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -204,24 +252,23 @@ const FOOTER_STYLES = `
 }
 
 .cf-heading {
-  margin: 0 0 36px;
+  margin: 0 0 20px;
   text-align: center;
-  font-size: clamp(2.4rem, 7vw, 5.4rem);
+  font-size: clamp(1.9rem, 4.8vw, 3.6rem);
   font-weight: 900;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.04em;
-  background: linear-gradient(180deg, #fffdf8 0%, #e7d19f 58%, #9f7c3b 100%);
+  background: linear-gradient(180deg, #26221b 0%, #5b4725 60%, #b8955a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 24px rgba(201, 164, 92, 0.18));
 }
 
 .cf-pills-stack {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 11px;
   width: 100%;
 }
 
@@ -229,45 +276,41 @@ const FOOTER_STYLES = `
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 9px;
   width: 100%;
 }
 
-/* Glass Magnetic Pills */
+/* Frosted Ivory & Champagne Magnetic Pills */
 .cf-pill {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   border-radius: 999px;
   text-decoration: none;
   cursor: pointer;
   font-family: inherit;
-  border: 1px solid rgba(212, 184, 122, 0.24);
-  background: linear-gradient(145deg, rgba(255, 249, 235, 0.08) 0%, rgba(255, 249, 235, 0.02) 100%);
-  color: var(--cf-fg);
+  border: 1px solid rgba(154, 118, 56, 0.45);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 245, 234, 0.86) 100%);
+  color: var(--cf-ink);
   box-shadow:
-    0 12px 28px -10px rgba(0, 0, 0, 0.65),
-    inset 0 1px 1px rgba(255, 248, 230, 0.22),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+    0 8px 20px -10px rgba(90, 68, 28, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.96);
   transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease,
-    box-shadow 0.3s ease;
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .cf-pill:hover {
-  background: linear-gradient(145deg, rgba(212, 184, 122, 0.2) 0%, rgba(212, 184, 122, 0.06) 100%);
-  border-color: rgba(212, 184, 122, 0.62);
-  color: #fffdf8;
+  background: #ffffff;
+  border-color: var(--cf-gold-dark);
+  color: var(--cf-gold-dark);
   box-shadow:
-    0 18px 34px -10px rgba(0, 0, 0, 0.8),
-    0 0 22px -6px rgba(212, 184, 122, 0.32),
-    inset 0 1px 1px rgba(255, 248, 230, 0.38);
+    0 12px 24px -10px rgba(143, 111, 51, 0.35),
+    inset 0 1px 1px #ffffff;
 }
 
 .cf-pill:focus-visible {
@@ -276,209 +319,159 @@ const FOOTER_STYLES = `
 }
 
 .cf-pill-primary {
-  padding: 15px 28px;
-  font-size: 14px;
+  padding: 11px 22px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .cf-pill-primary svg {
-  width: 18px;
-  height: 18px;
-  color: var(--cf-gold);
+  width: 16px;
+  height: 16px;
+  color: var(--cf-gold-dark);
   flex-shrink: 0;
 }
 
 .cf-pill-gold {
-  border-color: rgba(212, 184, 122, 0.72);
+  border-color: rgba(154, 118, 56, 0.85);
   background: linear-gradient(135deg, #d4b87a 0%, #b8955a 100%);
-  color: #1c1812;
+  color: #26221b;
   box-shadow:
-    0 14px 30px -10px rgba(201, 164, 92, 0.45),
-    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    0 10px 24px -10px rgba(143, 111, 51, 0.48),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
 }
 
 .cf-pill-gold svg {
-  color: #1c1812;
+  color: #26221b;
 }
 
 .cf-pill-gold:hover {
-  background: linear-gradient(135deg, #e5cb90 0%, #c9a45c 100%);
-  border-color: #f2dc96;
-  color: #14110c;
+  background: linear-gradient(135deg, #e0c68c 0%, #c9a45c 100%);
+  border-color: #d4b87a;
+  color: #1c1812;
 }
 
 .cf-pill-secondary {
-  padding: 10px 20px;
-  font-size: 13px;
+  padding: 7px 16px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--cf-muted);
 }
 
 .cf-pill-secondary.is-active {
-  border-color: rgba(212, 184, 122, 0.52);
-  color: var(--cf-gold);
+  border-color: var(--cf-gold-dark);
+  background: #ffffff;
+  color: var(--cf-gold-dark);
 }
 
-/* Bottom Bar */
+/* Minimal Bottom Bar (Back to Top only) */
 .cf-bottom {
   position: relative;
   z-index: 20;
   width: 100%;
   max-width: var(--container-width, 1200px);
   margin: 0 auto;
-  padding: 12px 32px 26px;
+  padding: 4px 28px 16px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.cf-copy {
-  color: var(--cf-muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.cf-credit {
-  padding: 10px 20px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--cf-muted);
-  cursor: default;
-}
-
-.cf-credit strong {
-  color: var(--cf-fg);
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  margin-left: 2px;
-}
-
-.cf-heart {
-  display: inline-block;
-  color: #e25555;
-  font-size: 14px;
-  animation: cf-heartbeat 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-}
-
-@keyframes cf-heartbeat {
-  0%, 100% { transform: scale(1); }
-  15%, 45% { transform: scale(1.24); }
-  30% { transform: scale(1); }
+  justify-content: flex-end;
 }
 
 .cf-top-btn {
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  color: var(--cf-gold);
+  padding: 8px 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cf-ink);
 }
 
 .cf-top-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
+  color: var(--cf-gold-dark);
   transition: transform 0.25s ease;
 }
 
 .cf-top-btn:hover svg {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .cf-curtain {
-    --cf-height: 100svh;
+    --cf-height: clamp(365px, 50svh, 415px);
+  }
+
+  .cf-grid,
+  .cf-grid-sheen {
+    background-size: 36px 36px;
   }
 
   .cf-marquee {
-    top: 104px;
-    padding: 9px 0;
+    top: 12px;
+    padding: 7px 0;
   }
 
   .cf-marquee-group {
-    gap: 22px;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-  }
-
-  .cf-center {
-    padding: 148px 16px 12px;
-  }
-
-  .cf-heading {
-    margin-bottom: 22px;
-    font-size: clamp(2rem, 9.5vw, 3rem);
-  }
-
-  .cf-pills-stack {
     gap: 12px;
   }
 
+  .cf-marquee-chip {
+    padding: 4px 11px;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    gap: 6px;
+  }
+
+  .cf-center {
+    padding: 56px 14px 4px;
+  }
+
+  .cf-heading {
+    margin-bottom: 14px;
+    font-size: clamp(1.7rem, 7.8vw, 2.3rem);
+  }
+
+  .cf-pills-stack {
+    gap: 9px;
+  }
+
   .cf-pills-row {
-    gap: 8px;
-  }
-
-  .cf-pill {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: linear-gradient(145deg, rgba(255, 249, 235, 0.1) 0%, rgba(255, 249, 235, 0.04) 100%);
-  }
-
-  .cf-pill-gold {
-    background: linear-gradient(135deg, #d4b87a 0%, #b8955a 100%);
-  }
-
-  .cf-pill-primary {
-    padding: 11px 18px;
-    font-size: 12.5px;
     gap: 7px;
   }
 
+  .cf-pill-primary {
+    padding: 9px 15px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
   .cf-pill-primary svg {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 
   .cf-pill-secondary {
-    padding: 8px 13px;
-    font-size: 11.5px;
+    padding: 6px 11px;
+    font-size: 11px;
   }
 
   .cf-bottom {
-    flex-direction: column;
-    padding: 8px 16px 18px;
-    gap: 10px;
-    text-align: center;
-  }
-
-  .cf-credit {
-    order: 1;
-    padding: 8px 14px;
-    font-size: 10px;
-  }
-
-  .cf-copy {
-    order: 2;
-    font-size: 10px;
+    justify-content: center;
+    padding: 4px 16px 14px;
   }
 
   .cf-top-btn {
-    order: 3;
-    width: 40px;
-    height: 40px;
+    padding: 7px 14px;
+    font-size: 10.5px;
   }
 }
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .cf-aurora,
-  .cf-marquee-track,
-  .cf-heart {
+  .cf-grid-sheen,
+  .cf-marquee-track {
     animation: none !important;
   }
 }
@@ -513,8 +506,8 @@ const MagneticPill = forwardRef(function MagneticPill(
         const y = e.clientY - rect.top - rect.height / 2;
 
         gsap.to(element, {
-          x: x * 0.34,
-          y: y * 0.34,
+          x: x * 0.3,
+          y: y * 0.3,
           scale: 1.04,
           ease: "power2.out",
           duration: 0.35,
@@ -527,7 +520,7 @@ const MagneticPill = forwardRef(function MagneticPill(
           y: 0,
           scale: 1,
           ease: "elastic.out(1, 0.35)",
-          duration: 1.0,
+          duration: 0.9,
         });
       };
 
@@ -562,8 +555,11 @@ function MarqueeGroup() {
   return (
     <div className="cf-marquee-group" aria-hidden="true">
       {marqueeItems.map((label) => (
-        <span key={label} style={{ display: "inline-flex", alignItems: "center", gap: "36px" }}>
-          <span>{label}</span>
+        <span
+          key={label}
+          style={{ display: "inline-flex", alignItems: "center", gap: "16px" }}
+        >
+          <span className="cf-marquee-chip">{label}</span>
           <span className="cf-marquee-star">✦</span>
         </span>
       ))}
@@ -572,11 +568,10 @@ function MarqueeGroup() {
 }
 
 /* =========================================
-   CINEMATIC CURTAIN-REVEAL FOOTER
+   COMPACT CURTAIN-REVEAL FOOTER
 ========================================= */
 
 function Footer() {
-  const currentYear = new Date().getFullYear();
   const { pathname } = useLocation();
 
   const wrapperRef = useRef(null);
@@ -598,7 +593,7 @@ function Footer() {
     return () => io.disconnect();
   }, []);
 
-  // GSAP ScrollTrigger curtain parallax (re-synced on route changes & page height changes)
+  // Fast, smooth scroll-linked reveal that completes right as the footer lands
   useEffect(() => {
     if (typeof window === "undefined" || !wrapperRef.current) return undefined;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -608,40 +603,39 @@ function Footer() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         giantTextRef.current,
-        { y: "10vh", scale: 0.85, opacity: 0 },
+        { y: 34, scale: 0.94, opacity: 0 },
         {
-          y: "0vh",
+          y: 0,
           scale: 1,
           opacity: 1,
-          ease: "power1.out",
+          ease: "power2.out",
           scrollTrigger: {
             trigger: wrapperRef.current,
-            start: "top 90%",
-            end: "bottom bottom",
-            scrub: 0.7,
+            start: "top 98%",
+            end: "bottom 96%",
+            scrub: 0.3,
           },
         }
       );
 
       gsap.fromTo(
         [headingRef.current, linksRef.current],
-        { y: 44, opacity: 0 },
+        { y: 22, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          stagger: 0.14,
-          ease: "power3.out",
+          stagger: 0.08,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: wrapperRef.current,
-            start: "top 65%",
-            end: "bottom bottom",
-            scrub: 0.7,
+            start: "top 94%",
+            end: "bottom 96%",
+            scrub: 0.3,
           },
         }
       );
     }, wrapperRef);
 
-    // Keep trigger positions accurate when dynamic pages (About ribbon / Resume PDF) finish sizing
     let rafId = 0;
     const scheduleRefresh = () => {
       if (rafId) return;
@@ -656,7 +650,7 @@ function Footer() {
         ? new ResizeObserver(scheduleRefresh)
         : null;
     if (ro) ro.observe(document.body);
-    const settleTimer = window.setTimeout(scheduleRefresh, 350);
+    const settleTimer = window.setTimeout(scheduleRefresh, 300);
 
     return () => {
       window.clearTimeout(settleTimer);
@@ -683,16 +677,17 @@ function Footer() {
         data-visible={String(isVisible)}
       >
         <footer className="cf-fixed" aria-label="Site footer">
-          {/* Ambient Champagne Aurora & Architectural Grid */}
+          {/* Ambient Champagne Glow & Shining Architectural Grid */}
           <div className="cf-aurora" aria-hidden="true" />
           <div className="cf-grid" aria-hidden="true" />
+          <div className="cf-grid-sheen" aria-hidden="true" />
 
-          {/* Giant Background Watermark */}
+          {/* Giant Embossed Watermark */}
           <div ref={giantTextRef} className="cf-giant" aria-hidden="true">
             AASIF
           </div>
 
-          {/* 1. Diagonal Sleek Marquee */}
+          {/* 1. Diagonal Styled Marquee Ribbon */}
           <div className="cf-marquee" aria-hidden="true">
             <div className="cf-marquee-track">
               <MarqueeGroup />
@@ -782,19 +777,8 @@ function Footer() {
             </div>
           </div>
 
-          {/* 3. Bottom Bar / Credits */}
+          {/* 3. Minimal Bottom Bar */}
           <div className="cf-bottom">
-            <div className="cf-copy">
-              © {currentYear} Mohammed Aasif. All rights reserved.
-            </div>
-
-            <div className="cf-pill cf-credit">
-              <span>Crafted with</span>
-              <span className="cf-heart" aria-hidden="true">❤</span>
-              <span>by</span>
-              <strong>Mohammed Aasif</strong>
-            </div>
-
             <MagneticPill
               as="button"
               type="button"
@@ -802,6 +786,7 @@ function Footer() {
               aria-label="Scroll back to top"
               className="cf-pill cf-top-btn"
             >
+              <span>Back to top</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 10l7-7 7 7" />
                 <path d="M12 3v18" />
