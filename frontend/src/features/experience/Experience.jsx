@@ -1,141 +1,152 @@
-
 import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Briefcase,
+  Building2,
+  Calendar,
+  Layers,
+  MapPin,
+} from "lucide-react";
 import experienceData from "./experienceData";
+import ExperienceTaxiway from "./ExperienceTaxiway";
 import "./experience.css";
 
 function Experience() {
+  const handleSelectExperience = (id) => {
+    const target = document.getElementById(`experience-${id}`);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <main className="experience-page">
-
-      {/* HERO */}
+      {/* Unified Frosted Hero Panel */}
       <section className="experience-hero">
-        <span className="experience-eyebrow">
-          MY PROFESSIONAL JOURNEY
-        </span>
+        <div className="experience-hero-panel">
+          <p className="experience-eyebrow">My Professional Journey</p>
 
-        <h1>
-          Experience<span>.</span>
-        </h1>
+          <h1>
+            Experience<span>.</span>
+          </h1>
 
-        <p>
-          My professional journey through internships,
-          leadership and development experiences where
-          I've applied my skills, collaborated with teams
-          and contributed to meaningful work.
-        </p>
+          <p className="experience-hero-description">
+            My journey through internships, campus leadership, and real-world
+            product engineering — applying full-stack and backend skills to
+            deliver impactful software.
+          </p>
+        </div>
       </section>
 
-      {/* EXPERIENCE TIMELINE */}
-      <section className="experience-section">
+      {/* Scroll-Driven Taxiing Jet Career Runway (3 Stations -> Takeoff) */}
+      <ExperienceTaxiway
+        experiences={experienceData}
+        onSelectExperience={handleSelectExperience}
+      />
 
+      {/* Full Static Detailed Experience Cards */}
+      <section
+        className="experience-section"
+        aria-label="Detailed experience timeline"
+      >
         <div className="experience-section-heading">
-          <div>
-            <span className="experience-eyebrow">
-              CAREER TIMELINE
-            </span>
-
-            <h2>Where I've worked.</h2>
-
+          <div className="experience-heading-panel">
+            <span className="experience-eyebrow">Career Timeline</span>
+            <h2>Where I&apos;ve worked.</h2>
             <p>
-              Learning, building and contributing through
-              professional and leadership experiences.
+              Detailed breakdown of my roles, engineering contributions, and the
+              technologies used across each milestone.
             </p>
           </div>
 
           <span className="experience-count">
-            {String(experienceData.length).padStart(2, "0")} Experiences
+            <Briefcase size={14} aria-hidden="true" />
+            <span>
+              {String(experienceData.length).padStart(2, "0")} Experiences
+            </span>
           </span>
         </div>
 
         <div className="experience-timeline">
-
-          {experienceData.map((item) => (
+          {experienceData.map((item, idx) => (
             <article
+              id={`experience-${item.id}`}
               className="experience-card"
               key={item.id}
             >
-
-              <div className="experience-marker">
-                <span />
+              <div className="experience-marker" aria-hidden="true">
+                <span>{String(idx + 1).padStart(2, "0")}</span>
               </div>
 
               <div className="experience-card-content">
-
-                {/* CARD HEADER */}
                 <div className="experience-card-top">
-                  <span className="experience-type">
-                    {item.type}
-                  </span>
+                  <span className="experience-type">{item.type}</span>
 
                   <span className="experience-duration">
-                    {item.duration}
+                    <Calendar size={13} aria-hidden="true" />
+                    <span>{item.duration}</span>
                   </span>
                 </div>
 
-                {/* ROLE */}
                 <h3>{item.role}</h3>
 
-                <h4>{item.organization}</h4>
+                <div className="experience-org-row">
+                  <h4>
+                    <Building2 size={15} aria-hidden="true" />
+                    <span>{item.organization}</span>
+                  </h4>
 
-                <p className="experience-location">
-                  {item.location}
-                </p>
+                  <p className="experience-location">
+                    <MapPin size={14} aria-hidden="true" />
+                    <span>{item.location}</span>
+                  </p>
+                </div>
 
-                {/* RESPONSIBILITIES */}
                 <div className="experience-responsibilities">
                   <h5>Key Contributions</h5>
 
                   <ul className="experience-description">
-                    {item.description.map((point, index) => (
-                      <li key={index}>{point}</li>
+                    {item.description.map((point) => (
+                      <li key={point}>{point}</li>
                     ))}
                   </ul>
                 </div>
 
-                {/* TECHNOLOGIES */}
                 <div className="experience-technologies-section">
-                  <h5>Technologies</h5>
+                  <h5>
+                    <Layers size={14} aria-hidden="true" />
+                    <span>Technologies</span>
+                  </h5>
 
                   <div className="experience-technologies">
                     {item.technologies.map((technology) => (
-                      <span key={technology}>
-                        {technology}
-                      </span>
+                      <span key={technology}>{technology}</span>
                     ))}
                   </div>
                 </div>
-
               </div>
             </article>
           ))}
-
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Unified Frosted CTA Panel */}
       <section className="experience-cta">
-        <span className="experience-eyebrow">
-          WHAT'S NEXT?
-        </span>
+        <div className="experience-cta-panel">
+          <span className="experience-eyebrow">What&apos;s Next?</span>
 
-        <h2>
-          The journey continues with achievements.
-        </h2>
+          <h2>The journey continues with achievements.</h2>
 
-        <p>
-          Discover the milestones, recognitions and
-          accomplishments along my journey.
-        </p>
+          <p>
+            Discover the milestones, recognitions, and accomplishments along my
+            engineering and leadership journey.
+          </p>
 
-        <Link
-          to="/achievements"
-          className="experience-cta-link"
-        >
-          Explore My Achievements
-          <span aria-hidden="true"> →</span>
-        </Link>
+          <Link to="/achievements" className="experience-cta-link">
+            <span>Explore My Achievements</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
       </section>
-
     </main>
   );
 }
