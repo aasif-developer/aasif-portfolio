@@ -1,4 +1,3 @@
-
 export const projectsData = [
   {
     number: "01",
@@ -6,8 +5,8 @@ export const projectsData = [
     category: "Event Management Platform",
     featured: true,
 
-    // Replace with your Cloudinary image URL
-    imageUrl: "https://res.cloudinary.com/devn2ez7p/image/upload/v1797588595/Screenshot_2026-12-18_153134_kgctcy.png",
+    imageUrl:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1797588595/Screenshot_2026-12-18_153134_kgctcy.png",
     imageAlt: "REVIBE 2026 official website screenshot",
 
     description:
@@ -52,7 +51,8 @@ export const projectsData = [
     category: "Workshop Registration Platform",
     featured: false,
 
-    imageUrl: "https://res.cloudinary.com/devn2ez7p/image/upload/v1797588594/Screenshot_2026-12-18_153204_tc8khh.png",
+    imageUrl:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1797588594/Screenshot_2026-12-18_153204_tc8khh.png",
     imageAlt: "SGC EXAGENT AI 2026 platform screenshot",
 
     description:
@@ -62,6 +62,10 @@ export const projectsData = [
       {
         value: "220+",
         label: "Registrations",
+      },
+      {
+        value: "Auto", // ← swap with "50+" (Teams Formed), "2" (Role Dashboards), etc.
+        label: "Team Allocation",
       },
     ],
 
@@ -79,12 +83,12 @@ export const projectsData = [
       "Framer Motion",
       "React Router",
       "Supabase",
+      "PostgreSQL",
       "Vercel",
     ],
 
     liveUrl: "https://sgc-exagent-ai-2026.vercel.app/",
-    githubUrl:
-      "https://github.com/aasif-developer/sgc-exagent-ai-2026",
+    githubUrl: "https://github.com/aasif-developer/sgc-exagent-ai-2026",
   },
 
   {
@@ -93,7 +97,8 @@ export const projectsData = [
     category: "Backend REST API",
     featured: false,
 
-    imageUrl: "https://res.cloudinary.com/devn2ez7p/image/upload/v1797588591/Screenshot_2026-12-18_153905_hrck6w.png",
+    imageUrl:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1797588591/Screenshot_2026-12-18_153905_hrck6w.png",
     imageAlt: "Food Products Search application screenshot",
 
     description:
@@ -108,16 +113,10 @@ export const projectsData = [
       "Used Maven for project dependency management.",
     ],
 
-    technologies: [
-      "Java",
-      "Spring Boot",
-      "MySQL",
-      "Maven",
-    ],
+    technologies: ["Java", "Spring Boot", "MySQL", "Maven"],
 
     liveUrl: "",
-    githubUrl:
-      "https://github.com/aasif-developer/springboot-product-search",
+    githubUrl: "https://github.com/aasif-developer/springboot-product-search",
   },
 
   {
@@ -126,7 +125,8 @@ export const projectsData = [
     category: "Canteen Ordering Application",
     featured: false,
 
-    imageUrl: "https://res.cloudinary.com/devn2ez7p/image/upload/v1797599000/Screenshot_2026-12-18_183235_dnlf58.png",
+    imageUrl:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1797599000/Screenshot_2026-12-18_183235_dnlf58.png",
     imageAlt: "Fast and Foodious canteen ordering application screenshot",
 
     description:
@@ -141,15 +141,9 @@ export const projectsData = [
       "Developed real-time order tracking and digital token management.",
     ],
 
-    technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Firebase",
-    ],
+    technologies: ["HTML", "CSS", "JavaScript", "Firebase"],
 
     liveUrl: "https://fastfoodius-81742.web.app/",
-    githubUrl:
-      "https://github.com/aasif-developer/fast_foodious",
+    githubUrl: "https://github.com/aasif-developer/fast_foodious",
   },
 ];
