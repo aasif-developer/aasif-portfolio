@@ -1,147 +1,116 @@
-
 import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Boxes,
+  Cpu,
+  Database,
+  GitBranch,
+  Network,
+} from "lucide-react";
 import { skillsData, foundationsData } from "./skillsData";
+import SkillBeam from "./SkillBeam";
 import "./skills.css";
+
+function getFoundationIcon(title = "") {
+  const name = title.toLowerCase();
+  if (name.includes("algorithm") || name.includes("data structure")) {
+    return GitBranch;
+  }
+  if (name.includes("object")) return Boxes;
+  if (name.includes("database")) return Database;
+  if (name.includes("operating")) return Cpu;
+  if (name.includes("network")) return Network;
+  return Cpu;
+}
 
 function Skills() {
   return (
     <main className="skills-page">
-
       {/* HERO */}
       <section className="skills-hero">
-        <span className="skills-eyebrow">
-          MY TECHNICAL EXPERTISE
-        </span>
+        <div className="skills-hero-panel">
+          <span className="skills-eyebrow">MY TECHNICAL EXPERTISE</span>
 
-        <h1>
-          What I Know. <span>What I Build.</span>
-        </h1>
+          <h1>
+            What I Know. <span>What I Build.</span>
+          </h1>
 
-        <p>
-          Exploring technology through hands-on development,
-          from backend engineering to interactive frontend
-          experiences.
-        </p>
+          <p>
+            Exploring technology through hands-on development, from backend
+            engineering to interactive frontend experiences.
+          </p>
+        </div>
       </section>
 
-      {/* DEVELOPMENT STACK */}
+      {/* INTERACTIVE STACK BEAM SECTION */}
       <section className="skills-section">
-
         <div className="skills-section-heading">
-          <div>
-            <span className="skills-eyebrow">
-              MY DEVELOPMENT STACK
-            </span>
-
+          <div className="skills-heading-panel">
+            <span className="skills-eyebrow">MY DEVELOPMENT STACK</span>
             <h2>Technologies I work with.</h2>
-
             <p>
-              The languages, frameworks and tools I use
-              throughout my development workflow.
+              How my languages, frameworks, databases, and tools connect across
+              every layer of development.
             </p>
           </div>
-
-          <span className="skills-count">
-            {String(skillsData.length).padStart(2, "0")} Categories
-          </span>
         </div>
 
-        <div className="skills-grid">
+        {/* Animated Beam Diagrams */}
+        <div className="skills-beam-list">
           {skillsData.map((group) => (
-            <article
-              className={`skill-card ${
-                group.featured ? "skill-card-featured" : ""
-              }`}
-              key={group.id}
-            >
-              <div className="skill-card-header">
-                <span className="skill-card-number">
-                  {String(group.id).padStart(2, "0")}
-                </span>
-
-                {group.featured && (
-                  <span className="skill-featured-label">
-                    PRIMARY FOCUS
-                  </span>
-                )}
-              </div>
-
-              <h3>{group.category}</h3>
-
-              <p className="skill-card-description">
-                {group.description}
-              </p>
-
-              <div className="skill-tags">
-                {group.skills.map((skill) => (
-                  <span className="skill-tag" key={skill}>
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </article>
+            <SkillBeam key={group.id} group={group} />
           ))}
         </div>
       </section>
 
       {/* COMPUTER SCIENCE FOUNDATIONS */}
       <section className="foundations-section">
-
         <div className="skills-section-heading">
-          <div>
-            <span className="skills-eyebrow">
-              ENGINEERING FUNDAMENTALS
-            </span>
-
+          <div className="skills-heading-panel">
+            <span className="skills-eyebrow">ENGINEERING FUNDAMENTALS</span>
             <h2>Computer Science Foundations.</h2>
-
             <p>
-              Core concepts that support my understanding
-              of software development and problem-solving.
+              Core concepts that support my understanding of software
+              development and problem-solving.
             </p>
           </div>
         </div>
 
         <div className="foundations-grid">
-          {foundationsData.map((item, index) => (
-            <article
-              className="foundation-card"
-              key={item.title}
-            >
-              <span className="foundation-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+          {foundationsData.map((item) => {
+            const Icon = getFoundationIcon(item.title);
+            return (
+              <article className="foundation-card" key={item.title}>
+                <div className="foundation-top">
+                  <span className="foundation-icon">
+                    <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                </div>
 
-              <h3>{item.title}</h3>
-
-              <p>{item.description}</p>
-            </article>
-          ))}
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            );
+          })}
         </div>
       </section>
 
       {/* CTA */}
-<section className="skills-cta">
-  <span className="skills-eyebrow">
-    WHAT'S NEXT?
-  </span>
+      <section className="skills-cta">
+        <div className="skills-cta-panel">
+          <span className="skills-eyebrow">NEXT SECTION</span>
+          <h2>Ready to see these technologies in action?</h2>
+          <p>
+            Explore the full-stack applications, backend APIs, and interactive
+            interfaces I&apos;ve built with this stack.
+          </p>
 
-  <h2>Curious about what I've built?</h2>
-
-  <p>
-    Explore my projects and see how I turn technical
-    knowledge into practical digital solutions.
-  </p>
-
-  <Link
-    to="/projects"
-    className="skills-cta-link"
-  >
-    Explore My Projects
-    <span aria-hidden="true"> →</span>
-  </Link>
-</section>
-
+          <Link to="/projects" className="skills-cta-link">
+            <span>View My Projects</span>
+            <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

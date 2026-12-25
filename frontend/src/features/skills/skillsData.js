@@ -9,6 +9,8 @@ export const skillsData = [
     skills: [
       "Java",
       "Spring Boot",
+      "Spring Data JPA",
+      "Hibernate",
       "REST APIs",
       "Maven",
     ],
@@ -49,9 +51,9 @@ export const skillsData = [
     skills: [
       "Git",
       "GitHub",
-      "VS Code",
       "Figma",
       "Vercel",
+      "IntelliJ IDEA",
       "Firebase Hosting",
     ],
   },
