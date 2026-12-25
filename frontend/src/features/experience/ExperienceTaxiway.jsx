@@ -495,7 +495,7 @@ function ExperienceTaxiway({ experiences = [], onSelectExperience }) {
                 <span key={i} />
               ))}
             </div>
-            <span className="etw-designator">26</span>
+            <span className="etw-designator">2027</span>
             <span className="etw-centre" />
           </div>
 
@@ -559,7 +559,6 @@ function ExperienceTaxiway({ experiences = [], onSelectExperience }) {
         {/* Left Copy Column (Desktop) / Top Header + Bottom Active Step (Mobile) */}
         <div className="etw-copy">
           <div className="etw-heading">
-            <p className="etw-label">Career Runway · Scroll to Taxi</p>
             <h2 className="etw-title" id="career-runway-title">
               From learning
               <span>
