@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import { connectDB } from "./config/db.js";
 import feedbackRoutes from "./routes/feedbackRoutes.js";
 
 const app = express();
@@ -15,7 +16,18 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true });
 });
 
-app.use("/api/feedback", feedbackRoutes);
+app.use(
+  "/api/feedback",
+  async (_req, _res, next) => {
+    try {
+      await connectDB(process.env.MONGODB_URI);
+      next();
+    } catch (err) {
+      next(err);
+    }
+  },
+  feedbackRoutes
+);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
