@@ -1,4 +1,3 @@
-
 export const achievementsData = [
   {
     id: 1,
@@ -10,7 +9,8 @@ export const achievementsData = [
       "Recognized as a finalist at DEVHOUSE 25, organized by GDG VIT Chennai.",
     year: "2025",
     icon: "trophy",
-    detailsUrl: null,
+    detailsUrl:
+      "https://www.linkedin.com/posts/mohammed-aasif-dev_hackathonexperience-devhouse25-top65-ugcPost-7320703075373981697-9kjl/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEmYRFsBmd4zev6BNFFaUtAm-2MEhPQHi8E",
   },
   {
     id: 2,
@@ -50,17 +50,6 @@ export const achievementsData = [
   },
 ];
 
-export const leadershipHighlights = [
-  {
-    value: "50+",
-    label: "Workshops & Events",
-  },
-  {
-    value: "1,500+",
-    label: "Event Audience",
-  },
-];
-
 export const leadershipData = [
   {
     id: 1,
@@ -73,11 +62,7 @@ export const leadershipData = [
       "Organized and coordinated 50+ college workshops and events, contributing to planning, team leadership and execution.",
     highlight: "50+",
     highlightLabel: "Workshops & Events",
-    tags: [
-      "Event Planning",
-      "Coordination",
-      "Team Leadership",
-    ],
+    tags: ["Event Planning", "Coordination", "Team Leadership"],
     detailsUrl: null,
   },
   {
@@ -91,11 +76,7 @@ export const leadershipData = [
       "Hosted ACTOUTFEST, taking the stage before an audience of 1,500+ attendees and demonstrating public-speaking and communication skills.",
     highlight: "1,500+",
     highlightLabel: "Event Audience",
-    tags: [
-      "Public Speaking",
-      "Communication",
-      "Hosting",
-    ],
+    tags: ["Public Speaking", "Communication", "Hosting"],
     detailsUrl: null,
   },
   {
@@ -105,14 +86,10 @@ export const leadershipData = [
     category: "Campus Involvement",
     title: "MMES Innovation & Incubation Cell",
     role: "TorchBearer",
-    description:
-      "Contributing as a TorchBearer at MIIC, CAHCET.",
+    description: "Contributing as a TorchBearer at MIIC, CAHCET.",
     highlight: "MIIC",
     highlightLabel: "Innovation & Incubation",
-    tags: [
-      "Innovation",
-      "Campus Activities",
-    ],
+    tags: ["Innovation", "Campus Activities"],
     detailsUrl: null,
   },
   {
@@ -126,175 +103,100 @@ export const leadershipData = [
       "Supporting the Campus to Corporate (C3) initiative through campus involvement.",
     highlight: "C3",
     highlightLabel: "Campus to Corporate",
-    tags: [
-      "Volunteering",
-      "Collaboration",
-    ],
+    tags: ["Volunteering", "Collaboration"],
     detailsUrl: "https://lnkd.in/p/ge9ZjQHA",
-  },
-  {
-    id: 5,
-    number: "05",
-    icon: "users",
-    category: "Workshop",
-    title: "Critical Thinking",
-    role: "Workshop Organizer",
-    description:
-      "Contributed to an interactive critical-thinking workshop for first-year students at CAHCET, including the Think Out of the Box activity.",
-    highlight: "SGC",
-    highlightLabel: "Student Guidance Cell",
-    tags: [
-      "Workshop",
-      "Critical Thinking",
-      "Team Coordination",
-    ],
-    detailsUrl: "https://lnkd.in/p/gVqvz2M6",
   },
 ];
 
 export const galleryData = [
   {
     id: 1,
-    title: "Critical Thinking Workshop",
-    category: "Workshops",
-    description:
-      "An interactive learning experience at CAHCET.",
-    images: [
-      {
-        id: 1,
-        image: "YOUR_CLOUDINARY_URL_1",
-        alt: "Critical Thinking workshop opening",
-      },
-      {
-        id: 2,
-        image: "YOUR_CLOUDINARY_URL_2",
-        alt: "Students participating in the workshop",
-      },
-      {
-        id: 3,
-        image: "YOUR_CLOUDINARY_URL_3",
-        alt: "Critical Thinking workshop group photograph",
-      },
-    ],
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273040/WhatsApp_Image_2026-12-26_at_1.13.39_PM_apnpcc.jpg",
+    alt: "Milestone moment 1",
   },
   {
     id: 2,
-    title: "NEXUS 2026",
-    category: "Hackathons",
-    description:
-      "Memories from the NEXUS 2026 hackathon.",
-    images: [
-      {
-        id: 1,
-        image: "YOUR_CLOUDINARY_URL_4",
-        alt: "NEXUS 2026 hackathon experience",
-      },
-      {
-        id: 2,
-        image: "YOUR_CLOUDINARY_URL_5",
-        alt: "NEXUS 2026 team photograph",
-      },
-      {
-        id: 3,
-        image: "YOUR_CLOUDINARY_URL_6",
-        alt: "NEXUS 2026 event moments",
-      },
-    ],
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273038/WhatsApp_Image_2026-12-26_at_1.13.40_PM_v7ny5i.jpg",
+    alt: "Milestone moment 2",
   },
   {
     id: 3,
-    title: "ACTOUTFEST",
-    category: "Public Speaking",
-    description:
-      "Taking the stage and hosting a college event.",
-    images: [
-      {
-        id: 1,
-        image: "YOUR_CLOUDINARY_URL_7",
-        alt: "Hosting ACTOUTFEST on stage",
-      },
-      {
-        id: 2,
-        image: "YOUR_CLOUDINARY_URL_8",
-        alt: "ACTOUTFEST audience",
-      },
-      {
-        id: 3,
-        image: "YOUR_CLOUDINARY_URL_9",
-        alt: "ACTOUTFEST event photograph",
-      },
-    ],
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273038/WhatsApp_Image_2026-12-26_at_1.13.39_PM_2_ysqphq.jpg",
+    alt: "Milestone moment 3",
   },
   {
     id: 4,
-    title: "BUILD X AI",
-    category: "Workshops",
-    description:
-      "Exploring AI through campus learning experiences.",
-    images: [
-      {
-        id: 1,
-        image: "YOUR_CLOUDINARY_URL_10",
-        alt: "BUILD X AI workshop",
-      },
-      {
-        id: 2,
-        image: "YOUR_CLOUDINARY_URL_11",
-        alt: "BUILD X AI participants",
-      },
-      {
-        id: 3,
-        image: "YOUR_CLOUDINARY_URL_12",
-        alt: "BUILD X AI event moments",
-      },
-    ],
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273038/WhatsApp_Image_2026-12-26_at_1.13.39_PM_1_x1olpw.jpg",
+    alt: "Milestone moment 4",
   },
   {
     id: 5,
-    title: "C3 Sprintathon",
-    category: "Campus Involvement",
-    description:
-      "From ideas to solutions through teamwork.",
-    images: [
-      {
-        id: 1,
-        image: "YOUR_CLOUDINARY_URL_13",
-        alt: "C3 Sprintathon event",
-      },
-      {
-        id: 2,
-        image: "YOUR_CLOUDINARY_URL_14",
-        alt: "Sprintathon participants working together",
-      },
-      {
-        id: 3,
-        image: "YOUR_CLOUDINARY_URL_15",
-        alt: "C3 Sprintathon group photograph",
-      },
-    ],
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273038/WhatsApp_Image_2026-12-26_at_1.13.38_PM_ecxn3x.jpg",
+    alt: "Milestone moment 5",
   },
   {
     id: 6,
-    title: "EXAGENT AI 2026",
-    category: "Campus Events",
-    description:
-      "A campus event brought together through teamwork.",
-    images: [
-      {
-        id: 1,
-        image: "YOUR_CLOUDINARY_URL_16",
-        alt: "EXAGENT AI 2026 event",
-      },
-      {
-        id: 2,
-        image: "YOUR_CLOUDINARY_URL_17",
-        alt: "EXAGENT AI 2026 participants",
-      },
-      {
-        id: 3,
-        image: "YOUR_CLOUDINARY_URL_18",
-        alt: "EXAGENT AI 2026 event moments",
-      },
-    ],
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273038/WhatsApp_Image_2026-12-26_at_1.13.38_PM_1_sx8jdr.jpg",
+    alt: "Milestone moment 6",
+  },
+  {
+    id: 7,
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273037/WhatsApp_Image_2026-12-26_at_1.13.37_PM_1_zqberx.jpg",
+    alt: "Milestone moment 7",
+  },
+  {
+    id: 8,
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273038/WhatsApp_Image_2026-12-26_at_1.13.37_PM_lbtsv2.jpg",
+    alt: "Milestone moment 8",
+  },
+  {
+    id: 9,
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273037/WhatsApp_Image_2026-12-26_at_1.13.32_PM_ul5euo.jpg",
+    alt: "Milestone moment 9",
+  },
+  {
+    id: 10,
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273037/WhatsApp_Image_2026-12-26_at_1.13.35_PM_qpb6th.jpg",
+    alt: "Milestone moment 10",
+  },
+  {
+    id: 11,
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273037/WhatsApp_Image_2026-12-26_at_1.13.36_PM_fwefqw.jpg",
+    alt: "Milestone moment 11",
+  },
+  {
+    id: 12,
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798273037/WhatsApp_Image_2026-12-26_at_1.13.31_PM_ct9re0.jpg",
+    alt: "Milestone moment 12",
+  },
+  {
+    id: 13,
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798274955/WhatsApp_Image_2026-12-26_at_2.09.56_PM_hskqwv.jpg",
+    alt: "Milestone moment 13",
+  },
+  {
+    id: 14,
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798274955/WhatsApp_Image_2026-12-26_at_2.10.44_PM_ezfzy7.jpg",
+    alt: "Milestone moment 14",
+  },
+  {
+    id: 15,
+    image:
+      "https://res.cloudinary.com/devn2ez7p/image/upload/v1798274955/WhatsApp_Image_2026-12-26_at_2.09.56_PM_hskqwv.jpg",
+    alt: "Milestone moment 15",
   },
 ];
