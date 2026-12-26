@@ -630,7 +630,14 @@ const FOOTER_STYLES = `
     padding: 10px 18px;
   }
   .cf-group-connect .cf-pills-row {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .cf-group-connect .cf-pill-primary {
+    padding: 10px 15px;
+    font-size: 12.5px;
   }
 }
 
@@ -923,6 +930,20 @@ function Footer() {
                       <line x1="16" y1="17" x2="8" y2="17" />
                     </svg>
                     Resume ↗
+                  </MagneticPill>
+
+                  <MagneticPill
+                    as={Link}
+                    to="/feedback"
+                    onClick={(event) => handleLinkClick(event, "/feedback")}
+                    className={`cf-pill cf-pill-primary${
+                      pathname === "/feedback" ? " is-active" : ""
+                    }`}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Feedback
                   </MagneticPill>
                 </div>
               </div>

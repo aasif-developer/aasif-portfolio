@@ -1,96 +1,38 @@
-const MAX_NAME_LENGTH = 100;
-const MAX_MESSAGE_LENGTH = 1000;
+import { PORTFOLIO_PAGES } from "../models/Feedback.js";
 
-const validateFeedback = (req, res, next) => {
+function cleanText(value, maxLen) {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, maxLen);
+}
+
+export function validateFeedbackPayload(body = {}) {
   const errors = [];
-  const sanitizedFeedback = {};
 
-  if (
-    !req.body ||
-    typeof req.body !== 'object' ||
-    Array.isArray(req.body)
-  ) {
-    return res.status(400).json({
-      message: 'Validation failed',
-      errors: [
-        {
-          field: 'body',
-          message: 'Request body must be a JSON object.',
-        },
-      ],
-    });
+  const rating = Number(body.rating);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    errors.push("Rating must be an integer between 1 and 5.");
   }
 
-  const { name, rating, message } = req.body;
-
-  if (name !== undefined) {
-    if (typeof name !== 'string') {
-      errors.push({
-        field: 'name',
-        message: 'Name must be a string.',
-      });
-    } else {
-      const trimmedName = name.trim();
-
-      if (trimmedName.length > MAX_NAME_LENGTH) {
-        errors.push({
-          field: 'name',
-          message: `Name cannot exceed ${MAX_NAME_LENGTH} characters.`,
-        });
-      } else if (trimmedName) {
-        sanitizedFeedback.name = trimmedName;
-      }
-    }
+  const bestPage = cleanText(body.bestPage, 40);
+  if (bestPage && !PORTFOLIO_PAGES.includes(bestPage)) {
+    errors.push("Invalid bestPage selection.");
   }
 
-  if (rating === undefined || rating === null || rating === '') {
-    errors.push({
-      field: 'rating',
-      message: 'Rating is required.',
-    });
-  } else if (typeof rating !== 'number' || !Number.isFinite(rating)) {
-    errors.push({
-      field: 'rating',
-      message: 'Rating must be a number.',
-    });
-  } else if (rating < 1 || rating > 5) {
-    errors.push({
-      field: 'rating',
-      message: 'Rating must be between 1 and 5.',
-    });
-  } else {
-    sanitizedFeedback.rating = rating;
+  const improvePage = cleanText(body.improvePage, 40);
+  if (improvePage && !PORTFOLIO_PAGES.includes(improvePage)) {
+    errors.push("Invalid improvePage selection.");
   }
 
-  if (message !== undefined) {
-    if (typeof message !== 'string') {
-      errors.push({
-        field: 'message',
-        message: 'Message must be a string.',
-      });
-    } else {
-      const trimmedMessage = message.trim();
+  const data = {
+    name: cleanText(body.name, 80),
+    designation: cleanText(body.designation, 100),
+    rating: Number.isInteger(rating) ? rating : 0,
+    bestPage,
+    bestPageReason: cleanText(body.bestPageReason, 600),
+    improvePage,
+    improveDetails: cleanText(body.improveDetails, 600),
+    generalFeedback: cleanText(body.generalFeedback, 1500),
+  };
 
-      if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
-        errors.push({
-          field: 'message',
-          message: `Message cannot exceed ${MAX_MESSAGE_LENGTH} characters.`,
-        });
-      } else if (trimmedMessage) {
-        sanitizedFeedback.message = trimmedMessage;
-      }
-    }
-  }
-
-  if (errors.length > 0) {
-    return res.status(400).json({
-      message: 'Validation failed',
-      errors,
-    });
-  }
-
-  req.validatedFeedback = sanitizedFeedback;
-  return next();
-};
-
-module.exports = validateFeedback;
+  return { valid: errors.length === 0, errors, data };
+}

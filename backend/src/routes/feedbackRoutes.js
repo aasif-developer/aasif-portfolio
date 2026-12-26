@@ -1,9 +1,12 @@
-const express = require('express');
-const validateFeedback = require('../validators/feedbackValidator');
-const { submitFeedback } = require('../controllers/feedbackController');
+import { Router } from "express";
+import {
+  createFeedback,
+  getFeedbackSummary,
+} from "../controllers/feedbackController.js";
 
-const router = express.Router();
+const router = Router();
 
-router.post('/', validateFeedback, submitFeedback);
+router.post("/", createFeedback);
+router.get("/summary", getFeedbackSummary);
 
-module.exports = router;
+export default router;

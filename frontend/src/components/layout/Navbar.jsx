@@ -54,13 +54,15 @@ function Navbar() {
         </div>
 
         <div className="navbar-actions">
-          <Link
-            to="/contact"
-            className="navbar-feedback"
-            onClick={(event) => handleSamePageClick(event, "/contact")}
+          <NavLink
+            to="/feedback"
+            className={({ isActive }) =>
+              isActive ? "navbar-feedback active" : "navbar-feedback"
+            }
+            onClick={(event) => handleSamePageClick(event, "/feedback")}
           >
             Feedback
-          </Link>
+          </NavLink>
 
           <NavLink
             to="/resume"

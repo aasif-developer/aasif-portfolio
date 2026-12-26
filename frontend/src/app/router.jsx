@@ -1,4 +1,3 @@
-
 import { createBrowserRouter } from "react-router-dom";
 
 import App from "./App";
@@ -11,6 +10,7 @@ import Experience from "../features/experience/Experience";
 import Achievements from "../features/achievements/Achievements";
 import Contact from "../features/contact/Contact";
 import Resume from "../features/resume/Resume";
+import Feedback from "../features/feedback/Feedback";
 
 const router = createBrowserRouter([
   {
@@ -44,6 +44,10 @@ const router = createBrowserRouter([
       {
         path: "resume",
         element: <Resume />,
+      },
+      {
+        path: "feedback",
+        element: <Feedback />,
       },
     ],
   },

@@ -1,31 +1,45 @@
-const Feedback = require('../models/Feedback');
+import { Feedback } from "../models/Feedback.js";
+import { validateFeedbackPayload } from "../validators/feedbackValidator.js";
 
-const submitFeedback = async (req, res) => {
+export async function createFeedback(req, res, next) {
   try {
-    const feedback = await Feedback.create(req.validatedFeedback);
-
-    return res.status(201).json({
-      message: 'Feedback submitted successfully',
-      feedback,
-    });
-  } catch (error) {
-    console.error('Failed to submit feedback:', error);
-
-    if (
-      error &&
-      (error.name === 'ValidationError' || error.name === 'CastError')
-    ) {
-      return res.status(400).json({
-        message: 'Invalid feedback data',
-      });
+    const { valid, errors, data } = validateFeedbackPayload(req.body);
+    if (!valid) {
+      return res.status(400).json({ message: errors[0], errors });
     }
 
-    return res.status(500).json({
-      message: 'Unable to submit feedback',
+    const doc = await Feedback.create(data);
+    return res.status(201).json({
+      message: "Feedback saved",
+      data: {
+        id: doc._id,
+        rating: doc.rating,
+        bestPage: doc.bestPage,
+        createdAt: doc.createdAt,
+      },
     });
+  } catch (err) {
+    return next(err);
   }
-};
+}
 
-module.exports = {
-  submitFeedback,
-};
+export async function getFeedbackSummary(req, res, next) {
+  try {
+    const [stats] = await Feedback.aggregate([
+      {
+        $group: {
+          _id: null,
+          total: { $sum: 1 },
+          averageRating: { $avg: "$rating" },
+        },
+      },
+    ]);
+
+    return res.json({
+      total: stats?.total ?? 0,
+      averageRating: stats ? Number(stats.averageRating.toFixed(1)) : 0,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
