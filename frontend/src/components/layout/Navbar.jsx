@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import LiquidNavbar, { NimbusIcons } from "../ui/LiquidNavbar";
+import StarBorder from "../ui/StarBorder";
 
 const navItems = [
   { label: "About", path: "/", icon: NimbusIcons.home, fx: "glow" },
@@ -11,11 +12,7 @@ const navItems = [
 ];
 
 function scrollToTop() {
-  window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: "smooth",
-  });
+  window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
 }
 
 function Navbar() {
@@ -54,15 +51,30 @@ function Navbar() {
         </div>
 
         <div className="navbar-actions">
-          <NavLink
+          <StarBorder
+            as={Link}
             to="/feedback"
-            className={({ isActive }) =>
-              isActive ? "navbar-feedback active" : "navbar-feedback"
-            }
+            color="#fff6d8"
+            trailColor="#8f6f33"
+            backgroundColor="linear-gradient(135deg, #f3cf8a 0%, #d4b06a 50%, #b8955a 100%)"
+            textColor="#2a2113"
+            borderColor="rgba(143, 111, 51, 0.6)"
+            duration={5}
+            direction="clockwise"
+            stars={2}
+            trailLength={0.8}
+            thickness={2}
+            radius={999}
+            glow={0.5}
+            hover="brighten"
+            sparkle
+            clickPulse
+            theme="light"
+            className="navbar-resume nav-fb"
             onClick={(event) => handleSamePageClick(event, "/feedback")}
           >
             Feedback
-          </NavLink>
+          </StarBorder>
 
           <NavLink
             to="/resume"

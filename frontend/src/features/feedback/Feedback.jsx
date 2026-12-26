@@ -1,21 +1,10 @@
-import { useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Star, CheckCircle2, Send } from "lucide-react";
 import { API_BASE_URL, FEEDBACK_PAGES } from "./feedbackData";
 import "./feedback.css";
 
-const INITIAL_FORM = {
-  name: "",
-  designation: "",
-  rating: 0,
-  bestPage: "",
-  bestPageReason: "",
-  improvePage: "",
-  improveDetails: "",
-  generalFeedback: "",
-};
-
-function StarRating({ value, onChange }) {
+const StarRating = memo(function StarRating({ value, onChange }) {
   const [hover, setHover] = useState(0);
   const active = hover || value;
 
@@ -27,56 +16,76 @@ function StarRating({ value, onChange }) {
       </div>
 
       <div className="fb-stars">
-        {[1, 2, 3, 4, 5].map((star) => {
-          const filled = star <= active;
-          return (
-            <button
-              key={star}
-              type="button"
-              role="radio"
-              aria-checked={value === star}
-              aria-label={`${star} out of 5 stars`}
-              className={`fb-star ${filled ? "is-active" : ""}`}
-              onMouseEnter={() => setHover(star)}
-              onMouseLeave={() => setHover(0)}
-              onFocus={() => setHover(star)}
-              onBlur={() => setHover(0)}
-              onClick={() => onChange(star)}
-            >
-              <Star size={28} strokeWidth={1.8} />
-            </button>
-          );
-        })}
+        {[1, 2, 3, 4, 5].map((star) => (
+          <button
+            key={star}
+            type="button"
+            role="radio"
+            aria-checked={value === star}
+            aria-label={`${star} out of 5 stars`}
+            className={`fb-star ${star <= active ? "is-active" : ""}`}
+            onMouseEnter={() => setHover(star)}
+            onMouseLeave={() => setHover(0)}
+            onFocus={() => setHover(star)}
+            onBlur={() => setHover(0)}
+            onClick={() => onChange(star)}
+          >
+            <Star size={28} strokeWidth={1.8} />
+          </button>
+        ))}
       </div>
+    </div>
+  );
+});
+
+function PageSelect({ id, name, label }) {
+  return (
+    <div className="fb-field">
+      <label htmlFor={id}>{label}</label>
+      <select id={id} name={name} defaultValue="">
+        <option value="">Select a page</option>
+        {FEEDBACK_PAGES.map((page) => (
+          <option key={page} value={page}>
+            {page}
+          </option>
+        ))}
+      </select>
     </div>
   );
 }
 
 export default function Feedback() {
-  const [form, setForm] = useState(INITIAL_FORM);
+  const pageRef = useRef(null);
+  const [rating, setRating] = useState(0);
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [errorMsg, setErrorMsg] = useState("");
 
-  const updateField = (key) => (e) => {
-    setForm((prev) => ({ ...prev, [key]: e.target.value }));
-  };
+  // After a successful submit, go back to the top of the feedback page
+  useEffect(() => {
+    if (status === "success") {
+      pageRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [status]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
 
-    if (form.rating < 1 || form.rating > 5) {
+    if (rating < 1) {
       setStatus("error");
       setErrorMsg("Please select a star rating from 1 to 5.");
       return;
     }
+
+    // Inputs are read only now, so typing causes no React re-renders
+    const fields = Object.fromEntries(new FormData(e.currentTarget));
 
     setStatus("submitting");
     try {
       const res = await fetch(`${API_BASE_URL}/api/feedback`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...fields, rating }),
       });
 
       const payload = await res.json().catch(() => ({}));
@@ -84,8 +93,8 @@ export default function Feedback() {
         throw new Error(payload.message || "Could not submit feedback.");
       }
 
+      setRating(0);
       setStatus("success");
-      setForm(INITIAL_FORM);
     } catch (err) {
       setStatus("error");
       setErrorMsg(err.message || "Network error while saving feedback.");
@@ -93,29 +102,23 @@ export default function Feedback() {
   };
 
   return (
-    <main className="fb-page">
+    <main className="fb-page" ref={pageRef}>
       <section className="fb-hero">
         <span className="fb-eyebrow">FEEDBACK</span>
         <h1>
           Share Your Thoughts<span>.</span>
         </h1>
-        <p>
-          Quick MERN-backed review — name and designation are optional.
-        </p>
+        <p>Quick MERN-backed review — name and designation are optional.</p>
       </section>
 
       <section className="fb-card">
         {status === "success" ? (
-          <div className="fb-success">
+          <div className="fb-success" role="status">
             <CheckCircle2 size={36} />
             <h2>Thanks for the feedback.</h2>
-            <p>Your response has been saved to MongoDB.</p>
+            <p>Your response has been saved.</p>
             <div className="fb-success-actions">
-              <button
-                type="button"
-                className="fb-submit"
-                onClick={() => setStatus("idle")}
-              >
+              <button type="button" className="fb-submit" onClick={() => setStatus("idle")}>
                 Submit Another
               </button>
               <Link to="/" className="fb-ghost-link">
@@ -130,14 +133,7 @@ export default function Feedback() {
                 <label htmlFor="fb-name">
                   Name <span>(Optional)</span>
                 </label>
-                <input
-                  id="fb-name"
-                  type="text"
-                  maxLength={80}
-                  placeholder="Your name"
-                  value={form.name}
-                  onChange={updateField("name")}
-                />
+                <input id="fb-name" name="name" type="text" maxLength={80} placeholder="Your name" />
               </div>
 
               <div className="fb-field">
@@ -146,76 +142,40 @@ export default function Feedback() {
                 </label>
                 <input
                   id="fb-designation"
+                  name="designation"
                   type="text"
                   maxLength={100}
                   placeholder="e.g. Recruiter, SDE, Student"
-                  value={form.designation}
-                  onChange={updateField("designation")}
                 />
               </div>
             </div>
 
-            <StarRating
-              value={form.rating}
-              onChange={(rating) => setForm((prev) => ({ ...prev, rating }))}
-            />
+            <StarRating value={rating} onChange={setRating} />
 
             <div className="fb-split-group">
-              <div className="fb-field">
-                <label htmlFor="fb-best-page">Which page was best?</label>
-                <select
-                  id="fb-best-page"
-                  value={form.bestPage}
-                  onChange={updateField("bestPage")}
-                >
-                  <option value="">Select a page</option>
-                  {FEEDBACK_PAGES.map((page) => (
-                    <option key={page} value={page}>
-                      {page}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
+              <PageSelect id="fb-best-page" name="bestPage" label="Which page was best?" />
               <div className="fb-field">
                 <label htmlFor="fb-best-why">Why?</label>
                 <input
                   id="fb-best-why"
+                  name="bestPageReason"
                   type="text"
                   maxLength={600}
                   placeholder="Animations, layout, projects..."
-                  value={form.bestPageReason}
-                  onChange={updateField("bestPageReason")}
                 />
               </div>
             </div>
 
             <div className="fb-split-group">
-              <div className="fb-field">
-                <label htmlFor="fb-improve-page">Which page needs improvement?</label>
-                <select
-                  id="fb-improve-page"
-                  value={form.improvePage}
-                  onChange={updateField("improvePage")}
-                >
-                  <option value="">Select a page</option>
-                  {FEEDBACK_PAGES.map((page) => (
-                    <option key={page} value={page}>
-                      {page}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
+              <PageSelect id="fb-improve-page" name="improvePage" label="Which page needs improvement?" />
               <div className="fb-field">
                 <label htmlFor="fb-improve-what">What should improve?</label>
                 <input
                   id="fb-improve-what"
+                  name="improveDetails"
                   type="text"
                   maxLength={600}
                   placeholder="Copy, spacing, mobile UX..."
-                  value={form.improveDetails}
-                  onChange={updateField("improveDetails")}
                 />
               </div>
             </div>
@@ -224,11 +184,10 @@ export default function Feedback() {
               <label htmlFor="fb-general">General feedback</label>
               <textarea
                 id="fb-general"
+                name="generalFeedback"
                 rows={4}
                 maxLength={1500}
                 placeholder="Any overall notes or suggestions..."
-                value={form.generalFeedback}
-                onChange={updateField("generalFeedback")}
               />
             </div>
 
@@ -238,11 +197,7 @@ export default function Feedback() {
               </p>
             )}
 
-            <button
-              type="submit"
-              className="fb-submit"
-              disabled={status === "submitting"}
-            >
+            <button type="submit" className="fb-submit" disabled={status === "submitting"}>
               <span>{status === "submitting" ? "Saving..." : "Submit Feedback"}</span>
               <Send size={16} />
             </button>
