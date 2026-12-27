@@ -1,6 +1,5 @@
-
 export const resumeData = {
   title: "Mohammed Aasif - Resume",
-  fileUrl: "/resume.pdf",
-  downloadName: "Mohammed-Aasif-Resume.pdf",
+  fileUrl: "/Mohammed_Aasif_Resume.pdf",
+  downloadName: "Mohammed_Aasif_Resume.pdf",
 };
