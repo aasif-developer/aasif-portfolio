@@ -1,6 +1,5 @@
 # Aasif Portfolio — Project Summary
 
-Generated for review by another AI. This summary reflects the repository at the time of inspection.
 
 ## 1. Repository and Folder Structure
 
