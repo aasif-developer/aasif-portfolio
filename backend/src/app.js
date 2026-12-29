@@ -19,7 +19,9 @@ app.use(
 app.use(express.json({ limit: "32kb" }));
 
 // Swagger API documentation
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+if (process.env.NODE_ENV !== "production") {
+  app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+}
 
 // Health check
 app.get("/api/health", (_req, res) => {
