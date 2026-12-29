@@ -1,3 +1,4 @@
+
 export const projectsData = [
   {
     number: "01",
@@ -6,7 +7,7 @@ export const projectsData = [
     featured: true,
 
     imageUrl:
-      "https://res.cloudinary.com/devn2ez7p/image/upload/v1797588595/Screenshot_2026-12-18_153134_kgctcy.png",
+      "https://res.cloudinary.com/devn2ez7p/image/upload/f_auto,q_auto/v1797588595/Screenshot_2026-12-18_153134_kgctcy.png",
     imageAlt: "REVIBE 2026 official website screenshot",
 
     description:
@@ -52,7 +53,7 @@ export const projectsData = [
     featured: false,
 
     imageUrl:
-      "https://res.cloudinary.com/devn2ez7p/image/upload/v1797588594/Screenshot_2026-12-18_153204_tc8khh.png",
+      "https://res.cloudinary.com/devn2ez7p/image/upload/f_auto,q_auto/v1797588594/Screenshot_2026-12-18_153204_tc8khh.png",
     imageAlt: "SGC EXAGENT AI 2026 platform screenshot",
 
     description:
@@ -64,7 +65,7 @@ export const projectsData = [
         label: "Registrations",
       },
       {
-        value: "Auto", // ← swap with "50+" (Teams Formed), "2" (Role Dashboards), etc.
+        value: "Auto",
         label: "Team Allocation",
       },
     ],
@@ -98,7 +99,7 @@ export const projectsData = [
     featured: false,
 
     imageUrl:
-      "https://res.cloudinary.com/devn2ez7p/image/upload/v1797588591/Screenshot_2026-12-18_153905_hrck6w.png",
+      "https://res.cloudinary.com/devn2ez7p/image/upload/f_auto,q_auto/v1797588591/Screenshot_2026-12-18_153905_hrck6w.png",
     imageAlt: "Food Products Search application screenshot",
 
     description:
@@ -126,7 +127,7 @@ export const projectsData = [
     featured: false,
 
     imageUrl:
-      "https://res.cloudinary.com/devn2ez7p/image/upload/v1797599000/Screenshot_2026-12-18_183235_dnlf58.png",
+      "https://res.cloudinary.com/devn2ez7p/image/upload/f_auto,q_auto/v1797599000/Screenshot_2026-12-18_183235_dnlf58.png",
     imageAlt: "Fast and Foodious canteen ordering application screenshot",
 
     description:
