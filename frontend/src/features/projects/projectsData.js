@@ -114,9 +114,9 @@ export const projectsData = [
       "Used Maven for project dependency management.",
     ],
 
-    technologies: ["Java", "Spring Boot", "MySQL", "Maven"],
+    technologies: ["Java", "Spring Boot", "MySQL", "Maven", "Render"],
 
-    liveUrl: "",
+    liveUrl: "https://springboot-product-search.onrender.com/",
     githubUrl: "https://github.com/aasif-developer/springboot-product-search",
   },
 
